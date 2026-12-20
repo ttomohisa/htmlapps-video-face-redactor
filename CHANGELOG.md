@@ -4,6 +4,10 @@
 
 - Match PDF Organizer’s Help and footer layout. Show the version in App information and the desktop footer, and remove the header badge.
 - Include the bundled library and model licenses and the app’s full MIT license in Help on both desktop and mobile.
+- Track review progress for flagged scenes, advance through pending masks and allow reopening a reviewed segment.
+- Undo individual mask deletions, candidate dismissals and bulk clears from the mask list or with Ctrl+Z / ⌘Z.
+- Preview and re-download the exact exported MP4, with its original filename and audio status.
+- Add 0.25×, 0.5× and 1× playback to the editor and export preview.
 
 ## 1.0.4 - 2026-11-15
 

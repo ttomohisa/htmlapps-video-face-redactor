@@ -27,7 +27,9 @@ HEVC/H.265 input depends on the browser, OS, and device decoder. The app checks 
 - 1 / 2 / 5 / 10 checks per second for re-analysis
 - Final-frame detection to reduce missed faces at the end of a video
 - Aspect-ratio-preserving face analysis to improve mask alignment
-- Frame-by-frame review plus continuous playback
+- Frame stepping and playback at 0.25×, 0.5× or 1×
+- Review progress for flagged scenes and undo for deleted masks
+- In-app playback and re-download of the exported MP4
 - Exact-frame review using MP4 sample timestamps
 - Re-detect the current frame when a face mask is misplaced
 - Pixelate / blur / solid fill / emoji redaction
@@ -72,14 +74,23 @@ The first build needs network access only to download the pinned MP4Box.js files
 
 1. Select **Choose a video** or drop an MP4 or MOV onto the preview.
 2. Wait for automatic face detection to finish. Progress is shown in the preview.
-3. Use **Review / Edit** for playback and frame stepping. Select a track, a timeline marker, or **Go to next scene to review** in the export settings to pause on the relevant frame and outline the face. For a brief detection, choose **Hide this face** or **Dismiss candidate** after inspecting it.
-4. If a mask is misplaced, stop on that frame and use **Find faces in this scene again**.
+3. Use **Review/Edit** for playback and frame stepping. Select a track, a timeline marker, or **Go to next scene to review** in the export settings to pause on the relevant frame and outline the face. Slow playback to 0.25× or 0.5× to look for fleeting faces.
+4. If a mask is misplaced, stop on that frame and use **Find faces again here**.
 5. Choose **Pixelate**, **Blur**, **Fill**, or **Emoji** as the hiding style.
 6. Adjust the mask padding if the edge of a face remains visible.
 7. For a missed face, select **+ Add a mask** beside the playback controls and drag around the face. Use **Style → Manual mask settings** to change its duration and movement.
 8. Select **Export** beside the desktop preview or **Save** in the phone navigation. Set the output filename, resolution, quality, and audio option.
-9. Check the Export mask summary: enabled/total automatic paths and manual covers, disabled masks, and enabled automatic paths flagged for review. Paths are not unique-person counts; zero masks or zero flags does not mean every face is hidden.
-10. Export the H.264 MP4. The entire file uses the masks and style selected at the start of the export. With zero enabled masks, select **Export without hiding faces** and confirm to continue. Review the entire result before sharing it. If a full re-analysis fails, retry it before exporting.
+9. Check the Export mask summary for enabled and disabled masks, brief detections and review progress. A person can appear in multiple segments. Faces can still be visible even with zero flags.
+10. Export the H.264 MP4. The entire file uses the masks and style selected at the start of the export. With zero enabled masks, select **Export without hiding faces** and confirm to continue. If a full re-analysis fails, retry it before exporting.
+11. Select **Preview exported MP4** and review the whole result before sharing. Use **Download again** to save another copy. Playback speed does not affect the saved file. Check audio at 1×.
+
+### Review progress and undo
+
+- Check that the face is covered, then choose **Mark reviewed and continue** to move to the next pending segment. For the last segment, select **Mark reviewed**. Select a reviewed segment in Masks and choose **Mark unreviewed** to put it back in the queue.
+- Choosing **Hide this face** or **Dismiss candidate** counts as reviewing a brief detection. Progress measures the flagged segments and candidates only. Watch the entire video to check for missed faces.
+- Changing the mask style or margin resets mask confirmations. Check any segments affected by a new detection pass again.
+- Use **Undo delete** in Masks or **Ctrl+Z** (**⌘Z** on Mac) for the last 20 deletions, including dismissed candidates and bulk clears. Changing the video or running detection again clears the history.
+- The preview shows the most recent export. Export again to include edits made after it started. Starting another export or changing the video removes the previous preview.
 
 ### Mobile controls
 

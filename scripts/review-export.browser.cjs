@@ -34,9 +34,47 @@ async function main() {
     await page.waitForFunction(() => !document.getElementById('export').disabled, null, {timeout: 120000});
     const auto = page.locator('#trackList [data-select]');
     assert.ok(await auto.count() > 0, 'bundled sample produced automatic paths');
+    const originalCount = await auto.count();
+    const video = page.locator('#video'), rate = page.locator('#playbackRate');
+    const duration = await video.evaluate(el => el.duration);
+    assert.equal(await rate.inputValue(), '1');
     await auto.last().click();
     await page.waitForFunction(() => document.querySelector('#video').paused && document.querySelector('#video').currentTime > 0);
     assert.equal(await auto.last().getAttribute('aria-pressed'), 'true');
+    await rate.selectOption('0.25');
+    assert.equal(await video.evaluate(el => el.paused && el.playbackRate === .25), true);
+    await page.locator('#play').click();
+    await page.waitForFunction(() => !document.querySelector('#video').paused && document.querySelector('#video').currentTime > .15);
+    await rate.selectOption('0.5');
+    assert.equal(await video.evaluate(el => !el.paused && el.playbackRate === .5), true);
+    await auto.last().click();
+    await page.waitForFunction(() => document.querySelector('#video').paused && !document.querySelector('#reviewState').classList.contains('busy'));
+    await page.locator('#clearTracks').click();
+    assert.equal(await auto.count(), 0);
+    await page.locator('#undoDelete').click();
+    assert.equal(await auto.count(), originalCount);
+    assert.equal(await auto.last().getAttribute('aria-pressed'), 'true');
+    await page.locator('#clearTracks').click();
+    // Re-detect a single real frame so each face is a separate, short path.
+    await page.locator('#redetectFrame').click();
+    await page.locator('#reviewFlagged').waitFor();
+    const flagged = await page.locator('#marks .mark').count();
+    assert.ok(flagged > 1);
+    assert.equal(await page.locator('#undoDelete').isVisible(), false);
+    await page.locator('#reviewFlagged').click();
+    assert.equal(await page.locator('#reviewBar').evaluate(el => el.value), 0);
+    await page.locator('#markReviewed').click();
+    assert.equal(await page.locator('#reviewCount').textContent(), `確認済み 1 / ${flagged} 件`);
+    assert.equal(await page.locator('#marks .mark').count(), flagged - 1);
+    assert.equal(await auto.nth(1).getAttribute('aria-pressed'), 'true');
+    await page.locator('#trackList .review-tag.done').click();
+    await page.locator('#markReviewed').click();
+    assert.equal(await page.locator('#marks .mark').count(), flagged);
+    for (let i = 0; i < flagged; i++) await page.locator('#markReviewed').click();
+    assert.equal(await page.locator('#reviewFlagged').isVisible(), false);
+    assert.equal(await page.locator('#reviewSummary').textContent(), `確認済み ${flagged} / ${flagged} 件`);
+    await page.locator('#paddingPreviewPlus').click();
+    assert.equal(await page.locator('#marks .mark').count(), flagged);
     await page.locator('#clearTracks').click();
     await page.locator('[data-mobile-key="save"]').click();
     assert.equal(await page.locator('#exportSection').evaluate(el => document.activeElement === el), true);
@@ -69,11 +107,34 @@ async function main() {
     await page.mouse.move(box.x + box.width * .65, box.y + box.height * .65, {steps: 6});
     await page.mouse.up();
     assert.equal(await page.locator('#maskManual').textContent(), '1 / 1');
+    await page.locator('#trackList [data-del]').click();
+    assert.equal(await page.locator('#maskManual').textContent(), '0 / 0');
+    await page.keyboard.press('Control+z');
+    assert.equal(await page.locator('#maskManual').textContent(), '1 / 1');
     await page.locator('[data-mobile-key="save"]').click();
     await page.locator('#outputName').fill('snapshot.mp4');
+    await page.keyboard.press('End');
+    await page.keyboard.type('x');
+    await page.keyboard.press('Control+z');
+    assert.equal(await page.locator('#outputName').inputValue(), 'snapshot.mp4', 'native text undo is preserved');
+    assert.equal(await page.locator('#maskAuto').textContent(), '0 / 0');
     // Change the live editor after its first real encoded frame. The download must
     // retain the original name and full-duration magenta cover.
     await page.evaluate(() => {
+      const create = URL.createObjectURL, revoke = URL.revokeObjectURL;
+      window.mp4Urls = new Map();
+      URL.createObjectURL = function(blob) {
+        const url = create.call(URL, blob);
+        if (blob.type === 'video/mp4') {
+          if (!window.downloadBlob) window.downloadBlob = blob;
+          window.mp4Urls.set(url, blob);
+        }
+        return url;
+      };
+      URL.revokeObjectURL = function(url) {
+        window.mp4Urls.delete(url);
+        revoke.call(URL, url);
+      };
       const original = VideoEncoder.prototype.encode;
       VideoEncoder.prototype.encode = function(frame, options) {
         const result = original.call(this, frame, options);
@@ -114,8 +175,39 @@ async function main() {
       } finally { video.removeAttribute('src'); video.load(); URL.revokeObjectURL(url); }
     }, bytes.toString('base64'));
     for (const [r,g,b] of pixels) assert.ok(r > 200 && g < 50 && b > 200, 'snapshot pixel '+[r,g,b]);
+    const preview = page.locator('#previewExport'), player = page.locator('#exportVideo');
+    await page.waitForFunction(() => window.mp4Urls.size === 0);
+    await preview.click();
+    await page.waitForFunction(() => document.querySelector('#exportVideo').readyState >= 1);
+    assert.equal(await player.evaluate(el => window.mp4Urls.get(el.src) === window.downloadBlob), true, 'the downloaded MP4 is the preview source');
+    assert.equal(await player.evaluate(el => el.paused && el.controls && el.playbackRate === 1), true);
+    assert.ok(Math.abs(await player.evaluate(el => el.duration) - duration) < .15, 'review speed did not change the export duration');
+    assert.equal(await page.locator('#exportFilename').textContent(), 'snapshot.mp4');
+    assert.equal(await page.locator('#exportAudio').textContent(), '音声なし');
+    await page.locator('#exportRate').selectOption('0.25');
+    await player.evaluate(el => el.play());
+    await page.waitForFunction(() => document.querySelector('#exportVideo').currentTime > .03);
+    assert.equal(await player.evaluate(el => el.playbackRate), .25);
+    assert.equal(await video.evaluate(el => el.paused && el.playbackRate === .5), true);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => window.mp4Urls.size === 0);
+    assert.equal(await player.evaluate(el => el.paused && !el.hasAttribute('src')), true);
+    assert.equal(await preview.evaluate(el => document.activeElement === el), true);
+    await page.locator('#lang').click();
+    await preview.click();
+    assert.equal(await page.locator('#exportAudio').textContent(), 'No audio');
+    const [again] = await Promise.all([page.waitForEvent('download'), page.locator('#saveAgain').click()]);
+    assert.equal(again.suggestedFilename(), 'snapshot.mp4');
+    assert.ok(bytes.equals(await fs.readFile(await again.path())), 're-download uses the same MP4');
+    await page.locator('#exportClose').click();
+    await page.locator('#file').setInputFiles({name:'bad.mp4', mimeType:'video/mp4', buffer:Buffer.from('invalid')});
+    await page.waitForFunction(() => document.querySelector('#meta').textContent.includes('Could not open'));
+    assert.equal(await player.getAttribute('src'), null);
+    assert.equal(await page.locator('#exportFilename').textContent(), '');
+    assert.equal(await preview.isVisible(), false);
+    assert.equal(await page.locator('#undoDelete').isVisible(), false);
     assert.deepEqual(errors, []);
-    console.log('Mobile save, zero-mask cancellation, track jump and exported MP4 verified. RGB samples:', pixels);
+    console.log('Verified review progress, undo, playback speeds, mobile save and MP4 preview. RGB samples:', pixels);
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

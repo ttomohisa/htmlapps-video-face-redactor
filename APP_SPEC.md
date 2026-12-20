@@ -49,6 +49,11 @@
 - After a successful full-video face analysis, review playback automatically restarts from the beginning. If browser autoplay policy blocks it, the UI asks the user to press Continuous play.
 - Selecting a new video clears the previous preview pixels and all automatic detection/review state before the new first frame is shown.
 - Selecting a manual mask jumps to its stored edit/anchor time and enables drag repositioning on the preview canvas.
+- The editor and the exported MP4 player have independent 0.25×, 0.5× and 1× playback controls. Detection, sample timestamps, encoder settings and audio copy are independent of playback speed.
+- Review progress counts uncertain enabled automatic segments and brief candidates. Opening a segment does not mark it reviewed. Marking one advances to the next pending segment in timestamp and track ID order. Accepted and explicitly dismissed candidates count as reviewed. Undoing a dismissal restores the pending candidate.
+- Reviewed segments remain selectable and can be marked unreviewed. Changing the mask style resets mask confirmations. Per-frame detection invalidates affected paths. A full scan starts a fresh automatic review while preserving manual masks. Review progress never removes the whole-video warning or gates export.
+- Deletion history stores the last 20 removals in memory, including manual masks, candidate dismissals and grouped automatic clears. Undo restores the removed tracks in order without rolling back later edits to other masks. File changes and detection reruns clear the history.
+- Preview uses the downloaded MP4 Blob, filename and audio choice from the completed export. Close pauses playback and revokes the preview URL. Starting a new export or loading another file drops the previous result. Re-downloading requires no new encoding.
 
 
 ## Precise frame review
@@ -63,7 +68,7 @@
 
 - Keep technical implementation terms out of the primary UI where possible.
 - Show browser support as whether the app can **open** and **save** the selected video.
-- Describe sampled/interpolated review state as **checked here** / **position estimated from nearby checks**.
+- Use **Auto-detected**, **Position estimated** and **Re-detected** for detection status. Reserve **Reviewed** for the user’s decisions.
 - Provide mask padding in the settings sidebar and, on smartphones, as a deliberately small translucent `- / +` control inside the video preview. Avoid a second horizontal slider near the timeline so it cannot be mistaken for video position.
 
 
