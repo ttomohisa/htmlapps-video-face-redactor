@@ -14,7 +14,7 @@
   color-scheme:light;--bg:#f5f5f2;--surface:#fff;--surface-muted:#f0f0ed;--surface-hover:#e9e9e5;--text:#20211f;--muted:#666963;--line:#dadbd6;--line-strong:#bfc1ba;--accent:#16624f;--accent-hover:#0e503f;--accent-soft:#e1f0ea;--danger:#b3261e;--warning:#8a5a00;--warning-bg:#fff8e8;--warning-line:#ead59f;--focus:#4d8bc7;--shadow-md:0 12px 34px rgba(25,28,24,.10);--radius:12px;--header-height:66px
 }
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{color:inherit}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:2px}.hidden{display:none!important}.spacer{flex:1}
-.app-header{position:sticky;z-index:30;top:0;min-height:var(--header-height);border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px) saturate(1.2)}.header-inner{width:min(1180px,100%);min-height:var(--header-height);margin:0 auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:transparent;color:#fff}.brand-mark svg{width:38px;height:38px;display:block}.brand-copy{min-width:0}.brand-name{margin:0;font-size:17px;line-height:1.2;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.version-badge{display:inline-flex;align-items:center;margin-left:7px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface-muted);font-size:11px;font-weight:650;vertical-align:2px}.brand-meta{margin:2px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.language-button{min-width:0;padding:5px 1px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.02em;cursor:pointer}.language-button:hover{color:var(--text)}.icon-button{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}.dialog-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:9px;background:transparent;cursor:pointer}.dialog-header .dialog-close{flex:0 0 auto;margin-left:auto}.file-fallback-button{display:none;width:100%;margin-top:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}@media (max-width:767px),(pointer:coarse) and (max-height:600px){.file-fallback-button{display:block}}.header-icon-button{width:auto;height:auto;padding:5px 1px;border:0;border-radius:0;background:transparent;color:var(--muted)}.header-icon-button:hover{background:transparent;color:var(--text)}.header-icon-button svg{width:20px;height:20px}
+.app-header{position:sticky;z-index:30;top:0;min-height:var(--header-height);border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px) saturate(1.2)}.header-inner{width:min(1180px,100%);min-height:var(--header-height);margin:0 auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:transparent;color:#fff}.brand-mark svg{width:38px;height:38px;display:block}.brand-copy{min-width:0}.brand-name{margin:0;font-size:17px;line-height:1.2;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.brand-meta{margin:2px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.language-button{min-width:0;padding:5px 1px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.02em;cursor:pointer}.language-button:hover{color:var(--text)}.icon-button{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}.dialog-close{display:grid;place-items:center;width:34px;height:34px;color:var(--muted);padding:0;border:0;border-radius:9px;background:transparent;cursor:pointer}.dialog-header .dialog-close{flex:0 0 auto;margin-left:auto}.file-fallback-button{display:none;width:100%;margin-top:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}@media (max-width:767px),(pointer:coarse) and (max-height:600px){.file-fallback-button{display:block}}.header-icon-button{width:auto;height:auto;padding:5px 1px;border:0;border-radius:0;background:transparent;color:var(--muted)}.header-icon-button:hover{background:transparent;color:var(--text)}.header-icon-button svg{width:20px;height:20px}
 .main{width:min(1180px,100%);margin:0 auto;padding:22px clamp(14px,2.8vw,30px) 54px}.page-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 2px 18px}.page-intro p{margin:0;max-width:760px;color:var(--muted);font-size:13px}.local-badge{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:7px 0;border:0;border-radius:0;color:var(--accent);background:transparent;font-size:12px;font-weight:500;white-space:nowrap}.local-badge svg{width:15px;height:15px}.app-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:18px;align-items:start}.sidebar{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px}.shell,.card,.workspace,.transport,.tracks{border:1px solid var(--line);background:var(--surface)}.card{border-radius:14px;padding:14px}.card h2{font-size:14px;margin:0 0 12px}.card h3{font-size:13px;margin:14px 0 8px}.note{font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0}.warn{font-size:12px;line-height:1.55;background:var(--warning-bg);border:1px solid var(--warning-line);padding:10px 11px;border-radius:10px;color:#6b4b00}.ok{color:var(--accent)}
 .button,.full,.primary{border:1px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}.button:hover,.full:hover{border-color:var(--line-strong);background:var(--surface-hover)}.button:active,.full:active,.primary:active{transform:translateY(1px)}.primary,.full.action{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700}.primary:hover,.full.action:hover{background:var(--accent-hover);border-color:var(--accent-hover)}.primary{padding:9px 14px}.full{width:100%;padding:9px 11px;font-weight:650}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}.row label{font-size:12px;color:#41443f}.row select,.row input[type=number],.row input[type=text]{width:138px;border:1px solid var(--line);border-radius:9px;padding:7px 8px;background:#fff;color:var(--text)}.row input[type=range]{width:145px;accent-color:var(--accent)}#outputName{width:180px;min-width:0}.row input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:#fff;padding:6px 9px;border-radius:999px;font-size:12px}.chips button.active{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-soft);color:var(--accent);font-weight:700}.progress{height:8px;background:var(--surface-muted);border-radius:999px;overflow:hidden;margin-top:9px}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}.status{font-size:12px;color:var(--muted);margin-top:6px;min-height:18px}
@@ -95,8 +95,76 @@
  .toast{bottom:calc(var(--app-mobile-bottom-bar-height) + 12px + env(safe-area-inset-bottom))}
 }
 
-footer{width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 28px;color:var(--muted);font-size:12px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#202327;color:#fff;padding:9px 13px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:min(92vw,680px)}.toast.show{opacity:1;transform:translate(-50%,0)}
-dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.24);max-width:620px;width:calc(100% - 28px);padding:0;color:var(--text);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden}dialog[open]{display:flex;flex-direction:column}html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}dialog::backdrop{background:rgba(0,0,0,.38);backdrop-filter:blur(2px)}.dialog-header{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:15px 18px 12px;border-bottom:1px solid var(--line)}.dialog-header h2{min-width:0;overflow-wrap:anywhere;margin:0;font-size:18px}.dialog-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}.dialog-body h3{font-size:14px;margin:16px 0 6px}.dialog-body p,.dialog-body li{font-size:13px;line-height:1.68;color:#4b4f49}.dialog-body ol,.dialog-body ul{padding-left:22px}.dialog-note{padding:10px 11px;border-radius:10px;background:var(--surface-muted)}
+/* Match the footer edges to the editor and header. */
+.app-footer{width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px}
+.footer-meta{display:flex;align-items:center;gap:8px}
+.footer-link{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none}
+.footer-link:hover{text-decoration:underline}
+.footer-link svg{width:15px;height:15px}
+@media(max-width:760px){.app-footer{display:none}}
+@media(min-width:761px){
+  body{display:flex;flex-direction:column;min-height:100dvh}
+  .main{padding-bottom:32px}
+  .app-footer{margin-top:auto}
+}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#202327;color:#fff;padding:9px 13px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:min(92vw,680px)}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+dialog{width:min(660px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-md)}
+dialog[open]{display:flex;flex-direction:column}
+html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
+dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}
+.dialog-header{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dialog-header h2{min-width:0;overflow-wrap:anywhere;margin:0;font-size:17px}
+.dialog-close svg{width:18px;height:18px}
+.dialog-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:20px 20px 30px}
+.dialog-body h3{margin:0 0 8px;font-size:14px}
+.help-disclosure+h3{margin-top:20px}
+.dialog-body p,.dialog-body li{font-size:13px;line-height:1.65;color:var(--muted)}
+.dialog-body ul{margin:8px 0 0;padding-left:21px}
+.dialog-body ul li+li{margin-top:7px}
+.dialog-body>:last-child{margin-bottom:4px}
+.help-steps{display:grid;gap:9px;margin:10px 0 14px;padding:12px 13px 12px 34px;border:1px solid var(--line);border-radius:12px;background:var(--surface-muted)}
+.help-steps li{margin:0;padding-inline-start:3px}
+.help-steps li::marker{color:var(--accent);font-weight:750}
+.help-steps strong{display:block;color:var(--text)}
+.help-disclosure{padding:0 10px 0 3px;border-bottom:1px solid var(--line)}
+.help-disclosure[open]{padding-bottom:12px}
+.help-disclosure>summary{min-height:40px;padding:10px 2px;cursor:pointer;list-style-position:inside;font-size:13px;font-weight:650}
+.help-disclosure>summary::marker,.help-disclosure>summary:hover{color:var(--accent)}
+.help-disclosure p{margin:5px 0 0 14px}
+.help-privacy{margin:16px 0 0}
+.help-mobile{display:none}
+@media(max-width:600px){
+  .help-desktop{display:none}
+  .help-mobile{display:inline}
+}
+@media(max-width:760px){
+  dialog{width:calc(100% - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:14px}
+  .dialog-header{padding:14px}
+  .dialog-body{padding:16px 16px calc(26px + env(safe-area-inset-bottom))}
+}
+
+.build-details{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.build-details>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text)}
+.build-details>summary::-webkit-details-marker{display:none}
+.build-details>summary:hover{color:var(--accent)}
+.about-icon{width:19px;height:19px;flex:0 0 auto;color:var(--accent)}
+.about-chevron{width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted)}
+.build-details[open] .about-chevron{transform:rotate(180deg)}
+.about-list{margin:0;padding:0 2px 10px}
+.about-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0}
+.about-row+.about-row{border-top:1px solid var(--line)}
+.about-row dt{color:var(--muted);font-size:12px}
+.about-row dd{margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550}
+.about-row dd#buildVersion{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.about-row dd#builtAt{font-size:12px;font-variant-numeric:tabular-nums}
+.about-libraries{padding-bottom:12px}
+.license-details{border-top:1px solid var(--line)}
+.license-details>summary{min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600}
+.license-text{margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+
 .chips#minChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .chips#minChips button{min-width:0;white-space:nowrap;padding:7px 2px;font-size:11px}
 .score-row{position:relative}
@@ -109,21 +177,12 @@ dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rg
 .score-row.show-hint .score-tip{display:block}
 #helpClose{border:0;background:transparent}
 #helpClose:hover{background:var(--surface-hover)}
-.build{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.build summary{cursor:pointer;color:var(--muted);font-size:11px}
-.build-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
-.build-grid div{min-width:0;padding:8px;border-radius:8px;background:var(--surface-muted)}
-.build-grid span{display:block;font-size:9px;color:var(--muted)}
-.build-grid strong{display:block;font-size:10px;overflow-wrap:anywhere}
-@media(max-width:600px){#helpDialog .build{display:none}}
 @media(max-width:600px){.local-badge,.viewer.has-video #localBadge{display:none}}
 @media(max-width:400px){.score-row{flex-wrap:wrap}.score-row input{margin-left:auto}}
 
 @media(max-width:900px){.page-intro{align-items:stretch;flex-direction:column;gap:10px}.local-badge{align-self:flex-start}.app-layout{grid-template-columns:1fr}.viewer{min-height:300px}.viewer canvas{max-height:58vh}.timeline-marks{margin-right:0}}
 @media(max-width:520px){:root{--header-height:58px}.header-inner{padding-block:8px}.brand-mark{width:34px;height:34px;border-radius:10px}.brand-mark svg{width:34px;height:34px}.brand-name{font-size:15px}.brand-meta{display:none}.header-actions{gap:11px}.main{padding-top:18px}.page-intro{padding-bottom:14px}.workspace{padding:10px;border-radius:14px}.viewer{min-height:230px}.track-list{grid-template-columns:1fr}.row{align-items:flex-start}.row select,.row input[type=number],.row input[type=text]{width:132px}.time{min-width:76px}.capability-row span:first-child{min-width:90px}.output-name-row{align-items:center}.output-name-row #outputName{width:min(190px,58vw)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.analysis-preview-head svg{animation:none}}
-
-    @media (max-width: 600px) { body > footer { display: none; } }
 
 /* File selection and the current file share the same preview. */
 .file-info{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -290,7 +349,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
   </g>
 </svg>
       </div>
-      <div class="brand-copy"><h1 class="brand-name"><span data-ja="動画顔ぼかし" data-en="Video Face Redactor">動画顔ぼかし</span><span class="version-badge">v1.0.4</span></h1><p class="brand-meta" data-ja="端末内で処理 · 動画は送信しません" data-en="On-device processing · no uploads">端末内で処理 · 動画は送信しません</p></div>
+      <div class="brand-copy"><h1 class="brand-name" data-ja="動画顔ぼかし" data-en="Video Face Redactor">動画顔ぼかし</h1><p class="brand-meta" data-ja="端末内で処理 · 動画は送信しません" data-en="On-device processing · no uploads">端末内で処理 · 動画は送信しません</p></div>
     </div>
     <div class="header-actions">
       <button class="language-button" id="lang" type="button" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
@@ -338,7 +397,14 @@ body[data-starting] > :not(#appStartup){display:none!important}
     <div class="tracks hidden" id="tracksPanel"><div class="tracks-head"><h2 data-ja="マスク一覧" data-en="Masks">マスク一覧</h2><small id="trackCount">0</small><button type="button" id="reviewFlagged" class="utility hidden" data-ja="要確認の場面へ" data-en="Review flagged scenes">要確認の場面へ</button><span class="spacer"></span><button id="clearTracks" class="utility" type="button" data-ja="自動検出を削除" data-en="Clear detected faces">自動検出を削除</button></div><div class="track-list" id="trackList"></div></div>
   </div>
 </main>
-<footer><span>Video Face Redactor</span> · MIT License · <span data-ja="完全内包HTMLとして生成" data-en="Generated as one self-contained HTML file">完全内包HTMLとして生成</span></footer>
+<footer class="app-footer">
+  <div class="footer-inner">
+    <div class="footer-meta"><span id="footerVersion">v__BUILD_VERSION__</span><span aria-hidden="true">·</span><span>MIT License</span></div>
+    <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-video-face-redactor" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub
+    </a>
+  </div>
+</footer>
 <nav class="app-mobile-bottom-bar" id="appMobileBottomBar" style="--app-mobile-bottom-items:5" aria-label="スマホ操作">
   <button class="app-mobile-bottom-item is-active" type="button" data-mobile-key="source" data-mobile-target="sourceSection" aria-current="page">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m9 9 6 3-6 3Z"/></svg>
@@ -362,7 +428,76 @@ body[data-starting] > :not(#appStartup){display:none!important}
   </button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-header"><h2 id="helpTitle" data-ja="使い方と注意事項" data-en="How to use & notes">使い方と注意事項</h2><button class="dialog-close" id="helpClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div><div class="dialog-body"><h3 data-ja="基本操作" data-en="Basics">基本操作</h3><ol><li data-ja="「動画を選択」でMP4 / MOVを開きます。PCではプレビューにドロップしても開けます。" data-en="Choose an MP4 or MOV. On desktop, you can also drop it onto the preview.">「動画を選択」でMP4 / MOVを開きます。PCではプレビューにドロップしても開けます。</li><li data-ja="動画を読み込むと、自動で動画全体から顔を探します。動画の最後の1コマも確認します。設定を変えたときは「顔を見つける」で再解析できます。" data-en="After loading a video, face detection starts automatically across the whole video, including the final frame. Use Find faces to re-analyze after changing settings.">動画を読み込むと、自動で動画全体から顔を探します。動画の最後の1コマも確認します。設定を変えたときは「顔を見つける」で再解析できます。</li><li data-ja="コマ送りや再生で顔を確認します。見落としは「＋ 手動で隠す」を押し、プレビューで顔を囲んでください。" data-en="Play the video or step through frames to check the masks. To cover a missed face, select + Add a mask and drag around it.">コマ送りや再生で顔を確認します。見落としは「＋ 手動で隠す」を押し、プレビューで顔を囲んでください。</li><li data-ja="「隠し方」で効果と余白を調整し、「保存」でMP4を書き出します。" data-en="Adjust the effect and padding under Style, then open the export settings to save an MP4.">「隠し方」で効果と余白を調整し、「保存」でMP4を書き出します。</li></ol><h3 data-ja="プライバシー" data-en="Privacy">プライバシー</h3><p data-ja="映像・音声・顔検出はブラウザ内で処理され、このアプリから外部へ送信されません。" data-en="Video, audio, and face detection are processed in the browser and are not uploaded by this app.">映像・音声・顔検出はブラウザ内で処理され、このアプリから外部へ送信されません。</p><h3 data-ja="注意事項" data-en="Notes">注意事項</h3><ul><li data-ja="顔検出は完全ではありません。書き出し前に動画全体を確認してください。" data-en="Face detection is fallible. Review the entire video before export.">顔検出は完全ではありません。書き出し前に動画全体を確認してください。</li><li data-ja="H.264とH.265（HEVC）の映像に対応しています。H.265は端末・OS・ブラウザ側の対応状況によって開けない場合があります。" data-en="H.264 and H.265 (HEVC) video are supported. H.265 availability depends on the device, OS, and browser.">H.264とH.265（HEVC）の映像に対応しています。H.265は端末・OS・ブラウザ側の対応状況によって開けない場合があります。</li><li data-ja="音声をそのまま残せない動画では、音声なしで保存します。読み込み後に画面へお知らせします。" data-en="If the original audio cannot be kept safely, the video is saved without audio and the app will show a notice.">音声をそのまま残せない動画では、音声なしで保存します。読み込み後に画面へお知らせします。</li></ul><details class="build"><summary data-ja="ビルド情報" data-en="Build info">ビルド情報</summary><div class="build-grid"><div><span>Version</span><strong id="buildVersion">__BUILD_VERSION__</strong></div><div><span>Built</span><strong id="builtAt">__BUILD_TIMESTAMP_UTC__</strong></div><div><span>Dependencies</span><strong id="depCount">__BUILD_DEPENDENCIES__</strong></div></div></details></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dialog-header">
+    <h2 id="helpTitle" data-ja="使い方と注意事項" data-en="How to use &amp; notes">使い方と注意事項</h2>
+    <button class="dialog-close" id="helpClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dialog-body">
+    <h3>
+      <span class="help-desktop" data-ja="PCでの使い方" data-en="On a computer">PCでの使い方</span>
+      <span class="help-mobile" data-ja="スマホでの使い方" data-en="On a phone">スマホでの使い方</span>
+    </h3>
+    <ol class="help-steps">
+      <li>
+        <strong data-ja="動画を開く" data-en="Open a video">動画を開く</strong>
+        <span class="help-desktop" data-ja="「動画を選択」でMP4 / MOVを開くか、枠にドロップすると、自動で顔を探します。" data-en="Choose an MP4 or MOV, or drop it onto the preview. Face detection starts automatically.">「動画を選択」でMP4 / MOVを開くか、枠にドロップすると、自動で顔を探します。</span>
+        <span class="help-mobile" data-ja="「動画を選択」をタップしてMP4 / MOVを開くと、自動で顔検出が始まります。" data-en="Tap “Choose a video” to open an MP4 or MOV. Face detection starts automatically.">「動画を選択」をタップしてMP4 / MOVを開くと、自動で顔検出が始まります。</span>
+      </li>
+      <li>
+        <strong data-ja="隠す顔を確認" data-en="Check the masks">隠す顔を確認</strong>
+        <span class="help-desktop" data-ja="再生やコマ送りで確認し、見落とした顔は「＋ 手動で隠す」を選んで囲みます。" data-en="Play the video or step through frames. To cover a missed face, select “+ Add a mask” and drag around it.">再生やコマ送りで確認し、見落とした顔は「＋ 手動で隠す」を選んで囲みます。</span>
+        <span class="help-mobile" data-ja="「確認・編集」で再生やコマ送りをし、見落とした顔は「＋ 手動で隠す」で囲みます。" data-en="Tap “Review/Edit” to play the video or step through frames. Tap “+ Add a mask” and drag around any missed face.">「確認・編集」で再生やコマ送りをし、見落とした顔は「＋ 手動で隠す」で囲みます。</span>
+      </li>
+      <li>
+        <strong data-ja="MP4を保存" data-en="Save the MP4">MP4を保存</strong>
+        <span class="help-desktop" data-ja="「隠し方」で効果と余白を調整し、「保存」でマスクと音声の設定を確認して書き出します。" data-en="Adjust the effect and extra cover area under “Style”. Open “Export” to check masks and audio before saving.">「隠し方」で効果と余白を調整し、「保存」でマスクと音声の設定を確認して書き出します。</span>
+        <span class="help-mobile" data-ja="「隠し方」で調整し、下の「保存」でマスクと音声を確認して書き出します。" data-en="Adjust the effect and extra cover area under “Style”. Tap “Save” at the bottom to check masks and audio before exporting.">「隠し方」で調整し、下の「保存」でマスクと音声を確認して書き出します。</span>
+      </li>
+    </ol>
+    <details class="help-disclosure">
+      <summary data-ja="顔検出と位置の修正" data-en="Adjust detection and fix misplaced masks">顔検出と位置の修正</summary>
+      <p data-ja="顔検出では動画の最後の1コマも確認します。位置がずれたら、その場面で一時停止し、「この場面の顔を探し直す」を選びます。" data-en="Detection includes the final frame. If a mask slips, pause at that frame and select “Find faces again here”.">顔検出では動画の最後の1コマも確認します。位置がずれたら、その場面で一時停止し、「この場面の顔を探し直す」を選びます。</p>
+      <p data-ja="動画全体を調べ直すには、顔検出の設定を変更して「顔を見つける」を選びます。" data-en="To scan the whole video again, adjust the detection settings and select “Find faces”.">動画全体を調べ直すには、顔検出の設定を変更して「顔を見つける」を選びます。</p>
+    </details>
+    <details class="help-disclosure">
+      <summary data-ja="要確認の場面と手動マスク" data-en="Flagged scenes and manual masks">要確認の場面と手動マスク</summary>
+      <p data-ja="「要確認の場面へ」で該当箇所に移動します。一瞬だけ検出した候補は、映像を見て「この顔を隠す」か「候補から外す」を選びます。" data-en="Jump to a flagged scene to inspect it. For a brief detection, check the video and choose “Hide this face” or “Dismiss candidate”.">「要確認の場面へ」で該当箇所に移動します。一瞬だけ検出した候補は、映像を見て「この顔を隠す」か「候補から外す」を選びます。</p>
+      <p data-ja="手動で隠す時間や位置の動かし方は、「隠し方」の「手動マスクの設定」で変更できます。" data-en="Use “Manual mask settings” under “Style” to change how long a manual mask lasts and how it moves.">手動で隠す時間や位置の動かし方は、「隠し方」の「手動マスクの設定」で変更できます。</p>
+    </details>
+    <h3 data-ja="保存前に知っておくこと" data-en="Before saving">保存前に知っておくこと</h3>
+    <ul>
+      <li data-ja="顔検出は完全ではありません。書き出し前に動画全体を確認し、共有前に保存したMP4も最後まで確認してください。" data-en="Face detection is fallible. Review the entire video before export and watch the saved MP4 from start to finish before sharing.">顔検出は完全ではありません。書き出し前に動画全体を確認し、共有前に保存したMP4も最後まで確認してください。</li>
+      <li data-ja="H.264に対応しています。H.265（HEVC）は端末・OS・ブラウザの対応が必要です。" data-en="H.264 is supported. H.265 (HEVC) support depends on your device, OS and browser.">H.264に対応しています。H.265（HEVC）は端末・OS・ブラウザの対応が必要です。</li>
+      <li data-ja="元の音声を引き継げない場合は、読み込み後にお知らせし、音声なしで保存します。" data-en="If the app cannot keep the audio, it warns you when you open the video and saves a silent MP4.">元の音声を引き継げない場合は、読み込み後にお知らせし、音声なしで保存します。</li>
+    </ul>
+    <p class="help-privacy" data-ja="顔検出と動画処理はブラウザ内で行い、映像・音声を外部に送信しません。" data-en="Your browser detects faces and processes the video locally. No video or audio is uploaded.">顔検出と動画処理はブラウザ内で行い、映像・音声を外部に送信しません。</p>
+    <details class="build-details">
+      <summary>
+        <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+        <span data-ja="アプリ情報" data-en="App information">アプリ情報</span>
+        <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <dl class="about-list">
+        <div class="about-row"><dt data-ja="バージョン" data-en="Version">バージョン</dt><dd id="buildVersion">__BUILD_VERSION__</dd></div>
+        <div class="about-row"><dt data-ja="ライセンス" data-en="License">ライセンス</dt><dd>MIT License</dd></div>
+        <div class="about-row"><dt data-ja="生成日時" data-en="Built at">生成日時</dt><dd id="builtAt">__BUILD_TIMESTAMP_UTC__</dd></div>
+      </dl>
+      <section class="about-libraries" aria-labelledby="aboutLibrariesTitle">
+        <h3 id="aboutLibrariesTitle" data-ja="使用ライブラリ" data-en="Libraries used">使用ライブラリ</h3>
+        <ul>
+          <li>ONNX Runtime Web (MIT)</li>
+          <li data-ja="YuNet 顔検出モデル (MIT)" data-en="YuNet face detection model (MIT)">YuNet 顔検出モデル (MIT)</li>
+          <li>MP4Box.js (BSD-3-Clause)</li>
+        </ul>
+      </section>
+      <details class="license-details">
+        <summary data-ja="ライセンス全文" data-en="Full license text">ライセンス全文</summary>
+        <pre class="license-text" id="appLicenseText" lang="en">__BUILD_LICENSE_TEXT__</pre>
+      </details>
+    </details>
+  </div>
+</dialog>
 <script type="module">
 const MP4BOX_MAIN_GZIP_B64="__MP4BOX_MAIN_GZIP_B64__";
 const MP4BOX_CORE_GZIP_B64="__MP4BOX_CORE_GZIP_B64__";

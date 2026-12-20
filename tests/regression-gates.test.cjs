@@ -20,7 +20,7 @@ test('standalone builder reassembles all seven pinned WASM chunks and fills buil
   const build = fs.readFileSync(path.join(root, 'build-standalone.ps1'), 'utf8');
   const source = fs.readFileSync(path.join(root, 'src/index.template.html'), 'utf8');
   assert.match(source, /const ORT_WASM_GZIP="__ORT_WASM_GZIP_B64__"/);
-  for (const marker of ['__BUILD_VERSION__', '__BUILD_TIMESTAMP_UTC__', '__BUILD_DEPENDENCIES__']) {
+  for (const marker of ['__BUILD_VERSION__', '__BUILD_TIMESTAMP_UTC__', '__BUILD_LICENSE_TEXT__']) {
     assert.ok(source.includes(marker), marker);
     assert.ok(build.includes(marker), marker);
   }

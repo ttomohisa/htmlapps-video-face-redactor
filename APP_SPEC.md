@@ -1,7 +1,7 @@
 # App specification
 
 - **Name:** Video Face Redactor / 動画顔ぼかし
-- **Version:** 1.0.3
+- **Version:** `version` in [app.config.json](app.config.json)
 - **Primary artifact:** `dist/index.html`
 - **Runtime:** fully client-side; no application-server upload
 - **Runtime network policy:** `connect-src 'none'`
@@ -125,6 +125,8 @@
 - Help uses a viewport-bounded native dialog with a non-shrinking header and independently scrollable body at every width. The close control and last help item remain reachable in narrow and short viewports.
 - Lock document and body scrolling only while a native modal is open; automatically restore scrolling after Close, Escape or backdrop dismissal. Preserve native focus restoration and the current processing/export behavior.
 
-## Shared phone layout
+## Help and footer
 
-Hide only the informational page footer at the existing 600px phone breakpoint. Preserve functional controls, header version, privacy distinctions, and all other responsive boundaries. The equivalent English local-processing badge reads `Fully local processing`.
+- The header omits the version. At every width, Help includes device-specific instructions, review and privacy guidance, and an expandable **App information** section with the version, license, UTC build time, bundled libraries and model, and full license text.
+- Above 760px the footer shows `v<version> · MIT License` on the left and a GitHub repository link on the right. The footer follows long content and sits at the bottom of short pages.
+- The mobile navigation, help instructions, and local-processing badges still switch at 600px. The footer breakpoint does not change editing controls.

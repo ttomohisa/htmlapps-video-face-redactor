@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Match PDF Organizer’s Help and footer layout. Show the version in App information and the desktop footer, and remove the header badge.
+- Include the bundled library and model licenses and the app’s full MIT license in Help on both desktop and mobile.
+
 ## 1.0.4 - 2026-11-15
 
 - Hide both local-processing badges on phone-sized screens while preserving them on desktop.

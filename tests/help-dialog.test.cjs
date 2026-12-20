@@ -78,11 +78,28 @@ test('Close and native close (including Escape) restore Help focus repeatedly', 
   }
 });
 
-test('Help uses a borderless close control and contains actual build info slots', () => {
+test('Help has a borderless close control and keeps review and privacy guidance visible', () => {
   assert.match(css, /#helpClose\{border:0;background:transparent\}/);
-  assert.match(source, /<details class="build"><summary data-ja="ビルド情報" data-en="Build info">/);
-  for (const id of ['buildVersion', 'builtAt', 'depCount']) assert.ok(source.includes(`id="${id}"`), id);
+  const help = source.match(/<dialog id="helpDialog"[\s\S]*?<\/dialog>/)[0];
+  const visible = help.split('<details class="build-details">')[0].replace(/<details\b[\s\S]*?<\/details>/g, '');
+  assert.match(visible, /＋ 手動で隠す/);
+  assert.match(visible, /顔検出は完全ではありません/);
+  assert.match(visible, /Face detection is fallible/);
+  assert.match(visible, /映像・音声を外部に送信しません/);
   assert.doesNotMatch(source, /元の大きさでは保存できない場合があります。|If the original size cannot be saved, try/);
+});
+test('Help includes localized app information, bundled libraries and the MIT license', () => {
+  const info = source.match(/<details class="build-details">[\s\S]*?<\/dialog>/)[0];
+  for (const [ja, en] of [['アプリ情報', 'App information'], ['バージョン', 'Version'], ['ライセンス', 'License'],
+    ['生成日時', 'Built at'], ['使用ライブラリ', 'Libraries used'], ['ライセンス全文', 'Full license text']]) {
+    assert.ok(info.includes(`data-ja="${ja}" data-en="${en}"`), ja);
+  }
+  assert.match(info, /<dd>MIT License<\/dd>/);
+  assert.match(info, /ONNX Runtime Web \(MIT\)/);
+  assert.match(info, /YuNet face detection model \(MIT\)/);
+  assert.match(info, /MP4Box\.js \(BSD-3-Clause\)/);
+  assert.match(info, /id="builtAt">(?:__BUILD_TIMESTAMP_UTC__|\d{4}-\d\d-\d\d \d\d:\d\d UTC)<\/dd>/);
+  assert.match(info, /<details class="license-details">[\s\S]*?<pre [^>]*id="appLicenseText"/);
 });
 test('face size presets do not wrap, and detection sensitivity has a localized explanation', () => {
   assert.match(css, /\.chips#minChips button\{[^}]*white-space:nowrap/);
