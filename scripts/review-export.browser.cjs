@@ -38,8 +38,11 @@ async function main() {
     const video = page.locator('#video'), rate = page.locator('#playbackRate');
     const duration = await video.evaluate(el => el.duration);
     assert.equal(await rate.inputValue(), '1');
+    const selectedTime = (await auto.last().locator('small').textContent()).split(' – ')[0];
     await auto.last().click();
-    await page.waitForFunction(() => document.querySelector('#video').paused && document.querySelector('#video').currentTime > 0);
+    await page.waitForFunction(time => document.querySelector('#video').paused &&
+      !document.querySelector('#reviewState').classList.contains('busy') &&
+      document.querySelector('#reviewPts').textContent === '動画位置 ' + time, selectedTime);
     assert.equal(await auto.last().getAttribute('aria-pressed'), 'true');
     await rate.selectOption('0.25');
     assert.equal(await video.evaluate(el => el.paused && el.playbackRate === .25), true);

@@ -49,10 +49,14 @@ if($ortWasmPayload.Length -ne 4376504 -or -not $ortWasmPayload.StartsWith('H4sI'
 $html=$html.Replace($ortWasmPlaceholder,$ortWasmPayload)
 $buildGeneratedAt=[DateTime]::UtcNow
 $licenseText=[IO.File]::ReadAllText((Join-Path $Root 'LICENSE'),[Text.Encoding]::UTF8).TrimEnd()
+$notices=[IO.File]::ReadAllText((Join-Path $Root 'THIRD_PARTY_NOTICES.md'),[Text.Encoding]::UTF8)
+$licenseBlock=[regex]::Match($notices,'(?s)```text\r?\n(.+?)\r?\n```')
+if(-not $licenseBlock.Success){throw 'Missing bundled license texts in THIRD_PARTY_NOTICES.md'}
 $buildInfo=@{
   '__BUILD_VERSION__'=[string]$app.version
   '__BUILD_TIMESTAMP_UTC__'=$buildGeneratedAt.ToString('yyyy-MM-dd HH:mm',[Globalization.CultureInfo]::InvariantCulture)+' UTC'
   '__BUILD_LICENSE_TEXT__'=[Net.WebUtility]::HtmlEncode($licenseText)
+  '__BUILD_THIRD_PARTY_LICENSES__'=[Net.WebUtility]::HtmlEncode($licenseBlock.Groups[1].Value)
 }
 foreach($key in $buildInfo.Keys){if(-not $html.Contains($key)){throw "Build info placeholder missing: $key"};$html=$html.Replace($key,[string]$buildInfo[$key])}
 

@@ -491,7 +491,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
 </main>
 <footer class="app-footer">
   <div class="footer-inner">
-    <div class="footer-meta"><span id="footerVersion">v1.0.4</span><span aria-hidden="true">·</span><span>MIT License</span></div>
+    <div class="footer-meta"><span id="footerVersion">v1.1.0</span><span aria-hidden="true">·</span><span>MIT License</span></div>
     <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-video-face-redactor" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub
     </a>
@@ -565,6 +565,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
       <li data-ja="顔検出は完全ではありません。書き出し前に動画全体を確認し、共有前に保存したMP4も最後まで確認してください。" data-en="Face detection is fallible. Review the entire video before export and watch the saved MP4 from start to finish before sharing.">顔検出は完全ではありません。書き出し前に動画全体を確認し、共有前に保存したMP4も最後まで確認してください。</li>
       <li data-ja="再生速度は編集画面と書き出し後のプレビューで0.25倍・0.5倍・等倍を選べます。保存する動画の速度は変わりません。音声は等倍で確認してください。" data-en="Choose 0.25×, 0.5× or 1× in the editor or the exported MP4 preview. Playback speed does not affect the saved file. Check audio at 1×.">再生速度は編集画面と書き出し後のプレビューで0.25倍・0.5倍・等倍を選べます。保存する動画の速度は変わりません。音声は等倍で確認してください。</li>
       <li data-ja="H.264に対応しています。H.265（HEVC）は端末・OS・ブラウザの対応が必要です。" data-en="H.264 is supported. H.265 (HEVC) support depends on your device, OS and browser.">H.264に対応しています。H.265（HEVC）は端末・OS・ブラウザの対応が必要です。</li>
+      <li data-ja="編集区間を再現できない動画は、切り取った映像が復活しないよう書き出しを止めます。必要な区間だけを新しいMP4に再エンコードして開き直してください。" data-en="If the app cannot reproduce your edits safely, it blocks export to avoid restoring trimmed footage. Re-encode the intended section as a new MP4 and open that file.">編集区間を再現できない動画は、切り取った映像が復活しないよう書き出しを止めます。必要な区間だけを新しいMP4に再エンコードして開き直してください。</li>
       <li data-ja="元の音声を引き継げない場合は、読み込み後にお知らせし、音声なしで保存します。" data-en="If the app cannot keep the audio, it warns you when you open the video and saves a silent MP4.">元の音声を引き継げない場合は、読み込み後にお知らせし、音声なしで保存します。</li>
     </ul>
     <p class="help-privacy" data-ja="顔検出と動画処理はブラウザ内で行い、映像・音声を外部に送信しません。" data-en="Your browser detects faces and processes the video locally. No video or audio is uploaded.">顔検出と動画処理はブラウザ内で行い、映像・音声を外部に送信しません。</p>
@@ -575,9 +576,9 @@ body[data-starting] > :not(#appStartup){display:none!important}
         <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
       <dl class="about-list">
-        <div class="about-row"><dt data-ja="バージョン" data-en="Version">バージョン</dt><dd id="buildVersion">1.0.4</dd></div>
+        <div class="about-row"><dt data-ja="バージョン" data-en="Version">バージョン</dt><dd id="buildVersion">1.1.0</dd></div>
         <div class="about-row"><dt data-ja="ライセンス" data-en="License">ライセンス</dt><dd>MIT License</dd></div>
-        <div class="about-row"><dt data-ja="生成日時" data-en="Built at">生成日時</dt><dd id="builtAt">2026-12-20 22:55 UTC</dd></div>
+        <div class="about-row"><dt data-ja="生成日時" data-en="Built at">生成日時</dt><dd id="builtAt">2026-12-21 03:43 UTC</dd></div>
       </dl>
       <section class="about-libraries" aria-labelledby="aboutLibrariesTitle">
         <h3 id="aboutLibrariesTitle" data-ja="使用ライブラリ" data-en="Libraries used">使用ライブラリ</h3>
@@ -610,6 +611,79 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
+        <h3 data-ja="ライブラリとモデルのライセンス" data-en="Library and model licenses">ライブラリとモデルのライセンス</h3>
+        <pre class="license-text" id="thirdPartyLicenses" lang="en">ONNX Runtime Web 1.27.0
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+YuNet (face_detection_yunet_2023mar.onnx)
+MIT License
+
+Copyright (c) 2020 Shiqi Yu &lt;shiqi.yu@gmail.com&gt;
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MP4Box.js 2.4.1
+BSD-3-Clause
+Copyright (c) 2012. Telecom ParisTech/TSI/MM/GPAC Cyril Concolato
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of the copyright holder nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL &lt;COPYRIGHT HOLDER&gt; BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       </details>
     </details>
   </div>
@@ -650,16 +724,21 @@ const DET_W=640, DET_H=640;
 const deletionHistory = [];
 const MAX_DELETIONS = 20;
 let dismissedCount = 0, maskStyleKey = '';
-let lastExport = null, previewUrl = '';
+let lastExport = null, previewUrl = '', fileLoadFailed = false;
 
 function tr(ja,en){return lang==='ja'?ja:en}
-function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-ja][data-en]').forEach(el=>{if(el.tagName==='OPTION')el.textContent=el.dataset[lang];else el.textContent=el.dataset[lang]});$('lang').textContent=lang==='ja'?'EN':'JA';$('lang').title=tr('英語に切り替え','Switch to Japanese');$('lang').setAttribute('aria-label',$('lang').title);$('help').title=tr('使い方と注意事項','How to use & notes');$('help').setAttribute('aria-label',$('help').title);$('helpClose').setAttribute('aria-label',tr('閉じる','Close'));$('scoreHelp').title=tr('顔の見つけやすさの説明','About detection sensitivity');$('scoreHelp').setAttribute('aria-label',$('scoreHelp').title);if($('appMobileBottomBar'))$('appMobileBottomBar').setAttribute('aria-label',tr('スマホ操作','Mobile actions'));$('settingsNav').setAttribute('aria-label',tr('編集設定','Editing settings'));$('seek').setAttribute('aria-label',tr('再生位置','Video position'));for(const [id,label] of [['playbackRate',tr('再生速度','Playback speed')],['exportClose',tr('閉じる','Close')],['prevFrame',tr('1コマ前','Previous frame')],['nextFrame',tr('1コマ次','Next frame')],['paddingPreviewMinus',tr('余白を減らす','Decrease margin')],['paddingPreviewPlus',tr('余白を増やす','Increase margin')]]){$(id).setAttribute('aria-label',label);$(id).title=label}renderExportResult();updatePlayButton();renderCapabilityStatus();drawPreview(true);renderReviewState(currentTime());renderTracks();renderMarks()}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-ja][data-en]').forEach(el=>{if(el.tagName==='OPTION')el.textContent=el.dataset[lang];else el.textContent=el.dataset[lang]});$('lang').textContent=lang==='ja'?'EN':'JA';$('lang').title=tr('英語に切り替え','Switch to Japanese');$('lang').setAttribute('aria-label',$('lang').title);$('help').title=tr('使い方と注意事項','How to use & notes');$('help').setAttribute('aria-label',$('help').title);$('helpClose').setAttribute('aria-label',tr('閉じる','Close'));$('scoreHelp').title=tr('顔の見つけやすさの説明','About detection sensitivity');$('scoreHelp').setAttribute('aria-label',$('scoreHelp').title);if($('appMobileBottomBar'))$('appMobileBottomBar').setAttribute('aria-label',tr('スマホ操作','Mobile actions'));$('settingsNav').setAttribute('aria-label',tr('編集設定','Editing settings'));$('seek').setAttribute('aria-label',tr('再生位置','Video position'));for(const [id,label] of [['playbackRate',tr('再生速度','Playback speed')],['exportClose',tr('閉じる','Close')],['prevFrame',tr('1コマ前','Previous frame')],['nextFrame',tr('1コマ次','Next frame')],['paddingPreviewMinus',tr('余白を減らす','Decrease margin')],['paddingPreviewPlus',tr('余白を増やす','Increase margin')]]){$(id).setAttribute('aria-label',label);$(id).title=label}renderExportResult();updatePlayButton();renderCapabilityStatus();renderSourceInfo();drawPreview(true);renderReviewState(currentTime());renderTracks();renderMarks()}
 $('lang').onclick=()=>{lang=lang==='ja'?'en':'ja';$('toast').classList.remove('show');applyLang()};
 function hideScoreHint(){if(!$('scoreRow').classList.contains('show-hint'))return;$('scoreRow').classList.remove('show-hint');$('scoreHelp').setAttribute('aria-expanded','false')}
 $('scoreHelp').onclick=()=>{const open=!$('scoreRow').classList.contains('show-hint');$('scoreRow').classList.toggle('show-hint',open);$('scoreHelp').setAttribute('aria-expanded',String(open))};document.addEventListener('pointerdown',event=>{if(!$('scoreRow').contains(event.target))hideScoreHint()});document.addEventListener('keydown',event=>{if(event.key==='Escape')hideScoreHint()});
 function toast(s){let el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
 function fmt(t){if(!Number.isFinite(t))return'0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return`${m}:${String(s).padStart(2,'0')}`}
-function videoSummaryDuration(){const track=input.videoTrack,span=input.videoClockSpan;return span?(span.end-span.start)/track.timescale:track.duration/track.timescale}
+function videoSummaryDuration(){
+  const track = input.videoTrack, span = input.videoClockSpan;
+  if (span) return (span.end-span.start)/track.timescale;
+  if (track.duration > 0 && track.timescale > 0) return track.duration/track.timescale;
+  return video.duration;
+}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 async function waitUntil(test,timeout=60000){let start=performance.now();while(!test()){if(performance.now()-start>timeout)throw new Error(tr('処理待ちがタイムアウトしました','Processing wait timed out'));await new Promise(r=>setTimeout(r,8))}}
 function b64(s){let bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
@@ -704,14 +783,76 @@ function addDetectionSet(t,dets,maxGap){
   pairs.sort((a,b)=>b.s-a.s);let usedTracks=new Set();for(let p of pairs){if(used.has(p.di)||usedTracks.has(p.track.id))continue;let d=dets[p.di];p.track.keyframes.push({...d,t});p.track.last=t;used.add(p.di);usedTracks.add(p.track.id)}
   for(let i=0;i<dets.length;i++)if(!used.has(i)){let trk=newTrack(false);trk.keyframes.push({...dets[i],t});trk.first=trk.last=t}
 }
-function videoEndTime(){let end=Number.isFinite(video.duration)?video.duration:0;for(let s of input?.videoSamples||[])end=Math.max(end,(s.cts+s.duration)/s.timescale);return end}
-function lastVideoFrameTimeUs(){let last=0;for(let s of input?.videoSamples||[])last=Math.max(last,Math.round(s.cts/s.timescale*1e6));return last}
-function frameRefs(){if(!input)return[];if(!input._frameRefs){let refs=(input.videoSamples||[]).map((s,index)=>({t:s.cts/s.timescale,index,s})).filter(r=>Number.isFinite(r.t)).sort((a,b)=>a.t-b.t||a.index-b.index),out=[];for(let r of refs)if(!out.length||Math.abs(r.t-out[out.length-1].t)>.00005)out.push(r);input._frameRefs=out}return input._frameRefs}
+// Only present the complete video track. Otherwise re-encoding every stored
+// sample can bring back scenes the movie's edit list has trimmed away.
+// Keep raw clocks for AAC checks. Subtract the edit in source ticks before
+// rounding timestamps for WebCodecs, including reordered B-frames.
+function videoStartTicks(track,samples,movieScale){
+  const edits = track.edits;
+  if (edits === undefined || (Array.isArray(edits) && !edits.length)) return 0;
+  if (!Array.isArray(edits) || edits.length !== 1) return null;
+  const edit = edits[0], scale = track.movie_timescale ?? movieScale;
+  const valid = Number.isSafeInteger;
+  if (!valid(scale) || scale <= 0 || !valid(track.timescale) || track.timescale <= 0 ||
+      !valid(edit?.segment_duration) || edit.segment_duration <= 0 ||
+      edit.media_rate_integer !== 1 || edit.media_rate_fraction !== 0 ||
+      !valid(edit.media_time) || edit.media_time < 0) return null;
+  let first = Infinity, end = 0;
+  for (const s of samples) {
+    if (s.timescale !== track.timescale || !valid(s.cts) || !valid(s.duration) ||
+        s.duration <= 0 || !valid(s.cts+s.duration)) return null;
+    first = Math.min(first,s.cts);
+    end = Math.max(end,s.cts+s.duration);
+  }
+  if (edit.media_time !== first ||
+      !audioEditNear(edit.segment_duration,end-first,scale,track.timescale)) return null;
+  return first;
+}
+function videoSampleTime(sample,extraTicks=0){
+  return (sample.cts - (input?.videoStartTicks || 0) + extraTicks) / sample.timescale;
+}
+function videoEndTime(){
+  let end = Number.isFinite(video.duration) ? video.duration : 0;
+  for (const s of input?.videoSamples || []) end = Math.max(end, videoSampleTime(s,s.duration));
+  return end;
+}
+function lastVideoFrameTimeUs(){
+  let last = 0;
+  for (const s of input?.videoSamples || []) last = Math.max(last, Math.round(videoSampleTime(s)*1e6));
+  return last;
+}
+function frameRefs(){
+  if (!input) return [];
+  if (!input._frameRefs) {
+    const refs = (input.videoSamples || []).map((s,index) => ({t:videoSampleTime(s),index,s}))
+      .filter(r => Number.isFinite(r.t)).sort((a,b) => a.t-b.t || a.index-b.index);
+    const out = [];
+    for (const r of refs) if (!out.length || Math.abs(r.t-out.at(-1).t) > .00005) out.push(r);
+    input._frameRefs = out;
+  }
+  return input._frameRefs;
+}
 function frameTimes(){return frameRefs().map(r=>r.t)}
 function nearestFrameRef(t){let refs=frameRefs();if(!refs.length)return null;let lo=0,hi=refs.length;while(lo<hi){let m=(lo+hi)>>1;if(refs[m].t<t)lo=m+1;else hi=m}let i=Math.min(refs.length-1,lo);if(i>0&&Math.abs(refs[i-1].t-t)<=Math.abs(refs[i].t-t))i--;return refs[i]}
-function frameRangeAt(t){let ts=frameTimes(),end=videoEndTime();if(!ts.length)return{first:Math.max(0,t-.02),last:Math.min(end,t+.02)};let lo=0,hi=ts.length;while(lo<hi){let m=(lo+hi)>>1;if(ts[m]<t)lo=m+1;else hi=m}let idx=lo;if(idx>=ts.length)idx=ts.length-1;else if(idx>0&&Math.abs(ts[idx-1]-t)<=Math.abs(ts[idx]-t))idx--;let first=ts[idx],next=idx+1<ts.length?ts[idx+1]:end;if(!(next>first))next=Math.min(end,first+1/30);return{first:Math.max(0,first),last:Math.max(first+.0001,Math.min(end,next))}}
+function frameRangeAt(t){
+  const times = frameTimes(), end = videoEndTime();
+  if (!times.length) return {first:Math.max(0,t-.02), last:Math.min(end,t+.02)};
+  // A paused playhead can fall between two PTS values. The displayed frame
+  // is the one whose half-open interval contains the playhead.
+  const us = Math.round(t*1e6);
+  let lo = 0, hi = times.length;
+  while (lo < hi) {
+    const mid = (lo+hi)>>1;
+    if (Math.round(times[mid]*1e6) <= us) lo = mid+1;
+    else hi = mid;
+  }
+  const index = Math.max(0,lo-1), first = times[index], next = times[index+1] ?? end;
+  return {first:Math.max(0,first), last:Math.max(first+.0001,Math.min(end,next))};
+}
 function manualRangeAt(t,mode){let end=videoEndTime();if(mode==='all')return{first:0,last:end};if(mode==='frame')return frameRangeAt(t);let sec=Math.max(0,+mode||3);return{first:Math.max(0,t-sec),last:Math.min(end,t+sec)}}
-function keyframeBoxAt(track,t,mode=track.interpolation){let k=track.keyframes;if(!k.length)return null;if(k.length===1)return{...k[0]};let i=0;while(i<k.length&&k[i].t<=t)i++;if(i===0)return{...k[0]};if(i>=k.length)return{...k[k.length-1]};let a=k[i-1],b=k[i];if(mode==='hold')return{...a};let span=b.t-a.t||1,p=clamp((t-a.t)/span,0,1);return{x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,w:a.w+(b.w-a.w)*p,h:a.h+(b.h-a.h)*p,score:Math.min(a.score||1,b.score||1)}}
+function keyframeBoxAt(track,t,mode=track.interpolation){let k=track.keyframes;if(!k.length)return null;if(k.length===1)return{...k[0]};
+ if(mode==='hold')return keyframeBoxAt(track,track.fixedAt ?? track.first,'linear');
+ let i=0;while(i<k.length&&k[i].t<=t)i++;if(i===0)return{...k[0]};if(i>=k.length)return{...k[k.length-1]};let a=k[i-1],b=k[i];let span=b.t-a.t||1,p=clamp((t-a.t)/span,0,1);return{x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,w:a.w+(b.w-a.w)*p,h:a.h+(b.h-a.h)*p,score:Math.min(a.score||1,b.score||1)}}
 function setManualRange(track,mode,anchor=currentTime()){if(!track?.manual||!track.keyframes.length)return;let old=track.keyframes.map(k=>({...k})),oldTrack={...track,keyframes:old},range=manualRangeAt(anchor,mode),fallback=keyframeBoxAt(oldTrack,anchor)||old[0],inside=old.filter(k=>k.t>range.first+.0001&&k.t<range.last-.0001),start=keyframeBoxAt(oldTrack,range.first)||fallback,finish=keyframeBoxAt(oldTrack,range.last)||fallback;track.rangeMode=mode;track.first=range.first;track.last=range.last;track.keyframes=[{...start,t:range.first},...inside,{...finish,t:range.last}].sort((a,b)=>a.t-b.t);let dedup=[];for(let k of track.keyframes){if(dedup.length&&Math.abs(k.t-dedup[dedup.length-1].t)<.0001)dedup[dedup.length-1]=k;else dedup.push(k)}track.keyframes=dedup}
 function compactTracks(fps=5){
   const end = videoEndTime(), edgeWindow = Math.max(.25, 1.25 / Math.max(1, fps));
@@ -744,15 +885,15 @@ function paddedBox(b,pct=+$('padding').value||0){let px=b.w*pct/100,py=b.h*pct/1
 
 function serializeBoxPayload(box){if(!box)return undefined;let s=new MP4Box.DataStream();box.write(s);let full=new Uint8Array(s.buffer);return full.slice(8).buffer}
 function getDecoderDescription(){let entry=input.videoSampleEntry;if(entry.avcC)return serializeBoxPayload(entry.avcC);if(entry.hvcC)return serializeBoxPayload(entry.hvcC);return undefined}
-function sampleToChunk(s){return new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:Math.round(s.cts/s.timescale*1e6),duration:Math.max(1,Math.round(s.duration/s.timescale*1e6)),data:s.data})}
+function sampleToChunk(s){return new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:Math.round(videoSampleTime(s)*1e6),duration:Math.max(1,Math.round(s.duration/s.timescale*1e6)),data:s.data})}
 function setCap(id,state,text){let el=$(id);if(!el)return;el.classList.remove('pending','good','bad','warn');el.classList.add(state);el.textContent=text}
-function renderCapabilityStatus(){let da=browserCaps.decoderApi,ea=browserCaps.encoderApi,state=da&&ea?'good':(da||ea?'warn':'bad'),apiText=da&&ea?tr('利用できます','Available'):(da||ea?tr('一部のみ利用できます','Partly available'):tr('利用できません','Unavailable'));setCap('capApi',state,apiText);if(input){let recognized=input.h264||input.hevc,d=recognized&&input.decoderOk;setCap('capDecoder',d?'good':'bad',recognized?(d?tr('開けます','Can open'):tr(`このブラウザでは開けません · ${input.codec}`,`Cannot open in this browser · ${input.codec}`)):tr(`未対応の動画形式 · ${input.codec}`,`Unsupported video format · ${input.codec}`));if(browserCaps.encoder===null)setCap('capEncoder','pending',tr('確認中…','Checking…'));else setCap('capEncoder',browserCaps.encoder?'good':'bad',browserCaps.encoder?tr('保存できます','Can save'):tr('この大きさでは保存できません','Cannot save at this size'))}else{setCap('capDecoder','pending','—');setCap('capEncoder',browserCaps.encoder===false?'bad':'pending',browserCaps.encoder===false?tr('保存機能が利用できません','Saving unavailable'):'—')}}
+function renderCapabilityStatus(){let da=browserCaps.decoderApi,ea=browserCaps.encoderApi,state=da&&ea?'good':(da||ea?'warn':'bad'),apiText=da&&ea?tr('利用できます','Available'):(da||ea?tr('一部のみ利用できます','Partly available'):tr('利用できません','Unavailable'));setCap('capApi',state,apiText);if(input){let recognized=input.h264||input.hevc,d=recognized&&input.decoderOk;setCap('capDecoder',d?'good':'bad',recognized?(d?tr('開けます','Can open'):tr(`このブラウザでは開けません · ${input.codec}`,`Cannot open in this browser · ${input.codec}`)):tr(`未対応の動画形式 · ${input.codec}`,`Unsupported video format · ${input.codec}`));if(input.unsupportedEdit)setCap('capEncoder','bad',tr('編集区間に未対応','Unsupported video edit'));else if(browserCaps.encoder===null)setCap('capEncoder','pending',tr('確認中…','Checking…'));else setCap('capEncoder',browserCaps.encoder?'good':'bad',browserCaps.encoder?tr('保存できます','Can save'):tr('この大きさでは保存できません','Cannot save at this size'))}else{setCap('capDecoder','pending','—');setCap('capEncoder',browserCaps.encoder===false?'bad':'pending',browserCaps.encoder===false?tr('保存機能が利用できません','Saving unavailable'):'—')}}
 function decoderCodecCandidates(codec){let list=[codec];if(/^(hvc1|hev1)\./i.test(codec)&&codec.split('.').length===4)list.push(codec+'.00');return [...new Set(list)]}
 async function checkDecoder(codec,description,width,height){if(!('VideoDecoder'in window))return false;try{let hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),cfg={codec,description,codedWidth:Math.max(2,width|0),codedHeight:Math.max(2,height|0),hardwareAcceleration:hevc?'prefer-hardware':'no-preference'};return (await VideoDecoder.isConfigSupported(cfg)).supported}catch(e){console.warn('VideoDecoder support probe failed',codec,e);return false}}
 async function probeDecoderCodec(codec,description,width,height){for(let candidate of decoderCodecCandidates(codec)){if(await checkDecoder(candidate,description,width,height))return candidate}return null}
 function encoderCodecCandidates(){let list=[];if(input?.h264&&input.codec)list.push(input.codec);list.push('avc1.640034','avc1.640033','avc1.640032','avc1.64002a','avc1.640029','avc1.4d4034','avc1.4d4033','avc1.4d4032','avc1.4d402a','avc1.4d4029','avc1.420034','avc1.420033','avc1.420032','avc1.42002a','avc1.42001f');return [...new Set(list)]}
-async function probeEncoderConfig(w,h,bitrate=3000000){if(!('VideoEncoder'in window))return null;let fps=input?Math.min(60,Math.max(1,input.videoTrack.nb_samples/(input.videoTrack.duration/input.videoTrack.timescale))):30;for(let codec of encoderCodecCandidates()){let cfg={codec,width:Math.max(2,w&~1),height:Math.max(2,h&~1),bitrate,framerate:fps,latencyMode:'realtime',hardwareAcceleration:'no-preference',avc:{format:'avc'}};try{let r=await VideoEncoder.isConfigSupported(cfg);if(r.supported)return r.config}catch(e){console.debug('VideoEncoder candidate rejected',codec,e)}}return null}
-function updateCompatWarnings(){let box=$('compat');if(!box)return;let warnings=[];if(!browserCaps.api&&!input)warnings.push(tr('このブラウザでは動画の読み込み・保存に必要な機能がそろっていません。','This browser is missing features needed to open or save video.'));if(input){let vt=input.videoTrack,at=input.audioTrack,recognized=input.h264||input.hevc,format=input.hevc?'H.265 / HEVC':'H.264';if(!recognized)warnings.push(tr(`この動画の映像形式には対応していません。H.264またはH.265形式のMP4 / MOVを選んでください。（形式: ${vt.codec}）`,`This video format is not supported. Choose an MP4 / MOV with H.264 or H.265 video. (Format: ${vt.codec})`));else if(!('VideoDecoder'in window))warnings.push(tr('このブラウザでは動画を読み込むための機能を利用できません。','This browser cannot use the video-opening feature required by this app.'));else if(!input.decoderOk)warnings.push(tr(`${format}動画ですが、このブラウザ・端末ではこの動画を開けません。（形式: ${vt.codec}）`, `This is ${format} video, but this browser/device cannot open this particular format. (${vt.codec})`));if(input.supported&&!input.encoderOk)warnings.push(tr('動画は開けますが、現在の大きさでは保存できません。1080pまたは720pを試してください。','The video can be opened, but it cannot be saved at the current size. Try 1080p or 720p.'));if(at&&!input.audioOk)warnings.push(input.audioWarning==='timeline'?tr('この動画の音声または映像の時間情報には対応していないため、保存した動画は音声なしになります。',"This video's audio or video timeline cannot be kept safely, so the saved video will be silent."):tr('この動画の音声はそのまま残せないため、保存した動画は音声なしになります。',"This video's audio cannot be kept safely, so the saved video will be silent."))}box.textContent=warnings.join(' ');box.classList.toggle('hidden',warnings.length===0)}
+async function probeEncoderConfig(w,h,bitrate=3000000){if(!('VideoEncoder'in window))return null;let fps=input?Math.min(60,Math.max(1,input.videoSamples.length/(videoSummaryDuration() || video.duration || 1))):30;for(let codec of encoderCodecCandidates()){let cfg={codec,width:Math.max(2,w&~1),height:Math.max(2,h&~1),bitrate,framerate:fps,latencyMode:'realtime',hardwareAcceleration:'no-preference',avc:{format:'avc'}};try{let r=await VideoEncoder.isConfigSupported(cfg);if(r.supported)return r.config}catch(e){console.debug('VideoEncoder candidate rejected',codec,e)}}return null}
+function updateCompatWarnings(){let box=$('compat');if(!box)return;let warnings=[];if(!browserCaps.api&&!input)warnings.push(tr('このブラウザでは動画の読み込み・保存に必要な機能がそろっていません。','This browser is missing features needed to open or save video.'));if(input){let vt=input.videoTrack,at=input.audioTrack,recognized=input.h264||input.hevc,format=input.hevc?'H.265 / HEVC':'H.264';if(input.unsupportedEdit)warnings.push(tr('この動画の編集区間を安全に再現できないため、書き出しを停止しました。動画編集アプリで必要な区間だけを新しいMP4に再エンコードしてから、開き直してください。','Export is disabled because this video’s edits could expose trimmed footage. Re-encode only the intended section as a new MP4 in a video editor, then open that file.'));else if(!recognized)warnings.push(tr(`この動画の映像形式には対応していません。H.264またはH.265形式のMP4 / MOVを選んでください。（形式: ${vt.codec}）`,`This video format is not supported. Choose an MP4 / MOV with H.264 or H.265 video. (Format: ${vt.codec})`));else if(!('VideoDecoder'in window))warnings.push(tr('このブラウザでは動画を読み込むための機能を利用できません。','This browser cannot use the video-opening feature required by this app.'));else if(!input.decoderOk)warnings.push(tr(`${format}動画ですが、このブラウザ・端末ではこの動画を開けません。（形式: ${vt.codec}）`, `This is ${format} video, but this browser/device cannot open this particular format. (${vt.codec})`));if(input.supported&&!input.encoderOk)warnings.push(tr('動画は開けますが、現在の大きさでは保存できません。1080pまたは720pを試してください。','The video can be opened, but it cannot be saved at the current size. Try 1080p or 720p.'));if(!input.unsupportedEdit&&at&&!input.audioOk)warnings.push(input.audioWarning==='timeline'?tr('この動画の音声または映像の時間情報には対応していないため、保存した動画は音声なしになります。',"This video's audio or video timeline cannot be kept safely, so the saved video will be silent."):tr('この動画の音声はそのまま残せないため、保存した動画は音声なしになります。',"This video's audio cannot be kept safely, so the saved video will be silent."))}box.textContent=warnings.join(' ');box.classList.toggle('hidden',warnings.length===0)}
 let encoderProbeId=0;
 async function refreshEncoderSupport(){const id=++encoderProbeId, source=input;if(!source){renderCapabilityStatus();updateCompatWarnings();return false}let {w,h}=outputSize(),cfg=await probeEncoderConfig(w,h,bitrateFor(w,h));if(id!==encoderProbeId||input!==source)return false;browserCaps.encoder=!!cfg;browserCaps.encoderCodec=cfg?.codec||null;input.encoderOk=!!cfg;input.encoderConfig=cfg;renderCapabilityStatus();updateCompatWarnings();setExportEnabled(!!(input.supported&&input.encoderOk&&analysisDone));return !!cfg}
 function initBrowserCapabilities(){browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;if(!browserCaps.encoderApi)browserCaps.encoder=false;renderCapabilityStatus()}
@@ -777,21 +918,68 @@ function restoreVideoTimeline(mp4,track,samples){
 async function parseMp4(f){
  return new Promise((resolve,reject)=>{let mp4=MP4Box.createFile(true),videoSamples=[],audioSamples=[],info=null,ready=false,readingDone=false;mp4.onError=(m,e)=>reject(new Error(`${m}: ${e}`));mp4.onReady=async movie=>{try{info=movie;let vt=movie.videoTracks?.[0];if(!vt)throw new Error(tr('映像トラックがありません','No video track found'));let at=movie.audioTracks?.[0]||null;let vtrak=mp4.getTrackById(vt.id),vEntry=vtrak.mdia.minf.stbl.stsd.entries[0],aEntry=at?mp4.getTrackById(at.id).mdia.minf.stbl.stsd.entries[0]:null;let codec=vt.codec,desc=vEntry.avcC?serializeBoxPayload(vEntry.avcC):(vEntry.hvcC?serializeBoxPayload(vEntry.hvcC):undefined);let h264=/^(avc1|avc3)(?:\.|$)/i.test(codec),hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),recognized=h264||hevc;let decoderCodec=recognized?await probeDecoderCodec(codec,desc,vt.video.width,vt.video.height):null,decoderOk=!!decoderCodec,supported=!!(recognized&&decoderOk),rotation=rotationFromTrackMatrix(vt.matrix),codedW=vt.video.width,codedH=vt.video.height;if(rotation===0&&video.videoWidth===codedH&&video.videoHeight===codedW&&codedW!==codedH)rotation=90;let rotated=rotation===90||rotation===270,displayW=rotated?codedH:codedW,displayH=rotated?codedW:codedH,browserVideoOriented=video.videoWidth===displayW&&video.videoHeight===displayH;input={info:movie,videoTrack:vt,audioTrack:at,videoSampleEntry:vEntry,audioSampleEntry:aEntry,videoSamples,audioSamples,supported,codec,decoderCodec,h264,hevc,decoderOk,encoderOk:false,encoderConfig:null,rotation,displayWidth:displayW,displayHeight:displayH,browserVideoOriented};mp4.setExtractionOptions(vt.id,'video',{nbSamples:250});if(at)mp4.setExtractionOptions(at.id,'audio',{nbSamples:500});mp4.start();ready=true;if(readingDone)finish()}catch(e){reject(e)}};
  mp4.onSamples=(id,user,samples)=>{let dest=user==='video'?videoSamples:user==='audio'?audioSamples:null;if(dest){for(let x of samples)dest.push({data:new Uint8Array(x.data),is_sync:x.is_sync,cts:x.cts,dts:x.dts,duration:x.duration,timescale:x.timescale,number:x.number})}if(samples.length)mp4.releaseUsedSamples(id,samples[samples.length-1].number+1)};
- function finish(){try{mp4.flush();const timeline=restoreVideoTimeline(mp4,input.videoTrack,videoSamples);input.videoSamples=timeline.samples;input.videoClockSpan=timeline.span;input.audioSourceTimelineOk=timeline.ok&&sourceTimelineMatches(mp4,input.audioTrack,audioSamples);setTimeout(()=>resolve(input),0)}catch(e){reject(e)}}
- (async()=>{try{const CH=8*1024*1024;let off=0;while(off<f.size){let ab=await f.slice(off,Math.min(f.size,off+CH)).arrayBuffer();ab.fileStart=off;mp4.appendBuffer(ab,off+ab.byteLength>=f.size);off+=ab.byteLength}readingDone=true;if(ready)finish()}catch(e){reject(e)}})();
+ function finish(){try{mp4.flush();
+   if (!videoSamples.length) throw new Error(tr('読み込める映像がありません','No readable video samples'));
+   const timeline=restoreVideoTimeline(mp4,input.videoTrack,videoSamples);input.videoSamples=timeline.samples;input.videoClockSpan=timeline.span;
+   input.videoStartTicks=videoStartTicks(input.videoTrack,timeline.samples,input.info.timescale);
+   if (input.videoStartTicks === null || (!timeline.ok && input.videoTrack.edits?.length)) {
+     input.unsupportedEdit = true;
+     input.supported = false;
+   }
+   input.audioSourceTimelineOk=timeline.ok&&sourceTimelineMatches(mp4,input.audioTrack,audioSamples);setTimeout(()=>resolve(input),0)}catch(e){reject(e)}}
+ (async()=>{try{const CH=8*1024*1024;let off=0;while(off<f.size){let ab=await f.slice(off,Math.min(f.size,off+CH)).arrayBuffer();ab.fileStart=off;mp4.appendBuffer(ab,off+ab.byteLength>=f.size);off+=ab.byteLength}readingDone=true;if(ready)finish();else if(!info)reject(new Error(tr('MP4 / MOVの動画情報がありません','Missing MP4 / MOV metadata')))}catch(e){reject(e)}})();
  })
+}
+
+function renderSourceInfo(){
+  if (!input && !switchingVideo) updateCompatWarnings();
+  if (fileLoadFailed) {
+    $('meta').textContent = tr('動画を読み込めませんでした。別のMP4 / MOVを選択してください。','Could not open this video. Choose another MP4 / MOV.');
+    $('analysisStatus').textContent = tr('動画を開けません','Could not open video');
+    return;
+  }
+  if (!input?.videoTrack || !file) {
+    if (switchingVideo) {
+      $('meta').textContent = tr('読み込み中…','Opening video…');
+      $('analysisStatus').textContent = tr('動画を確認しています…','Checking video…');
+    } else if (session) {
+      $('analysisStatus').textContent = tr('顔検出モデルを準備しました','Face detector ready');
+    }
+    return;
+  }
+  const vt = input.videoTrack, dd = displayDims();
+  const coded = `${vt.video.width}×${vt.video.height}`, shown = `${dd.w}×${dd.h}`;
+  const resolution = shown === coded ? shown : shown + tr(`（内部 ${coded}）`,` (stored as ${coded})`);
+  const codec = input.h264 ? 'H.264' : input.hevc ? 'H.265 / HEVC' : vt.codec;
+  const parts = [`${codec} · ${resolution}`, fmt(videoSummaryDuration())];
+  if (input.audioTrack) parts.push(tr('音声あり','audio'));
+  $('meta').textContent = `${(file.size/1048576).toFixed(1)} MB · ${parts.join(' · ')}`;
+  if (input.unsupportedEdit) $('analysisStatus').textContent = tr('編集区間を安全に再現できないため、顔検出と保存はできません。','These edits prevent safe face detection and export.');
+  else if (!input.supported) $('analysisStatus').textContent = tr('この動画はこのブラウザで読み込めません。上の対応状況を確認してください。','This video cannot be opened in this browser. Check the compatibility status above.');
+  else if (pendingAutoAnalyze) $('analysisStatus').textContent = tr('動画を読み込みました。顔を自動で探します…','Video opened. Finding faces automatically…');
+  updateCompatWarnings();
 }
 
 async function loadFile(f){
  if(busy)return;
  resetReviewHistory();
  clearExportResult();
- busy=true;switchingVideo=true;pendingAutoAnalyze=false;manualMode=false;drag=null;video.pause();stopPlaybackPreview();clearReviewFrame();analysisFrameInfo.clear();lastRenderTime=-1;canvas.classList.remove('manual-editing','manual-active');analysisDone=false;setExportEnabled(false);tracks=[];nextTrackId=1;selectedTrackId=null;input=null;$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');browserCaps.encoder=null;browserCaps.encoderCodec=null;if(canvas.width&&canvas.height){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#15171a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}$('seek').value=0;$('seek').max=0;$('time').textContent='0:00 / 0:00';$('marks').innerHTML='';$('analysisBar').style.width='0%';setAnalysisPreviewProgress(false,0);renderTracks();renderCapabilityStatus();$('analyze').disabled=true;$('redetectFrame').disabled=true;$('export').disabled=true;$('transport').classList.add('hidden');$('tracksPanel').classList.add('hidden');$('compat').classList.add('hidden');setManualEnabled(false);$('analysisStatus').textContent=tr('動画を確認しています…','Checking video…');$('fileName').textContent=f.name;$('fileName').title=f.name;$('meta').textContent=tr('読み込み中…','Opening video…');try{if(!mp4boxReady)mp4boxReady=initMp4Box();await mp4boxReady;file=f;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(f);sourceBase=(f.name||'video').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'video';$('outputName').value=`${sourceBase}-redacted.mp4`;
+ busy=true;switchingVideo=true;fileLoadFailed=false;pendingAutoAnalyze=false;manualMode=false;drag=null;video.pause();stopPlaybackPreview();clearReviewFrame();analysisFrameInfo.clear();lastRenderTime=-1;canvas.classList.remove('manual-editing','manual-active');analysisDone=false;setExportEnabled(false);tracks=[];nextTrackId=1;selectedTrackId=null;input=null;$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');browserCaps.encoder=null;browserCaps.encoderCodec=null;if(canvas.width&&canvas.height){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#15171a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}$('seek').value=0;$('seek').max=0;$('time').textContent='0:00 / 0:00';$('marks').innerHTML='';$('analysisBar').style.width='0%';setAnalysisPreviewProgress(false,0);renderTracks();renderCapabilityStatus();$('analyze').disabled=true;$('redetectFrame').disabled=true;$('export').disabled=true;$('transport').classList.add('hidden');$('tracksPanel').classList.add('hidden');$('compat').classList.add('hidden');setManualEnabled(false);$('fileName').textContent=f.name;$('fileName').title=f.name;renderSourceInfo();try{if(!mp4boxReady)mp4boxReady=initMp4Box();await mp4boxReady;file=f;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(f);sourceBase=(f.name||'video').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'video';$('outputName').value=`${sourceBase}-redacted.mp4`;
    video.preload='auto';video.src=fileUrl;video.load();await new Promise((res,rej)=>{let done=false,finish=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);res()},onData=()=>finish(),onError=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);rej(new Error(tr('動画を開けません','Could not open video')))};video.addEventListener('loadeddata',onData);video.addEventListener('error',onError)});video.currentTime=0;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('seek').max=video.duration;$('seek').value=0;$('transport').classList.remove('hidden');$('viewer').classList.remove('empty');$('viewer').classList.add('has-video');setManualEnabled(false);drawPreview(true,0);
-   await parseMp4(f);let vt=input.videoTrack,at=input.audioTrack;refreshAudioSupport();let dd=displayDims(),coded=`${vt.video.width}×${vt.video.height}`,shown=`${dd.w}×${dd.h}`,resolutionLabel=shown;if(shown!==coded)resolutionLabel+=tr(`（内部 ${coded}）`,` (stored as ${coded})`);let parts=[`${input.h264?'H.264':(input.hevc?'H.265 / HEVC':vt.codec)} · ${resolutionLabel}`,`${fmt(videoSummaryDuration())}`];if(at)parts.push(tr('音声あり','audio'));$('meta').textContent=`${(f.size/1048576).toFixed(1)} MB · ${parts.join(' · ')}`;canvas.width=dd.w;canvas.height=dd.h;
-   browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;renderCapabilityStatus();await refreshEncoderSupport();updateCompatWarnings();
-   $('analyze').disabled=!(session&&input.supported);setManualEnabled(!!input.supported);$('redetectFrame').disabled=!(session&&input.supported);setExportEnabled(false);pendingAutoAnalyze=!!input.supported;$('analysisStatus').textContent=input.supported?tr('動画を読み込みました。顔を自動で探します…','Video opened. Finding faces automatically…'):tr('この動画はこのブラウザで読み込めません。上の対応状況を確認してください。','This video cannot be opened in this browser. Check the compatibility status above.');drawPreview(true)
- }catch(e){console.error(e);input=null;file=null;if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=''}video.removeAttribute('src');video.load();$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');$('transport').classList.add('hidden');setManualEnabled(false);$('meta').textContent=tr('動画を読み込めませんでした。別のMP4 / MOVを選択してください。','Could not open this video. Choose another MP4 / MOV.');toast(tr('読み込みに失敗: ','Load failed: ')+e.message);$('analysisStatus').textContent=e.message}finally{switchingVideo=false;busy=false;startAutoAnalysisIfReady()}}
+   await parseMp4(f);refreshAudioSupport();let dd=displayDims();canvas.width=dd.w;canvas.height=dd.h;
+   browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;renderCapabilityStatus();await refreshEncoderSupport();
+   $('analyze').disabled=!(session&&input.supported);setManualEnabled(!!input.supported);$('redetectFrame').disabled=!(session&&input.supported);setExportEnabled(false);pendingAutoAnalyze=!!input.supported;renderSourceInfo();drawPreview(true)
+ }catch(e){console.error(e);input=null;file=null;if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=''}video.removeAttribute('src');video.load();$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');$('transport').classList.add('hidden');setManualEnabled(false);
+   fileLoadFailed=true;
+   $('keepAudio').checked=false;
+   $('keepAudio').disabled=true;
+   $('seek').max=0;
+   $('time').textContent='0:00 / 0:00';
+   renderCapabilityStatus();
+   updateCompatWarnings();
+   renderSourceInfo();
+   toast(tr('読み込みに失敗: ','Load failed: ')+e.message);
+ }finally{switchingVideo=false;busy=false;startAutoAnalysisIfReady()}}
 function setManualEnabled(ok){let enabled=!!(ok&&input?.supported);$('manual').disabled=!enabled;$('quickManual').disabled=!enabled}
 function setExportEnabled(ok){
   const enabled = Boolean(ok && input?.supported && input?.encoderOk && !busy);
@@ -816,7 +1004,14 @@ async function analyzeVideo(){if(!input?.supported||!session||busy)return;
  }catch(e){analysisDone=false;autoReviewAfterAnalysis=false;console.error(e);$('analysisStatus').textContent=tr('顔を探せませんでした: ','Could not find faces: ')+e.message;toast(e.message)}finally{analysisActive=false;if(decoder){try{decoder.close()}catch{}}busy=false;setManualEnabled(true);renderTracks();setAnalysisPreviewProgress(false);$('analyze').disabled=!(session&&input?.supported);$('redetectFrame').disabled=!(session&&input?.supported);setExportEnabled(!!input?.supported&&!!input?.encoderOk&&analysisDone);renderReviewState(currentTime());if(autoReviewAfterAnalysis)queueMicrotask(()=>startContinuousReviewPlayback(true,true))}}
 
 function clearReviewFrame(){reviewDecodeToken++;if(reviewFrame){try{reviewFrame.close()}catch{}}reviewFrame=null;reviewFrameTime=null;reviewDecoding=false}
-function currentTime(){if(reviewFrame&&video.paused&&Number.isFinite(reviewFrameTime))return reviewFrameTime;return Number.isFinite(video.currentTime)?video.currentTime:0}
+function currentTime(){
+  if (reviewFrame && video.paused && Number.isFinite(reviewFrameTime)) return reviewFrameTime;
+  if (!Number.isFinite(video.currentTime)) return 0;
+  if (input && video.paused && video.duration > 0 && video.currentTime >= video.duration) {
+    return frameRefs().at(-1)?.t ?? video.currentTime;
+  }
+  return video.currentTime;
+}
 function sourceDims(){return{w:input?.videoTrack?.video?.width||video.videoWidth||canvas.width,h:input?.videoTrack?.video?.height||video.videoHeight||canvas.height}}
 function normalizeRotation(v){v=Math.round((+v||0)/90)*90;return((v%360)+360)%360}
 function rotationFromTrackMatrix(matrix){if(!matrix||matrix.length<5)return 0;let a=(+matrix[0]||0)/65536,b=(+matrix[1]||0)/65536;if(Math.hypot(a,b)<.2)return 0;return normalizeRotation(Math.atan2(b,a)*180/Math.PI)}
@@ -825,7 +1020,10 @@ function codedBoxToDisplay(b){if(!b)return null;let {w:W,h:H}=sourceDims(),r=inp
 function displayBoxToCoded(b){if(!b)return null;let {w:W,h:H}=sourceDims(),r=input?.rotation||0;if(r===90)return{x:b.y,y:H-(b.x+b.w),w:b.h,h:b.w,score:b.score};if(r===180)return{x:W-(b.x+b.w),y:H-(b.y+b.h),w:b.w,h:b.h,score:b.score};if(r===270)return{x:W-(b.y+b.h),y:b.x,w:b.h,h:b.w,score:b.score};return{x:b.x,y:b.y,w:b.w,h:b.h,score:b.score}}
 function drawOrientedSource(targetCtx,source,w,h){let r=input?.rotation||0;targetCtx.save();targetCtx.setTransform(1,0,0,1,0,0);targetCtx.clearRect(0,0,w,h);if(r===90){targetCtx.translate(w,0);targetCtx.rotate(Math.PI/2);targetCtx.drawImage(source,0,0,h,w)}else if(r===180){targetCtx.translate(w,h);targetCtx.rotate(Math.PI);targetCtx.drawImage(source,0,0,w,h)}else if(r===270){targetCtx.translate(0,h);targetCtx.rotate(-Math.PI/2);targetCtx.drawImage(source,0,0,h,w)}else targetCtx.drawImage(source,0,0,w,h);targetCtx.restore()}
 function drawPreviewSource(source){let dd=displayDims();if(source===video&&input?.browserVideoOriented!==false){ctx.drawImage(source,0,0,canvas.width,canvas.height);return}drawOrientedSource(ctx,source,canvas.width,canvas.height)}
-function fmtPts(t){if(!Number.isFinite(t))return'0:00.000';let m=Math.floor(t/60),s=t-m*60;return`${m}:${s.toFixed(3).padStart(6,'0')}`}
+function fmtPts(t){
+  const ms = Number.isFinite(t) ? Math.max(0,Math.round(t*1000)) : 0;
+  return `${Math.floor(ms/60000)}:${((ms%60000)/1000).toFixed(3).padStart(6,'0')}`;
+}
 function setAnalysisFrameInfo(timestampUs,count,kind='sampled'){analysisFrameInfo.set(Math.round(timestampUs),{count,kind})}
 function analysisInfoAt(t){let us=Math.round(t*1e6),direct=analysisFrameInfo.get(us);if(direct)return direct;let ref=nearestFrameRef(t);if(!ref)return null;let tol=Math.max(800,Math.round(((ref.s.duration||1)/ref.s.timescale)*1e6*.45));if(Math.abs(ref.t-t)*1e6>tol)return null;return analysisFrameInfo.get(Math.round(ref.t*1e6))||null}
 function renderReviewState(t=currentTime()){updateReviewButtons(t);let el=$('reviewState'),pts=$('reviewPts');if(!el||!pts)return;el.className='review-state';pts.textContent=tr(`動画位置 ${fmtPts(t)}`,`Position ${fmtPts(t)}`);if(!video.paused&&!video.ended){el.classList.add('playing');el.textContent=tr('再生中','Playing');return}if(reviewDecoding){el.classList.add('busy');el.textContent=tr('1コマ読み込み中','Loading frame');return}let info=analysisInfoAt(t);if(info){el.classList.add('good');let label=info.kind==='redetect'?tr('再検出','Re-detected'):tr('自動検出','Auto-detected');el.textContent=`${label} · ${info.count}${tr('人',' face'+(info.count===1?'':'s'))}`;return}if(analysisDone){el.classList.add('warn');el.textContent=tr('前後から位置を予測','Position estimated');return}el.textContent=tr('まだ顔を探していません','Not checked yet')}
@@ -839,8 +1037,31 @@ function readMaskStyle(){
 function drawEffect(targetCtx,b,scaleX,scaleY,style){let pb=paddedBox(b,style.padding),x=pb.x*scaleX,y=pb.y*scaleY,w=pb.w*scaleX,h=pb.h*scaleY,W=targetCtx.canvas.width,H=targetCtx.canvas.height;x=clamp(x,0,W);y=clamp(y,0,H);w=clamp(w,1,W-x);h=clamp(h,1,H-y);if(w<=1||h<=1)return;let eff=style.effect;
  if(eff==='fill'){targetCtx.save();targetCtx.fillStyle=style.fillColor;targetCtx.beginPath();targetCtx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);targetCtx.fill();targetCtx.restore();return}
  if(eff==='emoji'){let em=style.emoji;targetCtx.save();targetCtx.font=`${Math.max(12,Math.round(Math.max(w,h)*.92))}px system-ui,"Apple Color Emoji","Segoe UI Emoji"`;targetCtx.textAlign='center';targetCtx.textBaseline='middle';targetCtx.fillText(em,x+w/2,y+h/2);targetCtx.restore();return}
- let sx=Math.floor(x),sy=Math.floor(y),sw=Math.max(1,Math.ceil(w)),sh=Math.max(1,Math.ceil(h));scratch.width=sw;scratch.height=sh;scratchCtx.clearRect(0,0,sw,sh);scratchCtx.filter='none';scratchCtx.drawImage(targetCtx.canvas,sx,sy,sw,sh,0,0,sw,sh);
- if(eff==='blur'){targetCtx.save();targetCtx.filter=`blur(${style.blurSize}px)`;targetCtx.drawImage(scratch,sx,sy,sw,sh);targetCtx.restore()}else{let block=Math.max(4,style.pixelSize),dw=Math.max(1,Math.round(sw/block)),dh=Math.max(1,Math.round(sh/block));let small=document.createElement('canvas');small.width=dw;small.height=dh;let sc=small.getContext('2d');sc.imageSmoothingEnabled=false;sc.drawImage(scratch,0,0,dw,dh);targetCtx.save();targetCtx.imageSmoothingEnabled=false;targetCtx.drawImage(small,0,0,dw,dh,sx,sy,sw,sh);targetCtx.restore()}}
+ // Downsample to an opaque layer before applying blur. Drawing a filtered
+ // transparent crop directly over the original can reveal small faces.
+ const sx = Math.floor(x), sy = Math.floor(y);
+ const sw = Math.min(W, Math.ceil(x+w)) - sx, sh = Math.min(H, Math.ceil(y+h)) - sy;
+ const blur = eff === 'blur';
+ const amount = blur ? Math.max(2, style.blurSize) : Math.max(4, style.pixelSize);
+ const dw = Math.max(1, Math.round(sw/amount)), dh = Math.max(1, Math.round(sh/amount));
+ if (scratch.width !== dw) scratch.width = dw;
+ if (scratch.height !== dh) scratch.height = dh;
+ scratchCtx.imageSmoothingEnabled = blur;
+ if (blur) scratchCtx.imageSmoothingQuality = 'high';
+ scratchCtx.drawImage(targetCtx.canvas,sx,sy,sw,sh,0,0,dw,dh);
+ targetCtx.save();
+ targetCtx.imageSmoothingEnabled = blur;
+ targetCtx.drawImage(scratch,sx,sy,sw,sh);
+ // The opaque, smoothed layer also covers browsers without canvas filters.
+ if (blur && 'filter' in targetCtx && (dw > 1 || dh > 1)) {
+   targetCtx.beginPath();
+   targetCtx.rect(sx,sy,sw,sh);
+   targetCtx.clip();
+   targetCtx.filter = `blur(${amount}px)`;
+   targetCtx.drawImage(scratch,sx,sy,sw,sh);
+ }
+ targetCtx.restore();
+}
 function drawPreview(force=false,mediaTime=null){if(!file||!video.videoWidth)return;let t=Number.isFinite(mediaTime)?mediaTime:currentTime();if(!force&&Math.abs(t-lastRenderTime)<.005&&!drag)return;lastRenderTime=t;let dd=displayDims();if(canvas.width!==dd.w||canvas.height!==dd.h){canvas.width=dd.w;canvas.height=dd.h}let exactSource=video.paused&&reviewFrame&&Number.isFinite(reviewFrameTime)&&Math.abs(reviewFrameTime-t)<.002?reviewFrame:video;try{drawPreviewSource(exactSource)}catch{try{ctx.drawImage(video,0,0,canvas.width,canvas.height)}catch{}}let sx=canvas.width/dd.w,sy=canvas.height/dd.h,style=readMaskStyle();for(let track of tracks){let b=boxAt(track,t);if(b)drawEffect(ctx,codedBoxToDisplay(b),sx,sy,style)}
  let st=tracks.find(x=>x.id===selectedTrackId);if(st){let b=boxAt(st,t,true);if(b){let p=paddedBox(codedBoxToDisplay(b),0);ctx.save();ctx.strokeStyle='#ffbf2f';ctx.lineWidth=Math.max(2,canvas.width/500);ctx.setLineDash([8,6]);ctx.strokeRect(p.x*sx,p.y*sy,p.w*sx,p.h*sy);ctx.restore()}}
  $('seek').value=t;$('time').textContent=`${fmt(t)} / ${fmt(video.duration)}`;renderReviewState(t)}
@@ -851,7 +1072,38 @@ function updatePlayButton(){
   $('playIcon').setAttribute('d', playing ? 'M3 2h4v12H3zm6 0h4v12H9z' : 'M3 1v14l11-7z');
   $('playLabel').textContent = playing ? tr('一時停止','Pause') : tr('連続再生','Continuous play');
 }
-async function decodeExactReviewFrame(t){let target=nearestFrameRef(t);if(!target)throw new Error(tr('この場面の情報を取得できません','Frame information is unavailable'));let samples=input.videoSamples,start=target.index;while(start>0&&!samples[start].is_sync)start--;let targetUs=Math.round(target.t*1e6),best=null,bestDiff=Infinity,decodeError=null;let decoder=new VideoDecoder({output:f=>{let d=Math.abs(f.timestamp-targetUs);if(d<bestDiff){if(best)try{best.close()}catch{}best=f.clone();bestDiff=d}f.close()},error:e=>{decodeError=e}});decoder.configure({codec:input.decoderCodec||input.codec,description:getDecoderDescription(),optimizeForLatency:false});for(let i=start;i<=target.index;i++){if(decodeError)throw decodeError;decoder.decode(sampleToChunk(samples[i]));if((i-start)%40===39)await waitUntil(()=>decoder.decodeQueueSize<12,30000)}await decoder.flush();decoder.close();if(decodeError)throw decodeError;if(!best)throw new Error(tr('この1コマを読み込めませんでした','Could not load this frame'));return{frame:best,t:best.timestamp/1e6,target}}
+async function decodeExactReviewFrame(t){
+  const target = nearestFrameRef(t), token = reviewDecodeToken;
+  if (!target) throw new Error(tr('この場面の情報を取得できません','Frame information is unavailable'));
+  const samples = input.videoSamples, targetUs = Math.round(target.t*1e6);
+  let start = target.index, exact = null, decodeError = null;
+  while (start > 0 && !samples[start].is_sync) start--;
+  const decoder = new VideoDecoder({
+    output(frame){
+      if (!exact && frame.timestamp === targetUs) exact = frame;
+      else frame.close();
+    },
+    error(e){decodeError = e}
+  });
+  try {
+    decoder.configure({codec:input.decoderCodec || input.codec, description:getDecoderDescription(), optimizeForLatency:false});
+    for (let i = start; i <= target.index; i++) {
+      if (decodeError) throw decodeError;
+      if (token !== reviewDecodeToken) throw new Error('Frame request superseded');
+      decoder.decode(sampleToChunk(samples[i]));
+      if ((i-start)%40 === 39) await waitUntil(() => decodeError || token !== reviewDecodeToken || decoder.decodeQueueSize < 12,30000);
+    }
+    await decoder.flush();
+    if (decodeError) throw decodeError;
+    if (!exact) throw new Error(tr('この1コマを読み込めませんでした','Could not load this frame'));
+    const frame = exact;
+    exact = null;
+    return {frame, t:targetUs/1e6, target};
+  } finally {
+    try {decoder.close()} catch {}
+    exact?.close();
+  }
+}
 async function showExactFrameAt(t,{syncVideo=true}={}){if(!input?.supported||busy)return null;let token=++reviewDecodeToken;video.pause();stopPlaybackPreview();reviewDecoding=true;renderReviewState(t);try{let r=await decodeExactReviewFrame(t);if(token!==reviewDecodeToken){r.frame.close();return null}if(reviewFrame)try{reviewFrame.close()}catch{}reviewFrame=r.frame;reviewFrameTime=r.t;if(syncVideo&&Math.abs(video.currentTime-r.t)>.0005)video.currentTime=clamp(r.t,0,Math.max(0,video.duration));drawPreview(true,r.t);return r}catch(e){if(token===reviewDecodeToken){console.warn('Exact frame decode failed',e);toast(tr('この1コマの読み込みに失敗しました: ','Frame load failed: ')+e.message)}return null}finally{if(token===reviewDecodeToken){reviewDecoding=false;renderReviewState(currentTime())}}}
 async function startContinuousReviewPlayback(restart=false,automatic=false){if(!file||busy||switchingVideo)return false;try{let start=restart?0:currentTime();clearReviewFrame();if(restart||video.ended||start>=Math.max(0,video.duration-.002))start=0;if(Math.abs(video.currentTime-start)>.002)video.currentTime=start;await video.play();return true}catch(e){console.warn('Continuous review playback failed',e);toast(automatic?tr('顔検出は完了しましたが、ブラウザの自動再生制限で再生を開始できませんでした。「連続再生」を押してください。','Face detection finished, but browser autoplay restrictions blocked playback. Press Continuous play.'):tr('連続再生を開始できませんでした。ブラウザの動画再生設定を確認してください。','Could not start continuous playback. Check your browser media playback settings.'));updatePlayButton();return false}}
 async function toggleReviewPlayback(){if(!file||busy)return;if(!video.paused){video.pause();return}await startContinuousReviewPlayback(false,false)}
@@ -866,7 +1118,7 @@ function applyRedetectionAt(t,dets){
    track.keyframes = kept;
  }
  let pairs=[];for(let pi=0;pi<preds.length;pi++)for(let di=0;di<dets.length;di++){let sc=matchScore(preds[pi].box,dets[di]);if(sc>.14)pairs.push({sc,pi,di})}pairs.sort((a,b)=>b.sc-a.sc);let usedP=new Set(),usedD=new Set();for(let p of pairs){if(usedP.has(p.pi)||usedD.has(p.di))continue;let trk=preds[p.pi].track;trk.reviewed=false;trk.keyframes.push({...dets[p.di],t,forced:true});usedP.add(p.pi);usedD.add(p.di)}for(let i=0;i<dets.length;i++)if(!usedD.has(i)){let trk=newTrack(false);trk.keyframes.push({...dets[i],t,forced:true});trk.first=trk.last=t}tracks=tracks.filter(tk=>tk.manual||tk.keyframes.length);compactTracks(fps)}
-async function redetectCurrentFrame(){if(!input?.supported||!session||busy||reviewDecoding)return;video.pause();$('redetectFrame').disabled=true;let r=null,owned=null;try{r=await showExactFrameAt(currentTime());if(!r||!reviewFrame)return;owned=reviewFrame.clone();
+async function redetectCurrentFrame(){if(!input?.supported||!session||busy||reviewDecoding)return;video.pause();$('redetectFrame').disabled=true;let r=null,owned=null;try{r=await showExactFrameAt(frameRangeAt(currentTime()).first);if(!r||!reviewFrame)return;owned=reviewFrame.clone();
  const token=reviewDecodeToken, t=reviewFrameTime, dets=await detectFrame(owned);
  if (token !== reviewDecodeToken || busy) return;
  applyRedetectionAt(t,dets);setAnalysisFrameInfo(Math.round(t*1e6),dets.length,'redetect');$('tracksPanel').classList.remove('hidden');renderTracks();renderMarks();drawPreview(true,t);toast(tr(`この場面の顔を探し直しました（${dets.length}人）。`,`Checked faces again here (${dets.length} face${dets.length===1?'':'s'}).`))}catch(e){console.error(e);toast(tr('顔の探し直しに失敗: ','Re-check failed: ')+e.message)}finally{if(owned)owned.close();$('redetectFrame').disabled=!(session&&input?.supported)||busy;renderReviewState(currentTime())}}
@@ -896,7 +1148,7 @@ bindPlaybackRate(video, $('playbackRate'));
 bindPlaybackRate($('exportVideo'), $('exportRate'));
 
 function manualRangeLabel(t){let mode=t.rangeMode||'3';if(mode==='frame')return tr('1コマだけ','1 frame only');if(mode==='all')return tr('動画全体','whole video');return tr(`前後${mode}秒`,`±${mode} sec`)}
-function manualAnchorTime(t){if(!t?.manual)return currentTime();if(Number.isFinite(t.anchorTime))return clamp(t.anchorTime,0,videoEndTime());if(t.keyframes?.length){let mid=(t.first+t.last)/2,best=t.keyframes[0];for(let k of t.keyframes)if(Math.abs(k.t-mid)<Math.abs(best.t-mid))best=k;return clamp(best.t,0,videoEndTime())}return clamp(t.first||0,0,videoEndTime())}
+function manualAnchorTime(t){if(!t?.manual)return currentTime();if(t.rangeMode==='frame')return t.first;if(Number.isFinite(t.anchorTime))return clamp(t.anchorTime,0,videoEndTime());if(t.keyframes?.length){let mid=(t.first+t.last)/2,best=t.keyframes[0];for(let k of t.keyframes)if(Math.abs(k.t-mid)<Math.abs(best.t-mid))best=k;return clamp(best.t,0,videoEndTime())}return clamp(t.first||0,0,videoEndTime())}
 function syncManualControls(t){if(!t?.manual)return;$('manualDuration').value=t.rangeMode||'3';$('manualInterp').value=t.interpolation||'linear';if(typeof syncManualMobileUi==='function')syncManualMobileUi()}
 function maskSummaryCounts(){
   let auto=0, autoTotal=0, manual=0, manualTotal=0, disabled=0, flagged=0, pending=0, reviewed=dismissedCount;
@@ -1196,11 +1448,68 @@ $('cancelManual').onclick = cancelManual;
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && manualMode && !document.querySelector('dialog[open]')) cancelManual();
 });
-canvas.addEventListener('pointercancel', () => { drag = null; drawPreview(true); });
-function pointerPos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
-canvas.addEventListener('pointerdown',e=>{if(!file||busy)return;let p=pointerPos(e),dd=displayDims(),dsx=dd.w/canvas.width,dsy=dd.h/canvas.height;if(manualMode){drag={kind:'new',x:p.x,y:p.y,cx:p.x,cy:p.y,dsx,dsy};canvas.setPointerCapture(e.pointerId);return}let st=tracks.find(x=>x.id===selectedTrackId&&x.manual);if(st){let b=boxAt(st,currentTime());if(b){let db=codedBoxToDisplay(b),bx=db.x/dsx,by=db.y/dsy,bw=db.w/dsx,bh=db.h/dsy;if(p.x>=bx&&p.x<=bx+bw&&p.y>=by&&p.y<=by+bh){drag={kind:'move',start:p,orig:b,origDisplay:db,track:st,dsx,dsy};canvas.setPointerCapture(e.pointerId)}}}});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;let p=pointerPos(e);if(drag.kind==='new'){drag.cx=p.x;drag.cy=p.y;drawPreview(true);ctx.save();ctx.strokeStyle='#ffbf2f';ctx.lineWidth=3;ctx.strokeRect(Math.min(drag.x,p.x),Math.min(drag.y,p.y),Math.abs(p.x-drag.x),Math.abs(p.y-drag.y));ctx.restore()}else if(drag.kind==='move'){let dx=(p.x-drag.start.x)*drag.dsx,dy=(p.y-drag.start.y)*drag.dsy;let t=currentTime(),track=drag.track,db={...drag.origDisplay,x:drag.origDisplay.x+dx,y:drag.origDisplay.y+dy},cb=displayBoxToCoded(db),b={...drag.orig,...cb,t};let idx=track.keyframes.findIndex(k=>Math.abs(k.t-t)<.08);if(idx>=0)track.keyframes[idx]=b;else track.keyframes.push(b);track.keyframes.sort((a,b)=>a.t-b.t);track.first=track.keyframes[0].t;track.last=track.keyframes[track.keyframes.length-1].t;drawPreview(true)}});
-canvas.addEventListener('pointerup',e=>{if(!drag)return;if(drag.kind==='new'){let x=Math.min(drag.x,drag.cx),y=Math.min(drag.y,drag.cy),w=Math.abs(drag.cx-drag.x),h=Math.abs(drag.cy-drag.y);if(w>12&&h>12){let dd=displayDims(),dsx=dd.w/canvas.width,dsy=dd.h/canvas.height,t=currentTime(),trk=newTrack(true),db={x:x*dsx,y:y*dsy,w:w*dsx,h:h*dsy,score:1},b=displayBoxToCoded(db),mode=$('manualDuration').value,range=manualRangeAt(t,mode);trk.rangeMode=mode;trk.interpolation=$('manualInterp').value;trk.anchorTime=t;trk.first=range.first;trk.last=range.last;let times=[range.first,clamp(t,range.first,range.last),range.last].sort((a,b)=>a-b),unique=[];for(let q of times)if(!unique.length||Math.abs(q-unique[unique.length-1])>.0001)unique.push(q);trk.keyframes=unique.map(q=>({...b,t:q}));selectedTrackId=trk.id;canvas.classList.add('manual-editing');$('tracksPanel').classList.remove('hidden');renderTracks();toast(tr('手動で隠す範囲を追加しました。枠をドラッグして位置を調整できます。適用時間や動きの追い方は後から変更できます。','Manual cover added. Drag the outline to reposition it. Duration and movement behavior can be changed later.'))}manualMode=false;canvas.classList.remove('manual-active')}drag=null;drawPreview(true)});
+function moveManualMask(track, t, box){
+  // Repositioning must never change the interval, even one frame from its edge.
+  if (track.interpolation === 'hold' || track.rangeMode === 'frame') {
+    track.keyframes = track.keyframes.map(k => ({...box, t:k.t}));
+    return;
+  }
+  t = clamp(t, track.first, track.last);
+  const index = track.keyframes.findIndex(k => Math.round(k.t*1e6) === Math.round(t*1e6));
+  const frames = track.keyframes.slice();
+  if (index >= 0) frames[index] = {...box, t:frames[index].t};
+  else frames.push({...box, t});
+  track.keyframes = frames.sort((a,b) => a.t-b.t);
+}
+canvas.addEventListener('pointercancel', e => {
+  if (e.pointerId !== drag?.pointerId) return;
+  if (drag.kind === 'move') drag.track.keyframes = drag.originalFrames;
+  drag = null;
+  drawPreview(true);
+});
+function pointerPos(e){
+  const r = canvas.getBoundingClientRect();
+  return {x:clamp((e.clientX-r.left)*canvas.width/r.width,0,canvas.width),
+          y:clamp((e.clientY-r.top)*canvas.height/r.height,0,canvas.height)};
+}
+canvas.addEventListener('pointerdown', e => {
+  if (!input?.supported || busy || reviewDecoding || drag || e.button !== 0 || (!reviewFrame && video.seeking)) return;
+  const p = pointerPos(e), dd = displayDims(), dsx = dd.w/canvas.width, dsy = dd.h/canvas.height;
+  const t = currentTime(), pointerId = e.pointerId;
+  if (manualMode) {
+    drag = {kind:'new', x:p.x, y:p.y, cx:p.x, cy:p.y, t, pointerId};
+  } else {
+    const track = tracks.find(x => x.id === selectedTrackId && x.manual);
+    const box = track && boxAt(track,t);
+    if (!box) return;
+    const orig = codedBoxToDisplay(box);
+    if (p.x*dsx < orig.x || p.x*dsx > orig.x+orig.w || p.y*dsy < orig.y || p.y*dsy > orig.y+orig.h) return;
+    drag = {kind:'move', start:p, orig, originalFrames:track.keyframes, track, t, dsx, dsy, pointerId};
+  }
+  video.pause();
+  canvas.setPointerCapture(pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const p = pointerPos(e);
+  if (drag.kind === 'new') {
+    drag.cx = p.x;
+    drag.cy = p.y;
+    drawPreview(true);
+    ctx.save();
+    ctx.strokeStyle = '#ffbf2f';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(Math.min(drag.x,p.x),Math.min(drag.y,p.y),Math.abs(p.x-drag.x),Math.abs(p.y-drag.y));
+    ctx.restore();
+  } else {
+    const {orig, start, dsx, dsy, t, track} = drag, dd = displayDims();
+    const x = clamp(orig.x+(p.x-start.x)*dsx,0,dd.w-orig.w);
+    const y = clamp(orig.y+(p.y-start.y)*dsy,0,dd.h-orig.h);
+    moveManualMask(track,t,displayBoxToCoded({...orig,x,y}));
+    drawPreview(true);
+  }
+});
+canvas.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.pointerId)return;if(drag.kind==='new'){let x=Math.min(drag.x,drag.cx),y=Math.min(drag.y,drag.cy),w=Math.abs(drag.cx-drag.x),h=Math.abs(drag.cy-drag.y);if(w>12&&h>12){let dd=displayDims(),dsx=dd.w/canvas.width,dsy=dd.h/canvas.height,t=drag.t,trk=newTrack(true),db={x:x*dsx,y:y*dsy,w:w*dsx,h:h*dsy,score:1},b=displayBoxToCoded(db),mode=$('manualDuration').value,range=manualRangeAt(t,mode);trk.rangeMode=mode;trk.interpolation=$('manualInterp').value;trk.anchorTime=t;trk.first=range.first;trk.last=range.last;let times=[range.first,clamp(t,range.first,range.last),range.last].sort((a,b)=>a-b),unique=[];for(let q of times)if(!unique.length||Math.abs(q-unique[unique.length-1])>.0001)unique.push(q);trk.keyframes=unique.map(q=>({...b,t:q}));selectedTrackId=trk.id;canvas.classList.add('manual-editing');$('tracksPanel').classList.remove('hidden');renderTracks();toast(tr('手動で隠す範囲を追加しました。枠をドラッグして位置を調整できます。適用時間や動きの追い方は後から変更できます。','Manual cover added. Drag the outline to reposition it. Duration and movement behavior can be changed later.'))}manualMode=false;canvas.classList.remove('manual-active')}drag=null;drawPreview(true)});
 
 function outputSize(){let {w,h}=displayDims(),v=$('resolution').value;if(v==='source')return{w:Math.max(2,w&~1),h:Math.max(2,h&~1)};let targetShort=+v,short=Math.min(w,h);if(short<=targetShort)return{w:Math.max(2,w&~1),h:Math.max(2,h&~1)};let scale=targetShort/short;return{w:Math.max(2,Math.round(w*scale/2)*2),h:Math.max(2,Math.round(h*scale/2)*2)}}
 function bitrateFor(w,h){let q=$('quality').value,pixels=w*h,base=pixels/(1920*1080)*6000000;if(q==='high')base*=1.6;if(q==='small')base*=.55;let src=input.videoTrack.bitrate||base;return Math.round(clamp(q==='high'?Math.max(base,src*.95):base,500000,25000000))}
@@ -1223,7 +1532,12 @@ function audioEditNear(segment,media,movieScale,mediaScale){
  const difference=BigInt(segment)*BigInt(mediaScale)-BigInt(media)*BigInt(movieScale);return(difference<0n?-difference:difference)<=BigInt(mediaScale)+BigInt(movieScale)
 }
 function audioCopyPlan(){
- const at=input?.audioTrack,e=input?.audioSampleEntry,fail=reason=>({ok:false,reason});if(!at||!/^mp4a(?:\.|$)/i.test(at.codec)||!(e?.esds||e?.wave?.esds))return fail('format');
+ const at=input?.audioTrack,e=input?.audioSampleEntry,fail=reason=>({ok:false,reason});
+ // mp4a is also used for MP3 and other codecs. Check the MPEG object type
+ // and, for MPEG-4 Audio, the specific AAC profile reported by MP4Box.
+ const aac = /^mp4a\.(?:6[678]|40\.(?:[1-6]|17|19|20|23|29|39))$/i;
+ if (input?.unsupportedEdit) return fail('timeline');
+ if (!at || !aac.test(at.codec) || !(e?.esds || e?.wave?.esds)) return fail('format');
  const integer=Number.isSafeInteger,movieScale=at.movie_timescale??input.info?.timescale,vt=input.videoTrack,videoScale=vt?.movie_timescale??input.info?.timescale,audio=audioTimelineSpan(at,input.audioSamples),certified=input.videoClockSpan?certifyVideoClock(vt,input.videoSamples):null,visual=input.videoClockSpan?(certified?.end===input.videoClockSpan.end&&certified.duration===input.videoClockSpan.duration?certified:null):audioTimelineSpan(vt,input.videoSamples,true);if(input.audioSourceTimelineOk!==true||!integer(movieScale)||movieScale<=0||!integer(videoScale)||videoScale<=0||!audio||!visual)return fail('timeline');
  const validEdit=x=>!!x&&integer(x.segment_duration)&&x.segment_duration>0&&integer(x.media_time)&&x.media_time>=-1&&x.media_rate_integer===1&&x.media_rate_fraction===0;
  const videoEdits=vt.edits===undefined?[]:vt.edits;if(!Array.isArray(videoEdits)||videoEdits.length>1)return fail('timeline');if(videoEdits.length){const v=videoEdits[0];if(!validEdit(v)||v.media_time!==visual.start||!audioEditNear(v.segment_duration,visual.end-visual.start,videoScale,vt.timescale))return fail('timeline')}else if(visual.start!==0)return fail('timeline');
@@ -1313,9 +1627,54 @@ async function exportVideo(){if(!input?.supported||!input?.encoderOk||!analysisD
   ))) return;
   clearExportResult();
   const settings=captureExportSettings();
-  busy=true;setManualEnabled(false);video.pause();setExportEnabled(false);$('analyze').disabled=true;$('exportBar').style.width='0%';$('exportStatus').textContent=tr('書き出し準備中…','Preparing export…');let encoder=null,decoder=null;try{let {w,h}=outputSize(),cfg=await chooseEncoderConfig(w,h),encoded=[],decoderConfig=null,processed=0,total=input.videoSamples.length,renderCanvas=document.createElement('canvas');renderCanvas.width=w;renderCanvas.height=h;let rc=renderCanvas.getContext('2d',{alpha:false}),encodeChain=Promise.resolve(),pendingFrames=0,codecError=null;encoder=new VideoEncoder({output:(chunk,meta)=>{if(meta?.decoderConfig?.description)decoderConfig=meta.decoderConfig;let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);encoded.push({data,timestamp:chunk.timestamp,duration:chunk.duration||33333,type:chunk.type})},error:e=>{codecError=e}});encoder.configure(cfg);decoder=new VideoDecoder({output:frame=>{let owned=frame.clone();frame.close();pendingFrames++;encodeChain=encodeChain.then(async()=>{drawOrientedSource(rc,owned,w,h);let t=owned.timestamp/1e6,dd=displayDims(),sx=w/dd.w,sy=h/dd.h;for(let track of settings.tracks){let b=boxAt(track,t);if(b)drawEffect(rc,codedBoxToDisplay(b),sx,sy,settings.style)}let vf=new VideoFrame(renderCanvas,{timestamp:owned.timestamp,duration:owned.duration||undefined});let dur=(owned.duration||33333)/1e6,key=Math.floor(t/2)!==Math.floor((t-dur)/2);encoder.encode(vf,{keyFrame:key});vf.close();processed++;$('exportBar').style.width=Math.min(92,processed/total*92)+'%';$('exportStatus').textContent=tr(`映像処理中… ${processed}/${total}`,`Processing video… ${processed}/${total}`);await waitUntil(()=>encoder.encodeQueueSize<10,120000)}).catch(e=>{codecError=e}).finally(()=>{try{owned.close()}catch{}pendingFrames--})},error:e=>{codecError=e}});decoder.configure({codec:input.decoderCodec||input.codec,description:getDecoderDescription()});for(let i=0;i<input.videoSamples.length;i++){if(codecError)throw codecError;decoder.decode(sampleToChunk(input.videoSamples[i]));if(i%16===15)await waitUntil(()=>pendingFrames<5&&decoder.decodeQueueSize<6,120000)}await decoder.flush();await encodeChain;if(codecError)throw codecError;decoder.close();await encoder.flush();if(codecError)throw codecError;encoder.close();if(!decoderConfig?.description)throw new Error(tr('動画を保存するための情報を取得できませんでした','Could not get the information needed to save the video'));
+  busy=true;setManualEnabled(false);video.pause();setExportEnabled(false);$('analyze').disabled=true;$('exportBar').style.width='0%';$('exportStatus').textContent=tr('書き出し準備中…','Preparing export…');let encoder=null,decoder=null,exportActive=true;try{let {w,h}=outputSize(),cfg=await chooseEncoderConfig(w,h),encoded=[],decoderConfig=null,processed=0,total=input.videoSamples.length,renderCanvas=document.createElement('canvas');renderCanvas.width=w;renderCanvas.height=h;let rc=renderCanvas.getContext('2d',{alpha:false}),encodeChain=Promise.resolve(),pendingFrames=0,codecError=null;encoder=new VideoEncoder({output:(chunk,meta)=>{if(meta?.decoderConfig?.description)decoderConfig=meta.decoderConfig;let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);encoded.push({data,timestamp:chunk.timestamp,duration:chunk.duration||33333,type:chunk.type})},error:e=>{codecError=e}});encoder.configure(cfg);decoder = new VideoDecoder({
+    output(frame){
+      if (!exportActive || codecError) {frame.close();return}
+      pendingFrames++;
+      encodeChain = encodeChain.then(async () => {
+        if (!exportActive || codecError) return;
+        drawOrientedSource(rc,frame,w,h);
+        const t = frame.timestamp/1e6, dd = displayDims(), sx = w/dd.w, sy = h/dd.h;
+        for (const track of settings.tracks) {
+          const box = boxAt(track,t);
+          if (box) drawEffect(rc,codedBoxToDisplay(box),sx,sy,settings.style);
+        }
+        const vf = new VideoFrame(renderCanvas,{timestamp:frame.timestamp,duration:frame.duration || undefined});
+        const dur = (frame.duration || 33333)/1e6;
+        try {encoder.encode(vf,{keyFrame:Math.floor(t/2)!==Math.floor((t-dur)/2)})}
+        finally {vf.close()}
+        processed++;
+        $('exportBar').style.width = Math.min(92,processed/total*92)+'%';
+        $('exportStatus').textContent = tr(`映像処理中… ${processed}/${total}`,`Processing video… ${processed}/${total}`);
+        await waitUntil(() => !exportActive || codecError || encoder.encodeQueueSize < 10,120000);
+      }).catch(e => {codecError = e}).finally(() => {
+        frame.close();
+        pendingFrames--;
+      });
+    },
+    error(e){codecError = e}
+  });
+  decoder.configure({codec:input.decoderCodec || input.codec,description:getDecoderDescription()});
+  for (let i = 0; i < total; i++) {
+    if (codecError) throw codecError;
+    decoder.decode(sampleToChunk(input.videoSamples[i]));
+    if (i%16 === 15) await waitUntil(() => codecError || (pendingFrames < 5 && decoder.decodeQueueSize < 6),120000);
+  }
+  await decoder.flush();
+  await encodeChain;
+  if (codecError) throw codecError;
+  decoder.close();
+  decoder = null;
+  await encoder.flush();
+  if (codecError) throw codecError;
+  encoder.close();
+  encoder = null;
+  if (!total || processed !== total || encoded.length !== total) {
+    throw new Error(tr('一部のコマを処理できませんでした。解像度を下げて再試行してください。','Some frames could not be processed. Try a lower resolution.'));
+  }
+  if (!decoderConfig?.description) throw new Error(tr('動画を保存するための情報を取得できませんでした','Could not get the information needed to save the video'));
  $('exportStatus').textContent=tr('動画ファイルを仕上げています…','Finalizing video file…');let out=MP4Box.createFile();out.discardMdatData=false;let vId=out.addTrack({type:'avc1',timescale:1000000,width:w,height:h,hdlr:'vide',name:'Video Face Redactor',brands:['isom','iso6','mp41'],avcDecoderConfigRecord:decoderConfig.description});if(!vId)throw new Error('MP4Box video track creation failed');let aId=null,copyAudio=settings.copyAudio;if(copyAudio)aId=addCopiedAudioTrack(out);
- let events=encoded.map(v=>({kind:'v',time:v.timestamp/1e6,v}));if(copyAudio)events.push(...input.audioSamples.map(a=>({kind:'a',time:a.dts/a.timescale,a})));events.sort((a,b)=>a.time-b.time||(a.kind==='a'?-1:1));let done=0;for(let ev of events){if(ev.kind==='v'){let v=ev.v;out.addSample(vId,v.data,{dts:Math.max(0,Math.round(v.timestamp)),cts:Math.max(0,Math.round(v.timestamp)),duration:Math.max(1,Math.round(v.duration||33333)),is_sync:v.type==='key'})}else{let a=ev.a;out.addSample(aId,new Uint8Array(a.data),{dts:a.dts,cts:a.cts,duration:a.duration,is_sync:a.is_sync!==false})}done++;if(done%250===0){$('exportBar').style.width=(92+done/events.length*7)+'%';await new Promise(r=>setTimeout(r,0))}}finalizeMovieDurations(out);
+ let events=encoded.map(v=>({kind:'v',time:v.timestamp/1e6,v}));if(copyAudio)for(const a of input.audioSamples)events.push({kind:'a',time:a.dts/a.timescale,a});events.sort((a,b)=>a.time-b.time||(a.kind==='a'?-1:1));let done=0;for(let ev of events){if(ev.kind==='v'){let v=ev.v;out.addSample(vId,v.data,{dts:Math.max(0,Math.round(v.timestamp)),cts:Math.max(0,Math.round(v.timestamp)),duration:Math.max(1,Math.round(v.duration||33333)),is_sync:v.type==='key'})}else{let a=ev.a;out.addSample(aId,new Uint8Array(a.data),{dts:a.dts,cts:a.cts,duration:a.duration,is_sync:a.is_sync!==false})}done++;if(done%250===0){$('exportBar').style.width=(92+done/events.length*7)+'%';await new Promise(r=>setTimeout(r,0))}}finalizeMovieDurations(out);
  let stream=out.getBuffer(),ab=stream.buffer,blob=new Blob([ab],{type:'video/mp4'}),outputName=settings.filename;saveBlob(blob,outputName);
  lastExport = {blob, filename: outputName, copyAudio};
  renderExportResult();
@@ -1325,7 +1684,11 @@ async function exportVideo(){if(!input?.supported||!input?.encoderOk||!analysisD
  } else {
    toast(tr('書き出しが完了しました。「保存」で動画を確認できます。','Export complete. Open the export settings to preview the MP4.'));
  }
- }catch(e){console.error(e);$('exportStatus').textContent=tr('書き出しに失敗: ','Export failed: ')+e.message;toast(e.message)}finally{try{decoder?.close()}catch{}try{encoder?.close()}catch{}busy=false;setManualEnabled(true);$('analyze').disabled=!(session&&input?.supported);setExportEnabled(!!input?.supported&&!!input?.encoderOk&&analysisDone)}}
+ }catch(e){console.error(e);$('exportStatus').textContent=tr('書き出しに失敗: ','Export failed: ')+e.message;toast(e.message)}finally{
+   exportActive = false;
+   try {decoder?.close()} catch {}
+   try {encoder?.close()} catch {}
+   busy=false;setManualEnabled(true);$('analyze').disabled=!(session&&input?.supported);setExportEnabled(!!input?.supported&&!!input?.encoderOk&&analysisDone)}}
 
 $('export').onclick=exportVideo;$('analyze').onclick=analyzeVideo;
 
@@ -1399,7 +1762,9 @@ function updateEffectUi(){for(let id of ['pixelSettings','blurSettings','fillSet
 $('effect').onchange=updateEffectUi;document.querySelectorAll('[data-effect-choice]').forEach(b=>b.onclick=()=>{$('effect').value=b.dataset.effectChoice;updateEffectUi()});document.querySelectorAll('[data-strength-for]').forEach(group=>group.querySelectorAll('button').forEach(b=>b.onclick=()=>{let id=group.dataset.strengthFor;$(id).value=b.dataset.v;if(id==='pixelSize')$('pixelVal').textContent=b.dataset.v;else $('blurVal').textContent=b.dataset.v;syncStrengthPresets(id);refreshMaskStyle()}));
 function syncManualMobileUi(){document.querySelectorAll('[data-manual-duration]').forEach(b=>setChoice(b,b.dataset.manualDuration===$('manualDuration').value));document.querySelectorAll('[data-manual-interp]').forEach(b=>setChoice(b,b.dataset.manualInterp===$('manualInterp').value))}
 function applyManualDurationChange(showToast=true){let t=tracks.find(x=>x.id===selectedTrackId&&x.manual);if(t){setManualRange(t,$('manualDuration').value,manualAnchorTime(t));renderTracks();renderMarks();drawPreview(true);if(showToast)toast(tr('選択中の手動設定の隠す時間を変更しました。','Updated the selected manual cover duration.'))}syncManualMobileUi()}
-function applyManualInterpChange(showToast=true){let t=tracks.find(x=>x.id===selectedTrackId&&x.manual);if(t){t.interpolation=$('manualInterp').value;renderTracks();drawPreview(true);if(showToast)toast(tr('選択中の手動設定の動き方を変更しました。','Updated movement behavior for the selected manual cover.'))}syncManualMobileUi()}
+function applyManualInterpChange(showToast=true){let t=tracks.find(x=>x.id===selectedTrackId&&x.manual);if(t){const mode=$('manualInterp').value;
+ if(mode==='hold' && t.interpolation!=='hold')t.fixedAt=clamp(currentTime(),t.first,t.last);
+ t.interpolation=mode;renderTracks();drawPreview(true);if(showToast)toast(tr('選択中の手動設定の動き方を変更しました。','Updated movement behavior for the selected manual cover.'))}syncManualMobileUi()}
 for(let id of ['resolution','quality'])$(id).onchange=async()=>{if(input){browserCaps.encoder=null;input.encoderOk=false;input.encoderConfig=null;renderCapabilityStatus();updateCompatWarnings();await refreshEncoderSupport()}};$('manualDuration').onchange=()=>applyManualDurationChange();$('manualInterp').onchange=()=>applyManualInterpChange();document.querySelectorAll('[data-manual-duration]').forEach(b=>b.onclick=()=>{$('manualDuration').value=b.dataset.manualDuration;applyManualDurationChange()});document.querySelectorAll('[data-manual-interp]').forEach(b=>b.onclick=()=>{$('manualInterp').value=b.dataset.manualInterp;applyManualInterpChange()});
 function setPaddingValue(value){let v=String(clamp(+value||0,0,50));$('padding').value=v;$('paddingVal').textContent=v+'%';$('paddingPreviewCompactVal').textContent=v+'%';refreshMaskStyle()}$('padding').oninput=()=>setPaddingValue($('padding').value);$('paddingPreviewMinus').onclick=()=>setPaddingValue(+$('padding').value-2);$('paddingPreviewPlus').onclick=()=>setPaddingValue(+$('padding').value+2);$('pixelSize').oninput=()=>{$('pixelVal').textContent=$('pixelSize').value;syncStrengthPresets('pixelSize');refreshMaskStyle()};$('blurSize').oninput=()=>{$('blurVal').textContent=$('blurSize').value;syncStrengthPresets('blurSize');refreshMaskStyle()};$('fillColor').oninput=()=>refreshMaskStyle();$('emoji').oninput=()=>refreshMaskStyle();document.querySelectorAll('.emoji-picks button').forEach(b=>b.onclick=()=>{$('emoji').value=b.textContent;refreshMaskStyle()});document.querySelectorAll('#minChips button').forEach(b=>b.onclick=()=>{$('minFace').value=b.dataset.v;document.querySelectorAll('#minChips button').forEach(x=>x.classList.toggle('active',x===b))});syncEffectChoiceUi();syncManualMobileUi();syncStrengthPresets('pixelSize');syncStrengthPresets('blurSize');
 function openPickedFile(picked){

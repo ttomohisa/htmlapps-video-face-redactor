@@ -6,9 +6,11 @@ const cfg={"slug": "video-face-redactor", "bp": 600, "footerBp": 760, "nav": "#a
 const evidence=path.resolve('test-results/mobile-layout');
 const { version } = require('../app.config.json');
 const license = fs.readFileSync(path.resolve('LICENSE'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+const notices = fs.readFileSync('THIRD_PARTY_NOTICES.md', 'utf8').replace(/\r\n/g, '\n').split('```text\n')[1].split('\n```')[0];
 async function bounds(locator,width,height,label,vertical=true){const r=await locator.boundingBox();assert.ok(r&&r.x>=-1&&r.x+r.width<=width+1&&(!vertical||(r.y>=-1&&r.y+r.height<=height+1)),label+': bounds '+JSON.stringify(r));}
 async function main(){fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch(process.env.PLAYWRIGHT_CHANNEL ? {channel:process.env.PLAYWRIGHT_CHANNEL} : {});try{
 await require('./startup.browser.cjs')(browser);
+await require('./redaction.browser.cjs')(browser);
 const cases=[];for(const language of ['ja','en'])for(const [width,height]of [[1360,900],[cfg.footerBp+1,568],[cfg.footerBp,568],[cfg.bp+1,568],[cfg.bp,568],[320,568],[393,252]])cases.push({file:'dist/index.html',language,width,height});
 // PR previews build only the regular HTML. Full builds also include the self-extracting edition.
 if(fs.existsSync('dist/index.self-extract.html'))cases.push({file:'dist/index.self-extract.html',language:'en',width:360,height:640});
@@ -74,6 +76,7 @@ await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
 await capture();
 await licenseSummary.click();
 assert.equal(await info.locator('#appLicenseText').innerText(), license, label + ': embedded license');
+assert.equal(await info.locator('#thirdPartyLicenses').textContent(), notices, label + ': embedded third-party licenses');
 await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
 const last=await body.locator(':scope > :visible').last().evaluate(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,last;while(node=walker.nextNode())if(node.textContent.trim())last=node;if(!last)throw Error('No final Help text');const range=document.createRange();range.setStart(last,last.textContent.trimEnd().length-1);range.setEnd(last,last.textContent.trimEnd().length);const r=range.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement)if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});
 assert.ok(last.top>=last.clipTop-1&&last.bottom<=last.clipBottom+1,label+': actual Help final character '+JSON.stringify(last));assert.ok(await body.evaluate(e=>e.scrollWidth<=e.clientWidth+1),label+': Help width');await bounds(page.locator('#helpDialog .dialog-header'),width,height,label);

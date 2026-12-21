@@ -1,12 +1,11 @@
 {
-  "$schema": "./schemas/app-config.schema.json",
   "name": "Video Face Redactor",
   "nameJa": "動画顔ぼかし",
   "slug": "video-face-redactor",
-  "version": "1.0.4",
-  "description": "Detect, track, and redact faces in H.264 MP4/MOV videos locally with WebCodecs and MP4Box.js.",
-  "descriptionJa": "H.264のMP4/MOV動画を端末内で顔検出・追跡し、モザイク・ぼかし・塗りつぶし・絵文字で匿名化します。",
-  "defaultLanguage": "auto",
+  "version": "1.1.0",
+  "description": "Find and hide faces locally in supported MP4 and MOV videos, then export and review an H.264 MP4.",
+  "descriptionJa": "対応するMP4・MOV動画の顔を端末内で検出して隠し、H.264のMP4に書き出して確認できます。",
+  "defaultLanguage": "ja",
   "repository": {
     "owner": "ttomohisa",
     "name": "htmlapps-video-face-redactor"

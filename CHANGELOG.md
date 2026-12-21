@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-21
+
+### Added and changed
+
+- Consolidate the editing controls and file picker, show loading progress, and support drag-and-drop on the preview.
+- Review brief detections individually. Confirm exports without enabled masks before saving.
 
 - Match PDF Organizer’s Help and footer layout. Show the version in App information and the desktop footer, and remove the header badge.
 - Include the bundled library and model licenses and the app’s full MIT license in Help on both desktop and mobile.
@@ -8,6 +13,16 @@
 - Undo individual mask deletions, candidate dismissals and bulk clears from the mask list or with Ctrl+Z / ⌘Z.
 - Preview and re-download the exact exported MP4, with its original filename and audio status.
 - Add 0.25×, 0.5× and 1× playback to the editor and export preview.
+
+### Fixed
+
+- Align B-frame timestamps with the visible MP4 timeline during detection, exact-frame review, masking and export. Preserve compatible AAC on reimport.
+- Block unsafe video edit lists to avoid restoring trimmed footage. Warn about MP3 and other unsupported audio even when the container identifies the track as `mp4a`.
+- Cover small blur regions with a downsampled opaque image before filtering, including on browsers without canvas filters.
+- Keep a one-frame mask on the displayed frame when pausing between timestamps or at the end. Preserve the original cover interval when dragging near an endpoint. Fixed covers stay in one position throughout their interval.
+- Reject unreadable media and incomplete exports. Close frames and codecs after errors and allow retries.
+- Refresh file details and compatibility warnings on language changes. Include the third-party license texts in both offline builds.
+- Update the bilingual instructions, screenshots and release verification steps.
 
 ## 1.0.4 - 2026-11-15
 

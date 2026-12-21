@@ -17,12 +17,13 @@ function production(name, optional = false) {
   return lines.slice(start, end).join('\n');
 }
 const names = ['tr', 'fmt', 'clamp', 'iou', 'centerDistance', 'matchScore', 'newTrack', 'addDetectionSet',
-  'videoEndTime', 'lastVideoFrameTimeUs', 'frameRefs', 'nearestFrameRef', 'frameTimes', 'frameRangeAt', 'manualRangeAt',
-  'keyframeBoxAt', 'compactTracks', 'boxAt', 'manualRangeLabel', 'manualAnchorTime', 'setExportEnabled',
+  'videoSampleTime', 'videoEndTime', 'lastVideoFrameTimeUs', 'frameRefs', 'nearestFrameRef', 'frameTimes', 'frameRangeAt', 'manualRangeAt',
+  'keyframeBoxAt', 'moveManualMask', 'compactTracks', 'boxAt', 'manualRangeLabel', 'manualAnchorTime', 'setExportEnabled',
+  'renderSourceInfo', 'updateCompatWarnings', 'applyManualInterpChange',
   'analyzeVideo', 'clearReviewFrame', 'currentTime', 'setAnalysisFrameInfo', 'renderTracks', 'applyLang', 'loadFile', 'applyRedetectionAt',
   'reviewTarget', 'setTrackEnabled', 'canReview', 'updateReviewAvailability', 'updateReviewButtons', 'renderReviewActions', 'markReviewed',
   'resetReviewHistory', 'removeTracks', 'undoDelete', 'refreshMaskStyle', 'renderExportResult', 'releasePreview', 'clearExportResult',
-  'previewExport', 'bindPlaybackRate'];
+  'previewExport', 'bindPlaybackRate', 'decodeExactReviewFrame', 'exportVideo'];
 const rect = (t, x = 10) => ({ t, x, y: 8, w: 20, h: 18, score: 0.99 });
 const manual = () => ({ id: 2, manual: true, enabled: true, keyframes: [rect(0, 50), rect(.6, 50)], first: 0, last: .6, uncertain: false, interpolation: 'hold', rangeMode: 'all', anchorTime: .2 });
 const automatic = (id = 1) => ({ id, manual: false, enabled: true, keyframes: [rect(0), rect(.2, 12), rect(.4, 14)], first: 0, last: .4, uncertain: false, interpolation: 'linear', realKeyframes: 3 });
@@ -60,6 +61,7 @@ function harness({ initialDone = true, failure = null, encoderOk = true, busy = 
     close() {}
   }
   const sandbox = { lang: 'en', busy, analysisDone: initialDone, pendingAutoAnalyze: false,
+    switchingVideo: false, fileLoadFailed: false, syncManualMobileUi() {},
     input: { supported, encoderOk, videoSamples: [0, 200000, 400000].map(cts => ({ cts, dts: cts, duration: 200000, timescale: 1000000, is_sync: true })) },
     file: {}, session: {}, tracks: [automatic(), manual()], nextTrackId: 3, selectedTrackId: null,
     deletionHistory: [], drag: null, manualMode: false, dismissedCount: 0, maskStyleKey: '', lastExport: null, previewUrl: '',
@@ -160,7 +162,7 @@ test('toggle, delete, clear automatic, manual creation, and re-detection update 
   h.run('applyRedetectionAt(.2,[{x:10,y:8,w:20,h:18,score:.99}])'); assert.deepEqual(summary(h), ['1 / 1', '1 / 1', '0', '1']);
   h.element('clearTracks').onclick(); assert.deepEqual(summary(h), ['0 / 0', '1 / 1', '0', '0']);
   h.sandbox.canvas.width = 96; h.sandbox.canvas.height = 64; h.element('manualDuration').value = 'all'; h.element('manualInterp').value = 'hold';
-  h.sandbox.drag = { kind: 'new', x: 5, y: 5, cx: 30, cy: 30 }; h.callbacks.pointerup({});
+  h.sandbox.drag = { kind: 'new', x: 5, y: 5, cx: 30, cy: 30, t:0 }; h.callbacks.pointerup({});
   assert.deepEqual(summary(h), ['0 / 0', '2 / 2', '0', '0']);
 });
 test('new file and language changes refresh incomplete/zero state without detecting', async () => {
@@ -205,6 +207,53 @@ for (const clock of ['classic rational', 'restored microsecond']) test(`one-fram
     assert.equal(h.run(`boxAt(oneFrame,${range.last})`), null, 'exclusive source end boundary');
   }
 });
+test('a paused playhead selects the frame on screen, including at the very end', () => {
+  const h = harness(), cover = h.sandbox.tracks[1];
+  for (const [t, first] of [[0,0],[.175,0],[.2,.2],[.399,.2],[.598,.4],[.6,.4]]) {
+    h.sandbox.video.currentTime = t;
+    const range = h.run("manualRangeAt(currentTime(),'frame')");
+    assert.equal(range.first, first);
+    Object.assign(cover,range,{rangeMode:'frame',anchorTime:t});
+    assert.notEqual(h.run('boxAt(tracks[1],currentTime())'),null);
+    assert.equal(h.run('manualAnchorTime(tracks[1])'), first);
+  }
+  assert.equal(h.run('fmtPts(59.9999)'), '1:00.000');
+});
+test('moving a linear cover near either boundary preserves all other frames and the whole interval', () => {
+  const h = harness(), cover = h.sandbox.tracks[1];
+  cover.interpolation = 'linear';
+  h.run('moveManualMask(tracks[1], .033333, {x:12}); moveManualMask(tracks[1], .566667, {x:20})');
+  h.run('moveManualMask(tracks[1], 1/30, {x:16})');
+  assert.equal(cover.keyframes.length, 4, 'same decoded microsecond replaces the edited point');
+  assert.equal(cover.first, 0);
+  assert.equal(cover.last, .6);
+  assert.equal(h.run('boxAt(tracks[1],0).x'), 50);
+  assert.equal(h.run('boxAt(tracks[1],.033333).x'), 16);
+  assert.equal(h.run('boxAt(tracks[1],.566667).x'), 20);
+  assert.equal(h.run('boxAt(tracks[1],.6).x'), 50);
+});
+test('fixed-position and one-frame drags move the whole cover without shifting its time', () => {
+  const h = harness(), cover = h.sandbox.tracks[1];
+  h.run('moveManualMask(tracks[1],.033333,{x:11})');
+  for (const at of [0,.033333,.6]) assert.equal(h.run(`boxAt(tracks[1],${at}).x`),11);
+  Object.assign(cover, {rangeMode:'frame', interpolation:'linear', last:1/30, keyframes:[rect(0),rect(1/30)]});
+  h.run('moveManualMask(tracks[1],.012,{x:23})');
+  assert.equal(h.run('boxAt(tracks[1],0).x'),23);
+  assert.equal(h.run('boxAt(tracks[1],.033333)'),null);
+});
+test('switching to a fixed position freezes the selected point and switching back restores motion', () => {
+  const h = harness(), cover = h.sandbox.tracks[1];
+  Object.assign(cover, {interpolation:'linear', keyframes:[rect(0,10),rect(.6,70)]});
+  h.sandbox.selectedTrackId = cover.id;
+  h.sandbox.video.currentTime = .3;
+  h.element('manualInterp').value = 'hold';
+  h.run('applyManualInterpChange(false)');
+  for (const at of [0,.3,.6]) assert.equal(h.run(`boxAt(tracks[1],${at}).x`),40);
+  h.element('manualInterp').value = 'linear';
+  h.run('applyManualInterpChange(false)');
+  assert.equal(h.run('boxAt(tracks[1],0).x'),10);
+  assert.equal(h.run('boxAt(tracks[1],.6).x'),70);
+});
 test('one-frame exclusion does not change whole-video, seconds-duration or automatic edge behavior', () => {
   const h = harness();
   for (const rangeMode of ['all', '1', '3', '5']) {
@@ -215,6 +264,65 @@ test('one-frame exclusion does not change whole-video, seconds-duration or autom
   h.sandbox.edgeTrack = { ...automatic(), first: 1, last: 2, keyframes: [rect(1), rect(2)] };
   assert.notEqual(h.run('boxAt(edgeTrack,0.89)'), null); assert.notEqual(h.run('boxAt(edgeTrack,2.11)'), null);
   assert.equal(h.run('boxAt(edgeTrack,2.13)'), null);
+});
+
+test('exact review never substitutes a neighbor and closes frames on decode failure', async () => {
+  for (const mode of ['neighbor', 'flush', 'success']) {
+    const h = harness();
+    let closed = 0, released = 0;
+    h.sandbox.VideoDecoder = class {
+      constructor(callbacks) { this.callbacks = callbacks; }
+      configure() {}
+      decode(sample) { this.callbacks.output({ timestamp:sample.cts + (mode==='neighbor'?33333:0), close(){released++;} }); }
+      async flush() { if (mode==='flush') throw Error('flush failure'); }
+      close() { closed++; }
+    };
+    const result = h.run('decodeExactReviewFrame(.2)');
+    if (mode === 'success') {
+      const {frame,t} = await result;
+      assert.equal(t,.2);
+      assert.equal(released,0);
+      frame.close();
+    } else await assert.rejects(result,mode === 'flush' ? /flush failure/ : /Could not load this frame/);
+    assert.equal(closed,1);
+    assert.equal(released,1);
+  }
+});
+for (const mode of ['throw','missing']) test(`export cancels on encoder ${mode} and releases all video frames`, async () => {
+  const h = harness();
+  const resources = { decoded:0, encoded:0, decoders:0, encoders:0 };
+  Object.assign(h.sandbox, {
+    outputSize: () => ({w:96,h:64}), chooseEncoderConfig: async () => ({}),
+    captureExportSettings: () => ({tracks:[],style:{}}), drawOrientedSource() {},
+    VideoDecoder: class {
+      constructor(callbacks) { this.callbacks = callbacks; resources.decoders++; }
+      configure() {}
+      decode(sample) {
+        resources.decoded++;
+        this.callbacks.output({timestamp:sample.cts, duration:sample.duration, close(){resources.decoded--;}});
+      }
+      async flush() {}
+      close(){resources.decoders--;}
+    },
+    VideoFrame: class {
+      constructor(){resources.encoded++;}
+      close(){resources.encoded--;}
+    },
+    VideoEncoder: class {
+      constructor(){this.encodeQueueSize = 0;resources.encoders++;}
+      configure() {}
+      encode(){if (mode === 'throw') throw Error('synthetic codec exception');}
+      async flush(){}
+      close(){resources.encoders--;}
+    }
+  });
+  h.sandbox.document.createElement = () => ({getContext:()=>({})});
+  await h.run('exportVideo()');
+  assert.match(h.element('exportStatus').textContent, mode === 'throw' ? /synthetic codec exception/ : /Some frames/);
+  assert.deepEqual(resources, {decoded:0,encoded:0,decoders:0,encoders:0});
+  assert.equal(h.sandbox.lastExport,null);
+  assert.equal(h.sandbox.busy,false);
+  assertGate(h,true);
 });
 
 test('failed video loading revokes the old media URL and offers a fresh file selection', async () => {
