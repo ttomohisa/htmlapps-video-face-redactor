@@ -14,7 +14,7 @@
   color-scheme:light;--bg:#f5f5f2;--surface:#fff;--surface-muted:#f0f0ed;--surface-hover:#e9e9e5;--text:#20211f;--muted:#666963;--line:#dadbd6;--line-strong:#bfc1ba;--accent:#16624f;--accent-hover:#0e503f;--accent-soft:#e1f0ea;--danger:#b3261e;--warning:#8a5a00;--warning-bg:#fff8e8;--warning-line:#ead59f;--focus:#4d8bc7;--shadow-md:0 12px 34px rgba(25,28,24,.10);--radius:12px;--header-height:66px
 }
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{color:inherit}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:2px}.hidden{display:none!important}.spacer{flex:1}
-.app-header{position:sticky;z-index:30;top:0;min-height:var(--header-height);border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px) saturate(1.2)}.header-inner{width:min(1180px,100%);min-height:var(--header-height);margin:0 auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:transparent;color:#fff}.brand-mark svg{width:38px;height:38px;display:block}.brand-copy{min-width:0}.brand-name{margin:0;font-size:17px;line-height:1.2;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.version-badge{display:inline-flex;align-items:center;margin-left:7px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface-muted);font-size:11px;font-weight:650;vertical-align:2px}.brand-meta{margin:2px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.language-button{min-width:0;padding:5px 1px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.02em;cursor:pointer}.language-button:hover{color:var(--text)}.icon-button{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}.dialog-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:9px;background:transparent;cursor:pointer}.dialog-header .dialog-close{flex:0 0 auto;margin-left:auto}.file-fallback-button{display:none;width:100%;margin-top:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}@media (max-width:767px),(pointer:coarse) and (max-height:600px){.file-fallback-button{display:block}}.header-icon-button{width:auto;height:auto;padding:5px 1px;border:0;border-radius:0;background:transparent;color:var(--muted)}.header-icon-button:hover{background:transparent;color:var(--text)}.header-icon-button svg{width:20px;height:20px}
+.app-header{position:sticky;z-index:30;top:0;min-height:var(--header-height);border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px) saturate(1.2)}.header-inner{width:min(1180px,100%);min-height:var(--header-height);margin:0 auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:transparent;color:#fff}.brand-mark svg{width:38px;height:38px;display:block}.brand-copy{min-width:0}.brand-name{margin:0;font-size:17px;line-height:1.2;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.brand-meta{margin:2px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.language-button{min-width:0;padding:5px 1px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.02em;cursor:pointer}.language-button:hover{color:var(--text)}.icon-button{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}.dialog-close{display:grid;place-items:center;width:34px;height:34px;color:var(--muted);padding:0;border:0;border-radius:9px;background:transparent;cursor:pointer}.dialog-header .dialog-close{flex:0 0 auto;margin-left:auto}.file-fallback-button{display:none;width:100%;margin-top:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}@media (max-width:767px),(pointer:coarse) and (max-height:600px){.file-fallback-button{display:block}}.header-icon-button{width:auto;height:auto;padding:5px 1px;border:0;border-radius:0;background:transparent;color:var(--muted)}.header-icon-button:hover{background:transparent;color:var(--text)}.header-icon-button svg{width:20px;height:20px}
 .main{width:min(1180px,100%);margin:0 auto;padding:22px clamp(14px,2.8vw,30px) 54px}.page-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 2px 18px}.page-intro p{margin:0;max-width:760px;color:var(--muted);font-size:13px}.local-badge{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:7px 0;border:0;border-radius:0;color:var(--accent);background:transparent;font-size:12px;font-weight:500;white-space:nowrap}.local-badge svg{width:15px;height:15px}.app-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:18px;align-items:start}.sidebar{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px}.shell,.card,.workspace,.transport,.tracks{border:1px solid var(--line);background:var(--surface)}.card{border-radius:14px;padding:14px}.card h2{font-size:14px;margin:0 0 12px}.card h3{font-size:13px;margin:14px 0 8px}.note{font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0}.warn{font-size:12px;line-height:1.55;background:var(--warning-bg);border:1px solid var(--warning-line);padding:10px 11px;border-radius:10px;color:#6b4b00}.ok{color:var(--accent)}
 .button,.full,.primary{border:1px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}.button:hover,.full:hover{border-color:var(--line-strong);background:var(--surface-hover)}.button:active,.full:active,.primary:active{transform:translateY(1px)}.primary,.full.action{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700}.primary:hover,.full.action:hover{background:var(--accent-hover);border-color:var(--accent-hover)}.primary{padding:9px 14px}.full{width:100%;padding:9px 11px;font-weight:650}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}.row label{font-size:12px;color:#41443f}.row select,.row input[type=number],.row input[type=text]{width:138px;border:1px solid var(--line);border-radius:9px;padding:7px 8px;background:#fff;color:var(--text)}.row input[type=range]{width:145px;accent-color:var(--accent)}#outputName{width:180px;min-width:0}.row input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:#fff;padding:6px 9px;border-radius:999px;font-size:12px}.chips button.active{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-soft);color:var(--accent);font-weight:700}.progress{height:8px;background:var(--surface-muted);border-radius:999px;overflow:hidden;margin-top:9px}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}.status{font-size:12px;color:var(--muted);margin-top:6px;min-height:18px}
@@ -27,7 +27,13 @@
 .timeline-marks button.mark{border:0;width:20px;height:24px;top:0;background:transparent;padding:0;cursor:pointer}
 .timeline-marks button.mark::after{content:'';display:block;width:4px;height:12px;margin:auto;border-radius:2px;background:#805500}
 .track button:focus-visible,.mark:focus-visible,#reviewNext:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.candidate-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:8px;font-size:13px}
+.review-actions,.candidate-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px}
+.review-actions{justify-content:space-between;margin-top:10px;padding:6px 10px;border-radius:10px;background:var(--surface-muted)}
+.review-actions button{min-height:38px;cursor:pointer}
+.review-actions .button{padding:6px 12px;border-color:var(--line-strong);color:var(--accent-hover);font-weight:650}
+#reviewPosition{display:grid;text-align:left;gap:2px;padding:2px 3px;font-variant-numeric:tabular-nums;color:var(--text);cursor:pointer}
+#reviewLocation{text-decoration:underline;text-underline-offset:3px}
+#sceneProgress{font-size:11px;color:var(--muted)}
 .viewer{scroll-margin-top:calc(var(--header-height) + 12px)}
 #reviewNext{margin:6px 0}.emoji-picks{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.emoji-picks button{width:35px;height:35px;border:1px solid var(--line);background:#fff;border-radius:9px;font-size:20px}.manual-active{outline:3px solid #d99a22;outline-offset:-3px;cursor:crosshair}.manual-editing{cursor:move}
 @media(max-width:600px){
@@ -92,11 +98,79 @@
  .app-mobile-bottom-item:hover,.app-mobile-bottom-item:focus-visible,.app-mobile-bottom-item.is-active,.app-mobile-bottom-item[aria-current="page"]{color:var(--app-mobile-bottom-accent);background:var(--app-mobile-bottom-accent-soft)}
  .app-mobile-bottom-item.primary:not(:disabled){color:var(--app-mobile-bottom-accent)}
  .app-mobile-bottom-item:disabled{opacity:.36;cursor:default;background:transparent}
- .toast{bottom:calc(var(--app-mobile-bottom-bar-height) + 12px + env(safe-area-inset-bottom))}
+ .has-mobile-bottom-bar .toast{width:max-content;bottom:calc(var(--app-mobile-bottom-bar-height) + 12px + env(safe-area-inset-bottom))}
 }
 
-footer{width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 28px;color:var(--muted);font-size:12px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#202327;color:#fff;padding:9px 13px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:min(92vw,680px)}.toast.show{opacity:1;transform:translate(-50%,0)}
-dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.24);max-width:620px;width:calc(100% - 28px);padding:0;color:var(--text);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden}dialog[open]{display:flex;flex-direction:column}html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}dialog::backdrop{background:rgba(0,0,0,.38);backdrop-filter:blur(2px)}.dialog-header{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:15px 18px 12px;border-bottom:1px solid var(--line)}.dialog-header h2{min-width:0;overflow-wrap:anywhere;margin:0;font-size:18px}.dialog-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}.dialog-body h3{font-size:14px;margin:16px 0 6px}.dialog-body p,.dialog-body li{font-size:13px;line-height:1.68;color:#4b4f49}.dialog-body ol,.dialog-body ul{padding-left:22px}.dialog-note{padding:10px 11px;border-radius:10px;background:var(--surface-muted)}
+/* Match the footer edges to the editor and header. */
+.app-footer{width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px}
+.footer-meta{display:flex;align-items:center;gap:8px}
+.footer-link{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none}
+.footer-link:hover{text-decoration:underline}
+.footer-link svg{width:15px;height:15px}
+@media(max-width:760px){.app-footer{display:none}}
+@media(min-width:761px){
+  body{display:flex;flex-direction:column;min-height:100dvh}
+  .main{padding-bottom:32px}
+  .app-footer{margin-top:auto}
+}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#202327;color:#fff;padding:9px 13px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:min(92vw,680px)}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+dialog{width:min(660px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-md)}
+dialog[open]{display:flex;flex-direction:column}
+html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
+dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}
+.dialog-header{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dialog-header h2{min-width:0;overflow-wrap:anywhere;margin:0;font-size:17px}
+.dialog-close svg{width:18px;height:18px}
+.dialog-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:20px 20px 30px}
+.dialog-body h3{margin:0 0 8px;font-size:14px}
+.help-disclosure+h3{margin-top:20px}
+.dialog-body p,.dialog-body li{font-size:13px;line-height:1.65;color:var(--muted)}
+.dialog-body ul{margin:8px 0 0;padding-left:21px}
+.dialog-body ul li+li{margin-top:7px}
+.dialog-body>:last-child{margin-bottom:4px}
+.help-steps{display:grid;gap:9px;margin:10px 0 14px;padding:12px 13px 12px 34px;border:1px solid var(--line);border-radius:12px;background:var(--surface-muted)}
+.help-steps li{margin:0;padding-inline-start:3px}
+.help-steps li::marker{color:var(--accent);font-weight:750}
+.help-steps strong{display:block;color:var(--text)}
+.help-disclosure{padding:0 10px 0 3px;border-bottom:1px solid var(--line)}
+.help-disclosure[open]{padding-bottom:12px}
+.help-disclosure>summary{min-height:40px;padding:10px 2px;cursor:pointer;list-style-position:inside;font-size:13px;font-weight:650}
+.help-disclosure>summary::marker,.help-disclosure>summary:hover{color:var(--accent)}
+.help-disclosure p{margin:5px 0 0 14px}
+.help-privacy{margin:16px 0 0}
+.help-mobile{display:none}
+@media(max-width:600px){
+  .help-desktop{display:none}
+  .help-mobile{display:inline}
+}
+@media(max-width:760px){
+  dialog{width:calc(100% - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:14px}
+  .dialog-header{padding:14px}
+  .dialog-body{padding:16px 16px calc(26px + env(safe-area-inset-bottom))}
+}
+
+.build-details{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.build-details>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text)}
+.build-details>summary::-webkit-details-marker{display:none}
+.build-details>summary:hover{color:var(--accent)}
+.about-icon{width:19px;height:19px;flex:0 0 auto;color:var(--accent)}
+.about-chevron{width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted)}
+.build-details[open] .about-chevron{transform:rotate(180deg)}
+.about-list{margin:0;padding:0 2px 10px}
+.about-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0}
+.about-row+.about-row{border-top:1px solid var(--line)}
+.about-row dt{color:var(--muted);font-size:12px}
+.about-row dd{margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550}
+.about-row dd#buildVersion{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.about-row dd#builtAt{font-size:12px;font-variant-numeric:tabular-nums}
+.about-libraries{padding-bottom:12px}
+.license-details{border-top:1px solid var(--line)}
+.license-details>summary{min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600}
+.license-text{margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+
 .chips#minChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .chips#minChips button{min-width:0;white-space:nowrap;padding:7px 2px;font-size:11px}
 .score-row{position:relative}
@@ -109,21 +183,26 @@ dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rg
 .score-row.show-hint .score-tip{display:block}
 #helpClose{border:0;background:transparent}
 #helpClose:hover{background:var(--surface-hover)}
-.build{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.build summary{cursor:pointer;color:var(--muted);font-size:11px}
-.build-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
-.build-grid div{min-width:0;padding:8px;border-radius:8px;background:var(--surface-muted)}
-.build-grid span{display:block;font-size:9px;color:var(--muted)}
-.build-grid strong{display:block;font-size:10px;overflow-wrap:anywhere}
-@media(max-width:600px){#helpDialog .build{display:none}}
+#previewExport,#undoDelete{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--accent-hover)}
+#previewExport{margin-top:6px;background:var(--accent-soft);border-color:transparent;scroll-margin-block:14px}
+#previewExport:hover{border-color:var(--accent)}
+#exportDialog{width:min(880px,calc(100% - 16px))}
+#exportClose{border:0;background:transparent}
+#exportClose:hover{background:var(--surface-hover)}
+#exportVideo{display:block;width:100%;min-height:100px;max-height:58vh;max-height:58dvh;object-fit:contain;background:#15171a;border-radius:10px}
+.export-file,.export-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:13px}
+.export-file{margin-bottom:12px;font-weight:650}
+#exportFilename{min-width:0;overflow-wrap:anywhere}
+#exportAudio{font-size:12px;border-radius:6px;padding:3px 8px;color:var(--accent-hover);background:var(--accent-soft)}
+.export-tools{margin-top:12px}
+.export-tools .button{padding:9px 12px;font-weight:650;margin-left:auto}
+.playback-rate{min-height:40px;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);font-size:14px;cursor:pointer}
 @media(max-width:600px){.local-badge,.viewer.has-video #localBadge{display:none}}
 @media(max-width:400px){.score-row{flex-wrap:wrap}.score-row input{margin-left:auto}}
 
 @media(max-width:900px){.page-intro{align-items:stretch;flex-direction:column;gap:10px}.local-badge{align-self:flex-start}.app-layout{grid-template-columns:1fr}.viewer{min-height:300px}.viewer canvas{max-height:58vh}.timeline-marks{margin-right:0}}
 @media(max-width:520px){:root{--header-height:58px}.header-inner{padding-block:8px}.brand-mark{width:34px;height:34px;border-radius:10px}.brand-mark svg{width:34px;height:34px}.brand-name{font-size:15px}.brand-meta{display:none}.header-actions{gap:11px}.main{padding-top:18px}.page-intro{padding-bottom:14px}.workspace{padding:10px;border-radius:14px}.viewer{min-height:230px}.track-list{grid-template-columns:1fr}.row{align-items:flex-start}.row select,.row input[type=number],.row input[type=text]{width:132px}.time{min-width:76px}.capability-row span:first-child{min-width:90px}.output-name-row{align-items:center}.output-name-row #outputName{width:min(190px,58vw)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.analysis-preview-head svg{animation:none}}
-
-    @media (max-width: 600px) { body > footer { display: none; } }
 
 /* File selection and the current file share the same preview. */
 .file-info{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -173,6 +252,8 @@ dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rg
 .review-controls{margin:10px 0 5px}
 .review-controls button{min-height:40px;height:auto}
 .review-controls .play-review{min-width:96px;background:var(--accent-soft);border-color:transparent;color:var(--accent-hover)}
+.review-controls svg{display:block;flex-shrink:0;width:16px;height:16px;margin:auto;fill:currentColor}
+.review-controls .play-review svg{margin:0}
 .review-controls #quickManual{margin-left:auto;color:var(--accent-hover);font-size:13px;font-weight:650}
 .review-state-row{justify-content:space-between;margin:6px 0 0}
 .review-state,.review-state.playing,.review-pts{font-size:11px;color:var(--muted)}
@@ -181,9 +262,19 @@ dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rg
 .timeline-marks:empty{display:none}
 .time{min-width:88px}
 .tracks{min-width:0;margin:0;border:1px solid var(--line);border-radius:14px;padding:14px}
-.tracks-head{flex-wrap:wrap}
+.tracks-head{flex-wrap:wrap;position:sticky;top:var(--header-height);z-index:1;background:var(--surface)}
+.track :is(button,input){scroll-margin-top:calc(var(--header-height) + 92px)}
 .tracks-head h2{font-size:15px}
-.tracks-head .utility,.candidate-actions .utility,#reviewNext{color:var(--accent-hover);font-weight:650;cursor:pointer}
+.tracks-head .utility,.candidate-actions .utility,#reviewNext,#reviewFlagged{color:var(--accent-hover);font-weight:650;cursor:pointer}
+.tracks-head .utility{min-height:38px;font-size:13px}
+.review-progress{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--surface-muted);font-size:13px}
+.review-meter{flex:1 1 120px;min-width:0;font-weight:650;font-variant-numeric:tabular-nums}
+#reviewBar{display:block;appearance:none;width:100%;height:5px;margin-top:6px;border:0;background:var(--line);border-radius:5px;overflow:hidden;accent-color:var(--accent)}
+#reviewBar::-webkit-progress-bar{background:var(--line)}
+#reviewBar::-webkit-progress-value{background:var(--accent)}
+#reviewBar::-moz-progress-bar{background:var(--accent)}
+.track .review-tag{display:inline-block;font-size:11px;font-weight:650;margin-left:6px;padding:1px 6px;border-radius:5px;background:var(--warning-bg);color:var(--warning)}
+.track .review-tag.done{background:var(--accent-soft);color:var(--accent-hover)}
 .tracks-head #clearTracks{color:var(--muted);font-size:12px}
 .track{border-radius:9px;padding:6px;gap:3px}
 .track input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
@@ -202,6 +293,11 @@ dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rg
 }
 @media(max-width:900px) and (min-width:601px){
   .sidebar>.card{max-width:620px;margin-inline:auto}
+}
+@media(max-width:360px){
+  .review-controls .play-review svg{display:none}
+  .review-controls .play-review{padding-inline:4px}
+  .export-tools .button{width:100%}
 }
 @media(max-width:600px){
   .settings-nav,.drop-hint{display:none}
@@ -222,9 +318,14 @@ dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rg
   .file-actions{flex-wrap:wrap;gap:8px}
   .file-identity strong{font-size:13px}
   .file-identity p{font-size:11px}
-  .review-controls{display:grid;grid-template-columns:auto minmax(76px,1fr) auto;gap:6px}
+  .review-controls{display:grid;grid-template-columns:auto minmax(76px,1fr) auto auto;gap:6px}
   .review-controls .redetect-button{order:0;grid-column:span 2}
-  .review-controls #quickManual{margin:0}
+  .review-controls #quickManual{margin:0;grid-column:span 2}
+  .review-controls .play-review{min-width:0;font-size:14px;line-height:1.2}
+  #previewExport{scroll-margin-bottom:calc(var(--app-mobile-bottom-bar-height) + 14px + env(safe-area-inset-bottom))}
+  .playback-rate{min-height:42px}
+  .tracks-head{gap:3px 7px}
+  .review-actions button,.tracks-head .utility,#reviewFlagged{min-height:42px}
   .review-controls button{min-height:42px;padding:4px 8px}
   .review-state-row{height:auto;flex-wrap:wrap}
   .review-state{flex:auto;width:auto;min-width:0;max-width:none}
@@ -290,7 +391,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
   </g>
 </svg>
       </div>
-      <div class="brand-copy"><h1 class="brand-name"><span data-ja="動画顔ぼかし" data-en="Video Face Redactor">動画顔ぼかし</span><span class="version-badge">v1.0.4</span></h1><p class="brand-meta" data-ja="端末内で処理 · 動画は送信しません" data-en="On-device processing · no uploads">端末内で処理 · 動画は送信しません</p></div>
+      <div class="brand-copy"><h1 class="brand-name" data-ja="動画顔ぼかし" data-en="Video Face Redactor">動画顔ぼかし</h1><p class="brand-meta" data-ja="端末内で処理 · 動画は送信しません" data-en="On-device processing · no uploads">端末内で処理 · 動画は送信しません</p></div>
     </div>
     <div class="header-actions">
       <button class="language-button" id="lang" type="button" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
@@ -324,7 +425,33 @@ body[data-starting] > :not(#appStartup){display:none!important}
           <span class="drop-hint" data-ja="または、ここにドロップ" data-en="or drop it here">または、ここにドロップ</span>
           <button class="file-fallback-button" id="importFallback" type="button" data-ja="ファイル一覧から探す" data-en="Browse all files">ファイル一覧から探す</button>
           <span class="file-formats" data-ja="MP4 / MOV（H.264・対応端末ではH.265）" data-en="MP4 / MOV · H.264, or H.265 on supported devices">MP4 / MOV（H.264・対応端末ではH.265）</span>
-        </div><video id="video" playsinline preload="metadata"></video><canvas id="canvas"></canvas><span class="badge" id="localBadge" data-ja="完全ローカル処理" data-en="Local processing">完全ローカル処理</span><div class="analysis-preview-progress hidden" id="analysisPreviewProgress" aria-live="polite"><div class="analysis-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-8.2 5.3"/></svg><span class="analysis-preview-label" id="analysisPreviewLabel">顔を探しています…</span><span class="analysis-preview-percent" id="analysisPreviewPercent">0%</span></div><div class="analysis-preview-bar"><i id="analysisPreviewBar"></i></div></div><div class="preview-padding-mobile-overlay" aria-label="隠す範囲の余白"><span class="compact-label" data-ja="余白" data-en="Margin">余白</span><button id="paddingPreviewMinus" type="button" aria-label="余白を小さくする">−</button><strong id="paddingPreviewCompactVal">18%</strong><button id="paddingPreviewPlus" type="button" aria-label="余白を大きくする">＋</button></div></div><div id="manualPrompt" class="manual-prompt"><span data-ja="指やマウスで顔を囲んでください" data-en="Drag around the face">指やマウスで顔を囲んでください</span><button id="cancelManual" type="button" data-ja="取消" data-en="Cancel">取消</button></div><div id="candidateActions" class="candidate-actions hidden"><span data-ja="一瞬だけ検出した候補" data-en="Brief detection">一瞬だけ検出した候補</span><button class="utility" type="button" id="acceptCandidate" data-ja="この顔を隠す" data-en="Hide this face">この顔を隠す</button><button class="utility" type="button" id="dismissCandidate" data-ja="候補から外す" data-en="Dismiss candidate">候補から外す</button></div><div class="transport hidden" id="transport"><div class="transport-top"><input id="seek" aria-label="再生位置" type="range" min="0" max="0" step="0.001" value="0"><span class="time" id="time">0:00 / 0:00</span></div><div class="timeline-marks" id="marks"></div><div class="review-controls"><button id="prevFrame" class="frame-button" type="button" aria-label="Previous frame" title="1コマ前">◀│</button><button id="play" class="play-review" type="button"><span id="playIcon">▶</span><span id="playLabel">連続再生</span></button><button id="nextFrame" class="frame-button" type="button" aria-label="Next frame" title="1コマ次">│▶</button><button id="redetectFrame" class="redetect-button" type="button" disabled data-ja="この場面の顔を探し直す" data-en="Find faces again here">この場面の顔を探し直す</button><button id="quickManual" type="button" disabled data-ja="＋ 手動で隠す" data-en="+ Add a mask">＋ 手動で隠す</button></div><div class="review-state-row"><span id="reviewState" class="review-state">未解析</span><span id="reviewPts" class="review-pts">動画位置 0:00.000</span></div></div></section>
+        </div><video id="video" playsinline preload="metadata"></video><canvas id="canvas"></canvas><span class="badge" id="localBadge" data-ja="完全ローカル処理" data-en="Local processing">完全ローカル処理</span><div class="analysis-preview-progress hidden" id="analysisPreviewProgress" aria-live="polite"><div class="analysis-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-8.2 5.3"/></svg><span class="analysis-preview-label" id="analysisPreviewLabel">顔を探しています…</span><span class="analysis-preview-percent" id="analysisPreviewPercent">0%</span></div><div class="analysis-preview-bar"><i id="analysisPreviewBar"></i></div></div><div class="preview-padding-mobile-overlay" aria-label="隠す範囲の余白"><span class="compact-label" data-ja="余白" data-en="Margin">余白</span><button id="paddingPreviewMinus" type="button" aria-label="余白を小さくする">−</button><strong id="paddingPreviewCompactVal">18%</strong><button id="paddingPreviewPlus" type="button" aria-label="余白を大きくする">＋</button></div></div><div id="manualPrompt" class="manual-prompt"><span data-ja="指やマウスで顔を囲んでください" data-en="Drag around the face">指やマウスで顔を囲んでください</span><button id="cancelManual" type="button" data-ja="取消" data-en="Cancel">取消</button></div>
+      <div id="reviewActions" class="review-actions hidden">
+        <button class="utility" id="reviewPosition" type="button">
+          <span id="reviewLocation"></span><span id="sceneProgress"></span>
+        </button>
+        <div id="candidateActions" class="candidate-actions hidden">
+          <button class="button" type="button" id="acceptCandidate" data-ja="この顔を隠す" data-en="Hide this face">この顔を隠す</button>
+          <button class="utility" type="button" id="dismissCandidate" data-ja="候補から外す" data-en="Dismiss candidate">候補から外す</button>
+        </div>
+        <button class="button hidden" id="markReviewed" type="button"></button>
+      </div>
+      <div class="transport hidden" id="transport">
+        <div class="transport-top"><input id="seek" aria-label="再生位置" type="range" min="0" max="0" step="0.001" value="0"><span class="time" id="time">0:00 / 0:00</span></div>
+        <div class="timeline-marks" id="marks"></div>
+        <div class="review-controls">
+          <button id="prevFrame" class="frame-button" type="button" aria-label="Previous frame" title="1コマ前"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h2v12H2zm12 0L5 8l9 6z"/></svg></button>
+          <button id="play" class="play-review" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playIcon" d="M3 1v14l11-7z"/></svg><span id="playLabel">連続再生</span></button>
+          <button id="nextFrame" class="frame-button" type="button" aria-label="Next frame" title="1コマ次"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 2h2v12h-2zM2 2l9 6-9 6z"/></svg></button>
+          <select id="playbackRate" class="playback-rate" aria-label="再生速度">
+            <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option>
+          </select>
+          <button id="redetectFrame" class="redetect-button" type="button" disabled data-ja="この場面の顔を探し直す" data-en="Find faces again here">この場面の顔を探し直す</button>
+          <button id="quickManual" type="button" disabled data-ja="＋ 手動で隠す" data-en="+ Add a mask">＋ 手動で隠す</button>
+        </div>
+        <div class="review-state-row"><span id="reviewState" class="review-state">未解析</span><span id="reviewPts" class="review-pts">動画位置 0:00.000</span></div>
+      </div>
+    </section>
     <aside class="sidebar">
       <nav id="settingsNav" class="settings-nav" aria-label="編集設定">
         <button type="button" aria-controls="effectSection" aria-pressed="true" data-ja="隠し方" data-en="Style">隠し方</button>
@@ -333,12 +460,43 @@ body[data-starting] > :not(#appStartup){display:none!important}
       </nav>
       <section class="card" id="detectSection" tabindex="-1" hidden><h2 data-ja="顔検出" data-en="Detection">顔検出</h2><div class="row"><label for="detectFps" data-ja="顔を探す細かさ" data-en="Scan detail">顔を探す細かさ</label><select id="detectFps"><option value="1" data-ja="軽い · 1回/秒" data-en="Light · 1/sec">軽い · 1回/秒</option><option value="2" data-ja="少なめ · 2回/秒" data-en="Low · 2/sec">少なめ · 2回/秒</option><option value="5" selected data-ja="標準 · 5回/秒" data-en="Standard · 5/sec">標準 · 5回/秒</option><option value="10" data-ja="細かい · 10回/秒" data-en="Detailed · 10/sec">細かい · 10回/秒</option></select></div><div class="row"><label for="minFace" data-ja="検出する顔の小ささ" data-en="Smallest face">検出する顔の小ささ</label><input id="minFace" type="number" min="4" max="400" step="1" value="24"></div><div class="chips" id="minChips"><button data-v="12" type="button" data-ja="小さい顔 12px" data-en="Small 12px">小さい顔 12px</button><button data-v="24" class="active" type="button" data-ja="標準 24px" data-en="Standard 24px">標準 24px</button><button data-v="48" type="button" data-ja="大きい顔 48px" data-en="Large 48px">大きい顔 48px</button></div><div class="row score-row" id="scoreRow"><div class="score-label"><label for="score" data-ja="顔の見つけやすさ" data-en="Detection sensitivity">顔の見つけやすさ</label><button id="scoreHelp" class="score-info-button" type="button" aria-label="顔の見つけやすさの説明" aria-controls="scoreHint" aria-expanded="false" title="顔の見つけやすさの説明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v5.5M12 7.5h.01"/></svg></button></div><input id="score" type="number" min="0.1" max="0.95" step="0.05" value="0.50"><div class="score-tip" id="scoreHint" role="note" data-ja="数値を下げると顔を見つけやすくなりますが、顔以外も検出しやすくなります。上げると検出が慎重になります。" data-en="Lower values detect more faces, but also increase false detections. Higher values are more selective.">数値を下げると顔を見つけやすくなりますが、顔以外も検出しやすくなります。上げると検出が慎重になります。</div></div><button class="full action" id="analyze" type="button" disabled data-ja="顔を見つける" data-en="Find faces">顔を見つける</button><div class="progress"><i id="analysisBar"></i></div><div class="status" id="analysisStatus"></div><p class="note" data-ja="設定した回数だけ顔を探し、その間の位置は前後の結果から自動でつなぎます。細かくするほど追従しやすくなりますが、処理時間も長くなります。" data-en="Faces are checked at the selected rate and positions between checks are filled from nearby results. More detail improves following but takes longer.">設定した回数だけ顔を探し、その間の位置は前後の結果から自動でつなぎます。細かくするほど追従しやすくなりますが、処理時間も長くなります。</p></section>
       <section class="card effect-card" id="effectSection" tabindex="-1"><h2><span data-ja="隠し方" data-en="Redaction style">隠し方</span></h2><div class="effect-mobile-grid" id="effectCards" role="group" aria-label="隠し方"><button class="effect-choice is-active" type="button" data-effect-choice="pixel" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span data-ja="モザイク" data-en="Pixelate">モザイク</span></button><button class="effect-choice" type="button" data-effect-choice="blur" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="15.5" cy="8.5" r="3.5" opacity=".7"/><circle cx="16" cy="16" r="4" opacity=".45"/></svg><span data-ja="ぼかし" data-en="Blur">ぼかし</span></button><button class="effect-choice" type="button" data-effect-choice="fill" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span data-ja="塗りつぶし" data-en="Fill">塗りつぶし</span></button><button class="effect-choice" type="button" data-effect-choice="emoji" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M8.7 9.5h.1M15.2 9.5h.1" stroke-width="2.8"/></svg><span data-ja="絵文字" data-en="Emoji">絵文字</span></button></div><div class="row desktop-effect-row"><label for="effect" data-ja="効果" data-en="Effect">効果</label><select id="effect"><option value="pixel" data-ja="モザイク" data-en="Pixelate">モザイク</option><option value="blur" data-ja="ぼかし" data-en="Blur">ぼかし</option><option value="fill" data-ja="塗りつぶし" data-en="Fill">塗りつぶし</option><option value="emoji" data-ja="絵文字" data-en="Emoji">絵文字</option></select></div><div id="pixelSettings" class="effect-setting-panel"><div class="row"><label for="pixelSize" data-ja="モザイクの粗さ" data-en="Pixel strength">モザイクの粗さ</label><input id="pixelSize" type="range" min="4" max="40" value="16"><span class="note" id="pixelVal">16</span></div><div class="mobile-effect-presets" data-strength-for="pixelSize"><button type="button" data-v="10" data-ja="弱め" data-en="Light">弱め</button><button type="button" data-v="16" class="is-active" data-ja="標準" data-en="Standard">標準</button><button type="button" data-v="28" data-ja="強め" data-en="Strong">強め</button></div></div><div id="blurSettings" class="effect-setting-panel hidden"><div class="row"><label for="blurSize" data-ja="ぼかしの強さ" data-en="Blur strength">ぼかしの強さ</label><input id="blurSize" type="range" min="4" max="40" value="18"><span class="note" id="blurVal">18</span></div><div class="mobile-effect-presets" data-strength-for="blurSize"><button type="button" data-v="10" data-ja="弱め" data-en="Light">弱め</button><button type="button" data-v="18" class="is-active" data-ja="標準" data-en="Standard">標準</button><button type="button" data-v="30" data-ja="強め" data-en="Strong">強め</button></div></div><div id="fillSettings" class="effect-setting-panel hidden"><div class="row"><label for="fillColor" data-ja="塗りつぶす色" data-en="Fill color">塗りつぶす色</label><input id="fillColor" type="color" value="#202327"></div></div><div id="emojiSettings" class="effect-setting-panel hidden"><div class="row"><label for="emoji" data-ja="使う絵文字" data-en="Emoji">使う絵文字</label><input id="emoji" type="text" maxlength="12" value="😎"></div><div class="emoji-picks"><button type="button">😎</button><button type="button">🙂</button><button type="button">😺</button><button type="button">🐱</button><button type="button">⭐</button><button type="button">❤️</button><button type="button">🙈</button></div></div><div class="row padding-control"><label for="padding" data-ja="隠す範囲の余白" data-en="Extra cover area">隠す範囲の余白</label><input id="padding" type="range" min="0" max="50" value="18"><span id="paddingVal" class="note">18%</span></div><details class="manual-subsection" id="manualOptions"><summary data-ja="手動マスクの設定" data-en="Manual mask settings">手動マスクの設定</summary><p class="manual-lead" data-ja="隠したい場面で追加し、プレビュー上をなぞって範囲を指定します。" data-en="Add a cover at the scene you want, then drag on the preview to mark the area.">隠したい場面で追加し、プレビュー上をなぞって範囲を指定します。</p><div class="row manual-select-row"><label for="manualDuration" data-ja="隠す時間" data-en="Duration">隠す時間</label><select id="manualDuration"><option value="frame" data-ja="1コマだけ" data-en="1 frame only">1コマだけ</option><option value="1" data-ja="前後1秒" data-en="±1 sec">前後1秒</option><option value="3" selected data-ja="前後3秒" data-en="±3 sec">前後3秒</option><option value="5" data-ja="前後5秒" data-en="±5 sec">前後5秒</option><option value="all" data-ja="動画全体" data-en="Whole video">動画全体</option></select></div><div class="mobile-manual-duration" id="manualDurationChips" role="group" aria-label="隠す時間"><button type="button" data-manual-duration="frame" data-ja="1コマ" data-en="1 frame">1コマ</button><button type="button" data-manual-duration="1" data-ja="前後1秒" data-en="±1 sec">前後1秒</button><button type="button" data-manual-duration="3" class="is-active" data-ja="前後3秒" data-en="±3 sec">前後3秒</button><button type="button" data-manual-duration="5" data-ja="前後5秒" data-en="±5 sec">前後5秒</button><button type="button" data-manual-duration="all" data-ja="動画全体" data-en="Whole video">動画全体</button></div><div class="row manual-select-row"><label for="manualInterp" data-ja="顔が動いたら" data-en="When it moves">顔が動いたら</label><select id="manualInterp"><option value="linear" selected data-ja="前後の位置から自動で動かす" data-en="Move smoothly between positions">前後の位置から自動で動かす</option><option value="hold" data-ja="同じ位置のまま" data-en="Keep the same position">同じ位置のまま</option></select></div><div class="mobile-manual-follow" id="manualFollowChoices" role="group" aria-label="顔が動いたとき"><button type="button" data-manual-interp="linear" class="is-active"><strong data-ja="動きに合わせる" data-en="Follow movement">動きに合わせる</strong><small data-ja="前後の位置から自動で動かします" data-en="Moves between nearby positions">前後の位置から自動で動かします</small></button><button type="button" data-manual-interp="hold"><strong data-ja="位置を固定" data-en="Keep position">位置を固定</strong><small data-ja="同じ場所を隠し続けます" data-en="Keeps covering the same spot">同じ場所を隠し続けます</small></button></div><button class="full" id="manual" type="button" disabled data-ja="＋ この場面に手動で追加" data-en="＋ Add a manual cover here">＋ この場面に手動で追加</button></details></section>
-      <section class="card" id="exportSection" tabindex="-1" hidden><h2 data-ja="書き出し" data-en="Export">書き出し</h2><div class="row output-name-row"><label for="outputName" data-ja="ファイル名" data-en="File name">ファイル名</label><input id="outputName" type="text" maxlength="120" value="video-redacted.mp4" spellcheck="false" autocomplete="off"></div><div class="row"><label for="resolution" data-ja="解像度" data-en="Resolution">解像度</label><select id="resolution"><option value="source" data-ja="元のまま" data-en="Original">元のまま</option><option value="1080">1080p</option><option value="720">720p</option></select></div><div class="row"><label for="quality" data-ja="画質" data-en="Quality">画質</label><select id="quality"><option value="high" data-ja="元動画に近い" data-en="Near original">元動画に近い</option><option value="standard" selected data-ja="標準" data-en="Standard">標準</option><option value="small" data-ja="サイズ優先" data-en="Smaller file">サイズ優先</option></select></div><div class="row"><label for="keepAudio" data-ja="音声" data-en="Audio">音声</label><input id="keepAudio" type="checkbox" checked></div><section class="mask-summary" id="maskSummary" aria-labelledby="maskSummaryTitle"><h3 id="maskSummaryTitle" data-ja="書き出すマスクの確認" data-en="Export mask summary">書き出すマスクの確認</h3><div id="maskSummaryCounts" role="status" aria-live="polite" aria-atomic="true"><dl><dt data-ja="有効な自動検出の軌跡" data-en="Automatic paths enabled">有効な自動検出の軌跡</dt><dd id="maskAuto">0 / 0</dd><dt data-ja="有効な手動カバー" data-en="Manual covers enabled">有効な手動カバー</dt><dd id="maskManual">0 / 0</dd><dt data-ja="無効なマスク" data-en="Disabled masks">無効なマスク</dt><dd id="maskDisabled">0</dd><dt data-ja="要確認の有効な自動軌跡" data-en="Enabled automatic paths flagged for review">要確認の有効な自動軌跡</dt><dd id="maskFlagged">0</dd></dl><p class="note hidden" id="candidateSummary"></p><p class="note" id="maskAnalysisStatus">全体の解析は未完了です。書き出す前に顔検出を完了してください。</p></div><button class="utility hidden" type="button" id="reviewNext" data-ja="要確認の場面へ" data-en="Go to next scene to review">要確認の場面へ</button><p class="warn" data-ja="顔検出には見落としがあります。共有前に動画全体と書き出した結果を確認してください。" data-en="Face detection is fallible. Review the entire video and the exported result before sharing.">顔検出には見落としがあります。共有前に動画全体と書き出した結果を確認してください。</p></section><button class="full action" id="export" type="button" disabled>動画を書き出す</button><div class="progress"><i id="exportBar"></i></div><div class="status" id="exportStatus"></div></section>
+      <section class="card" id="exportSection" tabindex="-1" hidden><h2 data-ja="書き出し" data-en="Export">書き出し</h2><div class="row output-name-row"><label for="outputName" data-ja="ファイル名" data-en="File name">ファイル名</label><input id="outputName" type="text" maxlength="120" value="video-redacted.mp4" spellcheck="false" autocomplete="off"></div><div class="row"><label for="resolution" data-ja="解像度" data-en="Resolution">解像度</label><select id="resolution"><option value="source" data-ja="元のまま" data-en="Original">元のまま</option><option value="1080">1080p</option><option value="720">720p</option></select></div><div class="row"><label for="quality" data-ja="画質" data-en="Quality">画質</label><select id="quality"><option value="high" data-ja="元動画に近い" data-en="Near original">元動画に近い</option><option value="standard" selected data-ja="標準" data-en="Standard">標準</option><option value="small" data-ja="サイズ優先" data-en="Smaller file">サイズ優先</option></select></div><div class="row"><label for="keepAudio" data-ja="音声" data-en="Audio">音声</label><input id="keepAudio" type="checkbox" checked></div><section class="mask-summary" id="maskSummary" aria-labelledby="maskSummaryTitle"><h3 id="maskSummaryTitle" data-ja="書き出すマスクの確認" data-en="Export mask summary">書き出すマスクの確認</h3><div id="maskSummaryCounts" role="status" aria-live="polite" aria-atomic="true"><dl><dt data-ja="有効な自動検出の軌跡" data-en="Automatic paths enabled">有効な自動検出の軌跡</dt><dd id="maskAuto">0 / 0</dd><dt data-ja="有効な手動カバー" data-en="Manual covers enabled">有効な手動カバー</dt><dd id="maskManual">0 / 0</dd><dt data-ja="無効なマスク" data-en="Disabled masks">無効なマスク</dt><dd id="maskDisabled">0</dd><dt data-ja="要確認の有効な自動軌跡" data-en="Enabled automatic paths flagged for review">要確認の有効な自動軌跡</dt><dd id="maskFlagged">0</dd></dl><p class="note hidden" id="reviewSummary"></p><p class="note hidden" id="candidateSummary"></p><p class="note" id="maskAnalysisStatus">全体の解析は未完了です。書き出す前に顔検出を完了してください。</p></div><button class="utility hidden" type="button" id="reviewNext" data-ja="要確認の場面へ" data-en="Go to next scene to review">要確認の場面へ</button><p class="warn" data-ja="顔検出には見落としがあります。共有前に動画全体と書き出した結果を確認してください。" data-en="Face detection is fallible. Review the entire video and the exported result before sharing.">顔検出には見落としがあります。共有前に動画全体と書き出した結果を確認してください。</p></section><button class="full action" id="export" type="button" disabled>動画を書き出す</button><div class="progress"><i id="exportBar"></i></div><div class="status" id="exportStatus" role="status"></div>
+        <button class="full hidden" type="button" id="previewExport" aria-haspopup="dialog" aria-controls="exportDialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></svg>
+          <span data-ja="書き出したMP4を確認" data-en="Preview exported MP4">書き出したMP4を確認</span>
+        </button>
+      </section>
     </aside>
-    <div class="tracks hidden" id="tracksPanel"><div class="tracks-head"><h2 data-ja="マスク一覧" data-en="Masks">マスク一覧</h2><small id="trackCount">0</small><button type="button" id="reviewFlagged" class="utility hidden" data-ja="要確認の場面へ" data-en="Review flagged scenes">要確認の場面へ</button><span class="spacer"></span><button id="clearTracks" class="utility" type="button" data-ja="自動検出を削除" data-en="Clear detected faces">自動検出を削除</button></div><div class="track-list" id="trackList"></div></div>
+    <div class="tracks hidden" id="tracksPanel">
+      <div class="tracks-head">
+        <h2 data-ja="マスク一覧" data-en="Masks">マスク一覧</h2>
+        <small id="trackCount">0</small>
+        <span class="spacer"></span>
+        <button id="undoDelete" class="utility hidden" type="button" aria-keyshortcuts="Control+z Meta+z">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12h-3"/></svg>
+          <span data-ja="元に戻す" data-en="Undo delete">元に戻す</span>
+        </button>
+        <button id="clearTracks" class="utility" type="button" data-ja="自動検出を削除" data-en="Clear detected faces">自動検出を削除</button>
+      </div>
+      <div class="review-progress hidden" id="reviewProgress">
+        <div class="review-meter">
+          <label for="reviewBar" id="reviewCount" role="status" aria-live="polite" aria-atomic="true"></label>
+          <progress id="reviewBar" value="0" max="1"></progress>
+        </div>
+        <button type="button" id="reviewFlagged" class="utility hidden" data-ja="要確認の場面へ" data-en="Review flagged scenes">要確認の場面へ</button>
+      </div>
+      <div class="track-list" id="trackList"></div>
+    </div>
   </div>
 </main>
-<footer><span>Video Face Redactor</span> · MIT License · <span data-ja="完全内包HTMLとして生成" data-en="Generated as one self-contained HTML file">完全内包HTMLとして生成</span></footer>
+<footer class="app-footer">
+  <div class="footer-inner">
+    <div class="footer-meta"><span id="footerVersion">v__BUILD_VERSION__</span><span aria-hidden="true">·</span><span>MIT License</span></div>
+    <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-video-face-redactor" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub
+    </a>
+  </div>
+</footer>
 <nav class="app-mobile-bottom-bar" id="appMobileBottomBar" style="--app-mobile-bottom-items:5" aria-label="スマホ操作">
   <button class="app-mobile-bottom-item is-active" type="button" data-mobile-key="source" data-mobile-target="sourceSection" aria-current="page">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m9 9 6 3-6 3Z"/></svg>
@@ -362,7 +520,102 @@ body[data-starting] > :not(#appStartup){display:none!important}
   </button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-header"><h2 id="helpTitle" data-ja="使い方と注意事項" data-en="How to use & notes">使い方と注意事項</h2><button class="dialog-close" id="helpClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div><div class="dialog-body"><h3 data-ja="基本操作" data-en="Basics">基本操作</h3><ol><li data-ja="「動画を選択」でMP4 / MOVを開きます。PCではプレビューにドロップしても開けます。" data-en="Choose an MP4 or MOV. On desktop, you can also drop it onto the preview.">「動画を選択」でMP4 / MOVを開きます。PCではプレビューにドロップしても開けます。</li><li data-ja="動画を読み込むと、自動で動画全体から顔を探します。動画の最後の1コマも確認します。設定を変えたときは「顔を見つける」で再解析できます。" data-en="After loading a video, face detection starts automatically across the whole video, including the final frame. Use Find faces to re-analyze after changing settings.">動画を読み込むと、自動で動画全体から顔を探します。動画の最後の1コマも確認します。設定を変えたときは「顔を見つける」で再解析できます。</li><li data-ja="コマ送りや再生で顔を確認します。見落としは「＋ 手動で隠す」を押し、プレビューで顔を囲んでください。" data-en="Play the video or step through frames to check the masks. To cover a missed face, select + Add a mask and drag around it.">コマ送りや再生で顔を確認します。見落としは「＋ 手動で隠す」を押し、プレビューで顔を囲んでください。</li><li data-ja="「隠し方」で効果と余白を調整し、「保存」でMP4を書き出します。" data-en="Adjust the effect and padding under Style, then open the export settings to save an MP4.">「隠し方」で効果と余白を調整し、「保存」でMP4を書き出します。</li></ol><h3 data-ja="プライバシー" data-en="Privacy">プライバシー</h3><p data-ja="映像・音声・顔検出はブラウザ内で処理され、このアプリから外部へ送信されません。" data-en="Video, audio, and face detection are processed in the browser and are not uploaded by this app.">映像・音声・顔検出はブラウザ内で処理され、このアプリから外部へ送信されません。</p><h3 data-ja="注意事項" data-en="Notes">注意事項</h3><ul><li data-ja="顔検出は完全ではありません。書き出し前に動画全体を確認してください。" data-en="Face detection is fallible. Review the entire video before export.">顔検出は完全ではありません。書き出し前に動画全体を確認してください。</li><li data-ja="H.264とH.265（HEVC）の映像に対応しています。H.265は端末・OS・ブラウザ側の対応状況によって開けない場合があります。" data-en="H.264 and H.265 (HEVC) video are supported. H.265 availability depends on the device, OS, and browser.">H.264とH.265（HEVC）の映像に対応しています。H.265は端末・OS・ブラウザ側の対応状況によって開けない場合があります。</li><li data-ja="音声をそのまま残せない動画では、音声なしで保存します。読み込み後に画面へお知らせします。" data-en="If the original audio cannot be kept safely, the video is saved without audio and the app will show a notice.">音声をそのまま残せない動画では、音声なしで保存します。読み込み後に画面へお知らせします。</li></ul><details class="build"><summary data-ja="ビルド情報" data-en="Build info">ビルド情報</summary><div class="build-grid"><div><span>Version</span><strong id="buildVersion">__BUILD_VERSION__</strong></div><div><span>Built</span><strong id="builtAt">__BUILD_TIMESTAMP_UTC__</strong></div><div><span>Dependencies</span><strong id="depCount">__BUILD_DEPENDENCIES__</strong></div></div></details></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dialog-header">
+    <h2 id="helpTitle" data-ja="使い方と注意事項" data-en="How to use &amp; notes">使い方と注意事項</h2>
+    <button class="dialog-close" id="helpClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dialog-body">
+    <h3>
+      <span class="help-desktop" data-ja="PCでの使い方" data-en="On a computer">PCでの使い方</span>
+      <span class="help-mobile" data-ja="スマホでの使い方" data-en="On a phone">スマホでの使い方</span>
+    </h3>
+    <ol class="help-steps">
+      <li>
+        <strong data-ja="動画を開く" data-en="Open a video">動画を開く</strong>
+        <span class="help-desktop" data-ja="「動画を選択」でMP4 / MOVを開くか、枠にドロップすると、自動で顔を探します。" data-en="Choose an MP4 or MOV, or drop it onto the preview. Face detection starts automatically.">「動画を選択」でMP4 / MOVを開くか、枠にドロップすると、自動で顔を探します。</span>
+        <span class="help-mobile" data-ja="「動画を選択」をタップしてMP4 / MOVを開くと、自動で顔検出が始まります。" data-en="Tap “Choose a video” to open an MP4 or MOV. Face detection starts automatically.">「動画を選択」をタップしてMP4 / MOVを開くと、自動で顔検出が始まります。</span>
+      </li>
+      <li>
+        <strong data-ja="隠す顔を確認" data-en="Check the masks">隠す顔を確認</strong>
+        <span class="help-desktop" data-ja="再生やコマ送りで確認し、見落とした顔は「＋ 手動で隠す」を選んで囲みます。" data-en="Play the video or step through frames. To cover a missed face, select “+ Add a mask” and drag around it.">再生やコマ送りで確認し、見落とした顔は「＋ 手動で隠す」を選んで囲みます。</span>
+        <span class="help-mobile" data-ja="「確認・編集」で再生やコマ送りをし、見落とした顔は「＋ 手動で隠す」で囲みます。" data-en="Tap “Review/Edit” to play the video or step through frames. Tap “+ Add a mask” and drag around any missed face.">「確認・編集」で再生やコマ送りをし、見落とした顔は「＋ 手動で隠す」で囲みます。</span>
+      </li>
+      <li>
+        <strong data-ja="MP4を保存" data-en="Save the MP4">MP4を保存</strong>
+        <span class="help-desktop" data-ja="「隠し方」で効果と余白を調整し、「保存」でマスクと音声を確認して書き出します。" data-en="Adjust the effect and extra cover area under “Style”. Open “Export” to check masks and audio before saving.">「隠し方」で効果と余白を調整し、「保存」でマスクと音声を確認して書き出します。</span>
+        <span class="help-mobile" data-ja="「隠し方」で調整し、下の「保存」でマスクと音声を確認して書き出します。" data-en="Adjust the effect and extra cover area under “Style”. Tap “Save” at the bottom to check masks and audio before exporting.">「隠し方」で調整し、下の「保存」でマスクと音声を確認して書き出します。</span>
+        <span data-ja="完了したら「書き出したMP4を確認」で再生できます。" data-en="Select “Preview exported MP4” to play the saved video.">完了したら「書き出したMP4を確認」で再生できます。</span>
+      </li>
+    </ol>
+    <details class="help-disclosure">
+      <summary data-ja="顔検出と位置の修正" data-en="Adjust detection and fix misplaced masks">顔検出と位置の修正</summary>
+      <p data-ja="顔検出では動画の最後の1コマも確認します。位置がずれたら、その場面で一時停止し、「この場面の顔を探し直す」を選びます。" data-en="Detection includes the final frame. If a mask slips, pause at that frame and select “Find faces again here”.">顔検出では動画の最後の1コマも確認します。位置がずれたら、その場面で一時停止し、「この場面の顔を探し直す」を選びます。</p>
+      <p data-ja="動画全体を調べ直すには、顔検出の設定を変更して「顔を見つける」を選びます。" data-en="To scan the whole video again, adjust the detection settings and select “Find faces”.">動画全体を調べ直すには、顔検出の設定を変更して「顔を見つける」を選びます。</p>
+    </details>
+    <details class="help-disclosure">
+      <summary data-ja="要確認の場面と手動マスク" data-en="Flagged scenes and manual masks">要確認の場面と手動マスク</summary>
+      <p data-ja="「要確認の場面へ」で移動し、顔が隠れていることを確認して「確認済みにする」か「確認済みにして次へ」を押します。確認済みの区間は一覧から「未確認に戻す」こともできます。" data-en="Select “Review flagged scenes”. Check that the face is covered, then select “Mark reviewed” or “Mark reviewed and continue”. To revisit a segment, select it in Masks and choose “Mark unreviewed”.">「要確認の場面へ」で移動し、顔が隠れていることを確認して「確認済みにする」か「確認済みにして次へ」を押します。確認済みの区間は一覧から「未確認に戻す」こともできます。</p>
+      <p data-ja="一瞬だけ検出した候補は「この顔を隠す」か「候補から外す」を選ぶと、確認済みに数えます。効果や余白を変えたら、マスクをもう一度確認してください。" data-en="Choosing “Hide this face” or “Dismiss candidate” counts as reviewing a brief detection. Review masks again after changing the effect or margin.">一瞬だけ検出した候補は「この顔を隠す」か「候補から外す」を選ぶと、確認済みに数えます。効果や余白を変えたら、マスクをもう一度確認してください。</p>
+      <p data-ja="誤って削除したら、マスク一覧の「元に戻す」か Ctrl＋Z（Macは ⌘Z）を使います。一括削除も含め直近20回まで戻せます。動画を変えるか顔を探し直すと履歴は消えます。" data-en="Use “Undo delete” in Masks or Ctrl+Z (⌘Z on Mac) to undo up to 20 deletions, including bulk clears. Changing the video or running detection again clears this history.">誤って削除したら、マスク一覧の「元に戻す」か Ctrl＋Z（Macは ⌘Z）を使います。一括削除も含め直近20回まで戻せます。動画を変えるか顔を探し直すと履歴は消えます。</p>
+      <p data-ja="手動で隠す時間や位置の動かし方は、「隠し方」の「手動マスクの設定」で変更できます。" data-en="Use “Manual mask settings” under “Style” to change how long a manual mask lasts and how it moves.">手動で隠す時間や位置の動かし方は、「隠し方」の「手動マスクの設定」で変更できます。</p>
+    </details>
+    <h3 data-ja="保存前に知っておくこと" data-en="Before saving">保存前に知っておくこと</h3>
+    <ul>
+      <li data-ja="顔検出は完全ではありません。書き出し前に動画全体を確認し、共有前に保存したMP4も最後まで確認してください。" data-en="Face detection is fallible. Review the entire video before export and watch the saved MP4 from start to finish before sharing.">顔検出は完全ではありません。書き出し前に動画全体を確認し、共有前に保存したMP4も最後まで確認してください。</li>
+      <li data-ja="再生速度は編集画面と書き出し後のプレビューで0.25倍・0.5倍・等倍を選べます。保存する動画の速度は変わりません。音声は等倍で確認してください。" data-en="Choose 0.25×, 0.5× or 1× in the editor or the exported MP4 preview. Playback speed does not affect the saved file. Check audio at 1×.">再生速度は編集画面と書き出し後のプレビューで0.25倍・0.5倍・等倍を選べます。保存する動画の速度は変わりません。音声は等倍で確認してください。</li>
+      <li data-ja="H.264に対応しています。H.265（HEVC）は端末・OS・ブラウザの対応が必要です。" data-en="H.264 is supported. H.265 (HEVC) support depends on your device, OS and browser.">H.264に対応しています。H.265（HEVC）は端末・OS・ブラウザの対応が必要です。</li>
+      <li data-ja="編集区間を再現できない動画は、切り取った映像が復活しないよう書き出しを止めます。必要な区間だけを新しいMP4に再エンコードして開き直してください。" data-en="If the app cannot reproduce your edits safely, it blocks export to avoid restoring trimmed footage. Re-encode the intended section as a new MP4 and open that file.">編集区間を再現できない動画は、切り取った映像が復活しないよう書き出しを止めます。必要な区間だけを新しいMP4に再エンコードして開き直してください。</li>
+      <li data-ja="元の音声を引き継げない場合は、読み込み後にお知らせし、音声なしで保存します。" data-en="If the app cannot keep the audio, it warns you when you open the video and saves a silent MP4.">元の音声を引き継げない場合は、読み込み後にお知らせし、音声なしで保存します。</li>
+    </ul>
+    <p class="help-privacy" data-ja="顔検出と動画処理はブラウザ内で行い、映像・音声を外部に送信しません。" data-en="Your browser detects faces and processes the video locally. No video or audio is uploaded.">顔検出と動画処理はブラウザ内で行い、映像・音声を外部に送信しません。</p>
+    <details class="build-details">
+      <summary>
+        <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+        <span data-ja="アプリ情報" data-en="App information">アプリ情報</span>
+        <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <dl class="about-list">
+        <div class="about-row"><dt data-ja="バージョン" data-en="Version">バージョン</dt><dd id="buildVersion">__BUILD_VERSION__</dd></div>
+        <div class="about-row"><dt data-ja="ライセンス" data-en="License">ライセンス</dt><dd>MIT License</dd></div>
+        <div class="about-row"><dt data-ja="生成日時" data-en="Built at">生成日時</dt><dd id="builtAt">__BUILD_TIMESTAMP_UTC__</dd></div>
+      </dl>
+      <section class="about-libraries" aria-labelledby="aboutLibrariesTitle">
+        <h3 id="aboutLibrariesTitle" data-ja="使用ライブラリ" data-en="Libraries used">使用ライブラリ</h3>
+        <ul>
+          <li>ONNX Runtime Web (MIT)</li>
+          <li data-ja="YuNet 顔検出モデル (MIT)" data-en="YuNet face detection model (MIT)">YuNet 顔検出モデル (MIT)</li>
+          <li>MP4Box.js (BSD-3-Clause)</li>
+        </ul>
+      </section>
+      <details class="license-details">
+        <summary data-ja="ライセンス全文" data-en="Full license text">ライセンス全文</summary>
+        <pre class="license-text" id="appLicenseText" lang="en">__BUILD_LICENSE_TEXT__</pre>
+        <h3 data-ja="ライブラリとモデルのライセンス" data-en="Library and model licenses">ライブラリとモデルのライセンス</h3>
+        <pre class="license-text" id="thirdPartyLicenses" lang="en">__BUILD_THIRD_PARTY_LICENSES__</pre>
+      </details>
+    </details>
+  </div>
+</dialog>
+<dialog id="exportDialog" aria-labelledby="exportTitle" aria-describedby="exportNote">
+  <div class="dialog-header">
+    <h2 id="exportTitle" data-ja="書き出したMP4を確認" data-en="Preview exported MP4">書き出したMP4を確認</h2>
+    <button class="dialog-close" id="exportClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dialog-body">
+    <div class="export-file"><bdi id="exportFilename"></bdi><span id="exportAudio"></span></div>
+    <video id="exportVideo" controls playsinline preload="metadata" aria-labelledby="exportFilename"></video>
+    <p class="warn hidden" id="exportVideoError" role="alert" data-ja="このブラウザでは再生できません。保存したMP4を動画プレーヤーで確認してください。" data-en="This browser cannot play the MP4. Check the downloaded file in a video player.">このブラウザでは再生できません。保存したMP4を動画プレーヤーで確認してください。</p>
+    <div class="export-tools">
+      <label for="exportRate" data-ja="再生速度" data-en="Playback speed">再生速度</label>
+      <select id="exportRate" class="playback-rate">
+        <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option>
+      </select>
+      <button class="button" type="button" id="saveAgain" data-ja="もう一度保存" data-en="Download again">もう一度保存</button>
+    </div>
+    <p id="exportNote" data-ja="直前に書き出した動画です。書き出し開始後の編集は反映されません。共有前に映像と音声を最後まで確認してください。" data-en="This is your last export. Edits made after export started are not included. Check the whole video and its audio before sharing.">直前に書き出した動画です。書き出し開始後の編集は反映されません。共有前に映像と音声を最後まで確認してください。</p>
+  </div>
+</dialog>
 <script type="module">
 const MP4BOX_MAIN_GZIP_B64="__MP4BOX_MAIN_GZIP_B64__";
 const MP4BOX_CORE_GZIP_B64="__MP4BOX_CORE_GZIP_B64__";
@@ -377,15 +630,24 @@ let lang='ja', file=null, fileUrl='', sourceBase='video', input=null, ort=null, 
 let browserCaps={api:false,decoderApi:false,encoderApi:false,decoder:null,encoder:null,encoderCodec:null};
 const video=$('video'), canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:false}), scratch=document.createElement('canvas'), scratchCtx=scratch.getContext('2d');
 const DET_W=640, DET_H=640;
+const deletionHistory = [];
+const MAX_DELETIONS = 20;
+let dismissedCount = 0, maskStyleKey = '';
+let lastExport = null, previewUrl = '', fileLoadFailed = false;
 
 function tr(ja,en){return lang==='ja'?ja:en}
-function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-ja][data-en]').forEach(el=>{if(el.tagName==='OPTION')el.textContent=el.dataset[lang];else el.textContent=el.dataset[lang]});$('lang').textContent=lang==='ja'?'EN':'JA';$('lang').title=tr('英語に切り替え','Switch to Japanese');$('lang').setAttribute('aria-label',$('lang').title);$('help').title=tr('使い方と注意事項','How to use & notes');$('help').setAttribute('aria-label',$('help').title);$('helpClose').setAttribute('aria-label',tr('閉じる','Close'));$('scoreHelp').title=tr('顔の見つけやすさの説明','About detection sensitivity');$('scoreHelp').setAttribute('aria-label',$('scoreHelp').title);if($('appMobileBottomBar'))$('appMobileBottomBar').setAttribute('aria-label',tr('スマホ操作','Mobile actions'));$('settingsNav').setAttribute('aria-label',tr('編集設定','Editing settings'));$('seek').setAttribute('aria-label',tr('再生位置','Video position'));for(const [id,label] of [['prevFrame',tr('1コマ前','Previous frame')],['nextFrame',tr('1コマ次','Next frame')],['paddingPreviewMinus',tr('余白を減らす','Decrease margin')],['paddingPreviewPlus',tr('余白を増やす','Increase margin')]]){$(id).setAttribute('aria-label',label);$(id).title=label}updatePlayButton();renderCapabilityStatus();drawPreview(true);renderReviewState(currentTime());renderTracks();renderMarks()}
-$('lang').onclick=()=>{lang=lang==='ja'?'en':'ja';applyLang()};
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-ja][data-en]').forEach(el=>{if(el.tagName==='OPTION')el.textContent=el.dataset[lang];else el.textContent=el.dataset[lang]});$('lang').textContent=lang==='ja'?'EN':'JA';$('lang').title=tr('英語に切り替え','Switch to Japanese');$('lang').setAttribute('aria-label',$('lang').title);$('help').title=tr('使い方と注意事項','How to use & notes');$('help').setAttribute('aria-label',$('help').title);$('helpClose').setAttribute('aria-label',tr('閉じる','Close'));$('scoreHelp').title=tr('顔の見つけやすさの説明','About detection sensitivity');$('scoreHelp').setAttribute('aria-label',$('scoreHelp').title);if($('appMobileBottomBar'))$('appMobileBottomBar').setAttribute('aria-label',tr('スマホ操作','Mobile actions'));$('settingsNav').setAttribute('aria-label',tr('編集設定','Editing settings'));$('seek').setAttribute('aria-label',tr('再生位置','Video position'));for(const [id,label] of [['playbackRate',tr('再生速度','Playback speed')],['exportClose',tr('閉じる','Close')],['prevFrame',tr('1コマ前','Previous frame')],['nextFrame',tr('1コマ次','Next frame')],['paddingPreviewMinus',tr('余白を減らす','Decrease margin')],['paddingPreviewPlus',tr('余白を増やす','Increase margin')]]){$(id).setAttribute('aria-label',label);$(id).title=label}renderExportResult();updatePlayButton();renderCapabilityStatus();renderSourceInfo();drawPreview(true);renderReviewState(currentTime());renderTracks();renderMarks()}
+$('lang').onclick=()=>{lang=lang==='ja'?'en':'ja';$('toast').classList.remove('show');applyLang()};
 function hideScoreHint(){if(!$('scoreRow').classList.contains('show-hint'))return;$('scoreRow').classList.remove('show-hint');$('scoreHelp').setAttribute('aria-expanded','false')}
 $('scoreHelp').onclick=()=>{const open=!$('scoreRow').classList.contains('show-hint');$('scoreRow').classList.toggle('show-hint',open);$('scoreHelp').setAttribute('aria-expanded',String(open))};document.addEventListener('pointerdown',event=>{if(!$('scoreRow').contains(event.target))hideScoreHint()});document.addEventListener('keydown',event=>{if(event.key==='Escape')hideScoreHint()});
 function toast(s){let el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
 function fmt(t){if(!Number.isFinite(t))return'0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return`${m}:${String(s).padStart(2,'0')}`}
-function videoSummaryDuration(){const track=input.videoTrack,span=input.videoClockSpan;return span?(span.end-span.start)/track.timescale:track.duration/track.timescale}
+function videoSummaryDuration(){
+  const track = input.videoTrack, span = input.videoClockSpan;
+  if (span) return (span.end-span.start)/track.timescale;
+  if (track.duration > 0 && track.timescale > 0) return track.duration/track.timescale;
+  return video.duration;
+}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 async function waitUntil(test,timeout=60000){let start=performance.now();while(!test()){if(performance.now()-start>timeout)throw new Error(tr('処理待ちがタイムアウトしました','Processing wait timed out'));await new Promise(r=>setTimeout(r,8))}}
 function b64(s){let bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
@@ -430,14 +692,76 @@ function addDetectionSet(t,dets,maxGap){
   pairs.sort((a,b)=>b.s-a.s);let usedTracks=new Set();for(let p of pairs){if(used.has(p.di)||usedTracks.has(p.track.id))continue;let d=dets[p.di];p.track.keyframes.push({...d,t});p.track.last=t;used.add(p.di);usedTracks.add(p.track.id)}
   for(let i=0;i<dets.length;i++)if(!used.has(i)){let trk=newTrack(false);trk.keyframes.push({...dets[i],t});trk.first=trk.last=t}
 }
-function videoEndTime(){let end=Number.isFinite(video.duration)?video.duration:0;for(let s of input?.videoSamples||[])end=Math.max(end,(s.cts+s.duration)/s.timescale);return end}
-function lastVideoFrameTimeUs(){let last=0;for(let s of input?.videoSamples||[])last=Math.max(last,Math.round(s.cts/s.timescale*1e6));return last}
-function frameRefs(){if(!input)return[];if(!input._frameRefs){let refs=(input.videoSamples||[]).map((s,index)=>({t:s.cts/s.timescale,index,s})).filter(r=>Number.isFinite(r.t)).sort((a,b)=>a.t-b.t||a.index-b.index),out=[];for(let r of refs)if(!out.length||Math.abs(r.t-out[out.length-1].t)>.00005)out.push(r);input._frameRefs=out}return input._frameRefs}
+// Only present the complete video track. Otherwise re-encoding every stored
+// sample can bring back scenes the movie's edit list has trimmed away.
+// Keep raw clocks for AAC checks. Subtract the edit in source ticks before
+// rounding timestamps for WebCodecs, including reordered B-frames.
+function videoStartTicks(track,samples,movieScale){
+  const edits = track.edits;
+  if (edits === undefined || (Array.isArray(edits) && !edits.length)) return 0;
+  if (!Array.isArray(edits) || edits.length !== 1) return null;
+  const edit = edits[0], scale = track.movie_timescale ?? movieScale;
+  const valid = Number.isSafeInteger;
+  if (!valid(scale) || scale <= 0 || !valid(track.timescale) || track.timescale <= 0 ||
+      !valid(edit?.segment_duration) || edit.segment_duration <= 0 ||
+      edit.media_rate_integer !== 1 || edit.media_rate_fraction !== 0 ||
+      !valid(edit.media_time) || edit.media_time < 0) return null;
+  let first = Infinity, end = 0;
+  for (const s of samples) {
+    if (s.timescale !== track.timescale || !valid(s.cts) || !valid(s.duration) ||
+        s.duration <= 0 || !valid(s.cts+s.duration)) return null;
+    first = Math.min(first,s.cts);
+    end = Math.max(end,s.cts+s.duration);
+  }
+  if (edit.media_time !== first ||
+      !audioEditNear(edit.segment_duration,end-first,scale,track.timescale)) return null;
+  return first;
+}
+function videoSampleTime(sample,extraTicks=0){
+  return (sample.cts - (input?.videoStartTicks || 0) + extraTicks) / sample.timescale;
+}
+function videoEndTime(){
+  let end = Number.isFinite(video.duration) ? video.duration : 0;
+  for (const s of input?.videoSamples || []) end = Math.max(end, videoSampleTime(s,s.duration));
+  return end;
+}
+function lastVideoFrameTimeUs(){
+  let last = 0;
+  for (const s of input?.videoSamples || []) last = Math.max(last, Math.round(videoSampleTime(s)*1e6));
+  return last;
+}
+function frameRefs(){
+  if (!input) return [];
+  if (!input._frameRefs) {
+    const refs = (input.videoSamples || []).map((s,index) => ({t:videoSampleTime(s),index,s}))
+      .filter(r => Number.isFinite(r.t)).sort((a,b) => a.t-b.t || a.index-b.index);
+    const out = [];
+    for (const r of refs) if (!out.length || Math.abs(r.t-out.at(-1).t) > .00005) out.push(r);
+    input._frameRefs = out;
+  }
+  return input._frameRefs;
+}
 function frameTimes(){return frameRefs().map(r=>r.t)}
 function nearestFrameRef(t){let refs=frameRefs();if(!refs.length)return null;let lo=0,hi=refs.length;while(lo<hi){let m=(lo+hi)>>1;if(refs[m].t<t)lo=m+1;else hi=m}let i=Math.min(refs.length-1,lo);if(i>0&&Math.abs(refs[i-1].t-t)<=Math.abs(refs[i].t-t))i--;return refs[i]}
-function frameRangeAt(t){let ts=frameTimes(),end=videoEndTime();if(!ts.length)return{first:Math.max(0,t-.02),last:Math.min(end,t+.02)};let lo=0,hi=ts.length;while(lo<hi){let m=(lo+hi)>>1;if(ts[m]<t)lo=m+1;else hi=m}let idx=lo;if(idx>=ts.length)idx=ts.length-1;else if(idx>0&&Math.abs(ts[idx-1]-t)<=Math.abs(ts[idx]-t))idx--;let first=ts[idx],next=idx+1<ts.length?ts[idx+1]:end;if(!(next>first))next=Math.min(end,first+1/30);return{first:Math.max(0,first),last:Math.max(first+.0001,Math.min(end,next))}}
+function frameRangeAt(t){
+  const times = frameTimes(), end = videoEndTime();
+  if (!times.length) return {first:Math.max(0,t-.02), last:Math.min(end,t+.02)};
+  // A paused playhead can fall between two PTS values. The displayed frame
+  // is the one whose half-open interval contains the playhead.
+  const us = Math.round(t*1e6);
+  let lo = 0, hi = times.length;
+  while (lo < hi) {
+    const mid = (lo+hi)>>1;
+    if (Math.round(times[mid]*1e6) <= us) lo = mid+1;
+    else hi = mid;
+  }
+  const index = Math.max(0,lo-1), first = times[index], next = times[index+1] ?? end;
+  return {first:Math.max(0,first), last:Math.max(first+.0001,Math.min(end,next))};
+}
 function manualRangeAt(t,mode){let end=videoEndTime();if(mode==='all')return{first:0,last:end};if(mode==='frame')return frameRangeAt(t);let sec=Math.max(0,+mode||3);return{first:Math.max(0,t-sec),last:Math.min(end,t+sec)}}
-function keyframeBoxAt(track,t,mode=track.interpolation){let k=track.keyframes;if(!k.length)return null;if(k.length===1)return{...k[0]};let i=0;while(i<k.length&&k[i].t<=t)i++;if(i===0)return{...k[0]};if(i>=k.length)return{...k[k.length-1]};let a=k[i-1],b=k[i];if(mode==='hold')return{...a};let span=b.t-a.t||1,p=clamp((t-a.t)/span,0,1);return{x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,w:a.w+(b.w-a.w)*p,h:a.h+(b.h-a.h)*p,score:Math.min(a.score||1,b.score||1)}}
+function keyframeBoxAt(track,t,mode=track.interpolation){let k=track.keyframes;if(!k.length)return null;if(k.length===1)return{...k[0]};
+ if(mode==='hold')return keyframeBoxAt(track,track.fixedAt ?? track.first,'linear');
+ let i=0;while(i<k.length&&k[i].t<=t)i++;if(i===0)return{...k[0]};if(i>=k.length)return{...k[k.length-1]};let a=k[i-1],b=k[i];let span=b.t-a.t||1,p=clamp((t-a.t)/span,0,1);return{x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,w:a.w+(b.w-a.w)*p,h:a.h+(b.h-a.h)*p,score:Math.min(a.score||1,b.score||1)}}
 function setManualRange(track,mode,anchor=currentTime()){if(!track?.manual||!track.keyframes.length)return;let old=track.keyframes.map(k=>({...k})),oldTrack={...track,keyframes:old},range=manualRangeAt(anchor,mode),fallback=keyframeBoxAt(oldTrack,anchor)||old[0],inside=old.filter(k=>k.t>range.first+.0001&&k.t<range.last-.0001),start=keyframeBoxAt(oldTrack,range.first)||fallback,finish=keyframeBoxAt(oldTrack,range.last)||fallback;track.rangeMode=mode;track.first=range.first;track.last=range.last;track.keyframes=[{...start,t:range.first},...inside,{...finish,t:range.last}].sort((a,b)=>a.t-b.t);let dedup=[];for(let k of track.keyframes){if(dedup.length&&Math.abs(k.t-dedup[dedup.length-1].t)<.0001)dedup[dedup.length-1]=k;else dedup.push(k)}track.keyframes=dedup}
 function compactTracks(fps=5){
   const end = videoEndTime(), edgeWindow = Math.max(.25, 1.25 / Math.max(1, fps));
@@ -450,7 +774,10 @@ function compactTracks(fps=5){
     track.uncertain = frames.length < 3;
     track.endExtended = frames.length > 0 && end >= track.last && end - track.last <= edgeWindow;
     const candidate = frames.length === 1 && frames[0].score <= .8 && !frames[0].forced && !track.endExtended;
-    if (candidate !== Boolean(track.candidate)) track.enabled = !candidate;
+    if (candidate !== Boolean(track.candidate)) {
+      track.enabled = !candidate;
+      track.reviewed = false;
+    }
     track.candidate = candidate;
     if (track.endExtended) {
       if (end > track.last + .0001) frames.push({...frames.at(-1), t:end, synthetic:true});
@@ -458,6 +785,7 @@ function compactTracks(fps=5){
     }
   }
   tracks = tracks.filter(t => t.manual || t.realKeyframes > 0);
+  if (!tracks.some(track => track.id === selectedTrackId)) selectedTrackId = null;
   renderTracks();
   renderMarks();
 }
@@ -466,15 +794,15 @@ function paddedBox(b,pct=+$('padding').value||0){let px=b.w*pct/100,py=b.h*pct/1
 
 function serializeBoxPayload(box){if(!box)return undefined;let s=new MP4Box.DataStream();box.write(s);let full=new Uint8Array(s.buffer);return full.slice(8).buffer}
 function getDecoderDescription(){let entry=input.videoSampleEntry;if(entry.avcC)return serializeBoxPayload(entry.avcC);if(entry.hvcC)return serializeBoxPayload(entry.hvcC);return undefined}
-function sampleToChunk(s){return new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:Math.round(s.cts/s.timescale*1e6),duration:Math.max(1,Math.round(s.duration/s.timescale*1e6)),data:s.data})}
+function sampleToChunk(s){return new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:Math.round(videoSampleTime(s)*1e6),duration:Math.max(1,Math.round(s.duration/s.timescale*1e6)),data:s.data})}
 function setCap(id,state,text){let el=$(id);if(!el)return;el.classList.remove('pending','good','bad','warn');el.classList.add(state);el.textContent=text}
-function renderCapabilityStatus(){let da=browserCaps.decoderApi,ea=browserCaps.encoderApi,state=da&&ea?'good':(da||ea?'warn':'bad'),apiText=da&&ea?tr('利用できます','Available'):(da||ea?tr('一部のみ利用できます','Partly available'):tr('利用できません','Unavailable'));setCap('capApi',state,apiText);if(input){let recognized=input.h264||input.hevc,d=recognized&&input.decoderOk;setCap('capDecoder',d?'good':'bad',recognized?(d?tr('開けます','Can open'):tr(`このブラウザでは開けません · ${input.codec}`,`Cannot open in this browser · ${input.codec}`)):tr(`未対応の動画形式 · ${input.codec}`,`Unsupported video format · ${input.codec}`));if(browserCaps.encoder===null)setCap('capEncoder','pending',tr('確認中…','Checking…'));else setCap('capEncoder',browserCaps.encoder?'good':'bad',browserCaps.encoder?tr('保存できます','Can save'):tr('この大きさでは保存できません','Cannot save at this size'))}else{setCap('capDecoder','pending','—');setCap('capEncoder',browserCaps.encoder===false?'bad':'pending',browserCaps.encoder===false?tr('保存機能が利用できません','Saving unavailable'):'—')}}
+function renderCapabilityStatus(){let da=browserCaps.decoderApi,ea=browserCaps.encoderApi,state=da&&ea?'good':(da||ea?'warn':'bad'),apiText=da&&ea?tr('利用できます','Available'):(da||ea?tr('一部のみ利用できます','Partly available'):tr('利用できません','Unavailable'));setCap('capApi',state,apiText);if(input){let recognized=input.h264||input.hevc,d=recognized&&input.decoderOk;setCap('capDecoder',d?'good':'bad',recognized?(d?tr('開けます','Can open'):tr(`このブラウザでは開けません · ${input.codec}`,`Cannot open in this browser · ${input.codec}`)):tr(`未対応の動画形式 · ${input.codec}`,`Unsupported video format · ${input.codec}`));if(input.unsupportedEdit)setCap('capEncoder','bad',tr('編集区間に未対応','Unsupported video edit'));else if(browserCaps.encoder===null)setCap('capEncoder','pending',tr('確認中…','Checking…'));else setCap('capEncoder',browserCaps.encoder?'good':'bad',browserCaps.encoder?tr('保存できます','Can save'):tr('この大きさでは保存できません','Cannot save at this size'))}else{setCap('capDecoder','pending','—');setCap('capEncoder',browserCaps.encoder===false?'bad':'pending',browserCaps.encoder===false?tr('保存機能が利用できません','Saving unavailable'):'—')}}
 function decoderCodecCandidates(codec){let list=[codec];if(/^(hvc1|hev1)\./i.test(codec)&&codec.split('.').length===4)list.push(codec+'.00');return [...new Set(list)]}
 async function checkDecoder(codec,description,width,height){if(!('VideoDecoder'in window))return false;try{let hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),cfg={codec,description,codedWidth:Math.max(2,width|0),codedHeight:Math.max(2,height|0),hardwareAcceleration:hevc?'prefer-hardware':'no-preference'};return (await VideoDecoder.isConfigSupported(cfg)).supported}catch(e){console.warn('VideoDecoder support probe failed',codec,e);return false}}
 async function probeDecoderCodec(codec,description,width,height){for(let candidate of decoderCodecCandidates(codec)){if(await checkDecoder(candidate,description,width,height))return candidate}return null}
 function encoderCodecCandidates(){let list=[];if(input?.h264&&input.codec)list.push(input.codec);list.push('avc1.640034','avc1.640033','avc1.640032','avc1.64002a','avc1.640029','avc1.4d4034','avc1.4d4033','avc1.4d4032','avc1.4d402a','avc1.4d4029','avc1.420034','avc1.420033','avc1.420032','avc1.42002a','avc1.42001f');return [...new Set(list)]}
-async function probeEncoderConfig(w,h,bitrate=3000000){if(!('VideoEncoder'in window))return null;let fps=input?Math.min(60,Math.max(1,input.videoTrack.nb_samples/(input.videoTrack.duration/input.videoTrack.timescale))):30;for(let codec of encoderCodecCandidates()){let cfg={codec,width:Math.max(2,w&~1),height:Math.max(2,h&~1),bitrate,framerate:fps,latencyMode:'realtime',hardwareAcceleration:'no-preference',avc:{format:'avc'}};try{let r=await VideoEncoder.isConfigSupported(cfg);if(r.supported)return r.config}catch(e){console.debug('VideoEncoder candidate rejected',codec,e)}}return null}
-function updateCompatWarnings(){let box=$('compat');if(!box)return;let warnings=[];if(!browserCaps.api&&!input)warnings.push(tr('このブラウザでは動画の読み込み・保存に必要な機能がそろっていません。','This browser is missing features needed to open or save video.'));if(input){let vt=input.videoTrack,at=input.audioTrack,recognized=input.h264||input.hevc,format=input.hevc?'H.265 / HEVC':'H.264';if(!recognized)warnings.push(tr(`この動画の映像形式には対応していません。H.264またはH.265形式のMP4 / MOVを選んでください。（形式: ${vt.codec}）`,`This video format is not supported. Choose an MP4 / MOV with H.264 or H.265 video. (Format: ${vt.codec})`));else if(!('VideoDecoder'in window))warnings.push(tr('このブラウザでは動画を読み込むための機能を利用できません。','This browser cannot use the video-opening feature required by this app.'));else if(!input.decoderOk)warnings.push(tr(`${format}動画ですが、このブラウザ・端末ではこの動画を開けません。（形式: ${vt.codec}）`, `This is ${format} video, but this browser/device cannot open this particular format. (${vt.codec})`));if(input.supported&&!input.encoderOk)warnings.push(tr('動画は開けますが、現在の大きさでは保存できません。1080pまたは720pを試してください。','The video can be opened, but it cannot be saved at the current size. Try 1080p or 720p.'));if(at&&!input.audioOk)warnings.push(input.audioWarning==='timeline'?tr('この動画の音声または映像の時間情報には対応していないため、保存した動画は音声なしになります。',"This video's audio or video timeline cannot be kept safely, so the saved video will be silent."):tr('この動画の音声はそのまま残せないため、保存した動画は音声なしになります。',"This video's audio cannot be kept safely, so the saved video will be silent."))}box.textContent=warnings.join(' ');box.classList.toggle('hidden',warnings.length===0)}
+async function probeEncoderConfig(w,h,bitrate=3000000){if(!('VideoEncoder'in window))return null;let fps=input?Math.min(60,Math.max(1,input.videoSamples.length/(videoSummaryDuration() || video.duration || 1))):30;for(let codec of encoderCodecCandidates()){let cfg={codec,width:Math.max(2,w&~1),height:Math.max(2,h&~1),bitrate,framerate:fps,latencyMode:'realtime',hardwareAcceleration:'no-preference',avc:{format:'avc'}};try{let r=await VideoEncoder.isConfigSupported(cfg);if(r.supported)return r.config}catch(e){console.debug('VideoEncoder candidate rejected',codec,e)}}return null}
+function updateCompatWarnings(){let box=$('compat');if(!box)return;let warnings=[];if(!browserCaps.api&&!input)warnings.push(tr('このブラウザでは動画の読み込み・保存に必要な機能がそろっていません。','This browser is missing features needed to open or save video.'));if(input){let vt=input.videoTrack,at=input.audioTrack,recognized=input.h264||input.hevc,format=input.hevc?'H.265 / HEVC':'H.264';if(input.unsupportedEdit)warnings.push(tr('この動画の編集区間を安全に再現できないため、書き出しを停止しました。動画編集アプリで必要な区間だけを新しいMP4に再エンコードしてから、開き直してください。','Export is disabled because this video’s edits could expose trimmed footage. Re-encode only the intended section as a new MP4 in a video editor, then open that file.'));else if(!recognized)warnings.push(tr(`この動画の映像形式には対応していません。H.264またはH.265形式のMP4 / MOVを選んでください。（形式: ${vt.codec}）`,`This video format is not supported. Choose an MP4 / MOV with H.264 or H.265 video. (Format: ${vt.codec})`));else if(!('VideoDecoder'in window))warnings.push(tr('このブラウザでは動画を読み込むための機能を利用できません。','This browser cannot use the video-opening feature required by this app.'));else if(!input.decoderOk)warnings.push(tr(`${format}動画ですが、このブラウザ・端末ではこの動画を開けません。（形式: ${vt.codec}）`, `This is ${format} video, but this browser/device cannot open this particular format. (${vt.codec})`));if(input.supported&&!input.encoderOk)warnings.push(tr('動画は開けますが、現在の大きさでは保存できません。1080pまたは720pを試してください。','The video can be opened, but it cannot be saved at the current size. Try 1080p or 720p.'));if(!input.unsupportedEdit&&at&&!input.audioOk)warnings.push(input.audioWarning==='timeline'?tr('この動画の音声または映像の時間情報には対応していないため、保存した動画は音声なしになります。',"This video's audio or video timeline cannot be kept safely, so the saved video will be silent."):tr('この動画の音声はそのまま残せないため、保存した動画は音声なしになります。',"This video's audio cannot be kept safely, so the saved video will be silent."))}box.textContent=warnings.join(' ');box.classList.toggle('hidden',warnings.length===0)}
 let encoderProbeId=0;
 async function refreshEncoderSupport(){const id=++encoderProbeId, source=input;if(!source){renderCapabilityStatus();updateCompatWarnings();return false}let {w,h}=outputSize(),cfg=await probeEncoderConfig(w,h,bitrateFor(w,h));if(id!==encoderProbeId||input!==source)return false;browserCaps.encoder=!!cfg;browserCaps.encoderCodec=cfg?.codec||null;input.encoderOk=!!cfg;input.encoderConfig=cfg;renderCapabilityStatus();updateCompatWarnings();setExportEnabled(!!(input.supported&&input.encoderOk&&analysisDone));return !!cfg}
 function initBrowserCapabilities(){browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;if(!browserCaps.encoderApi)browserCaps.encoder=false;renderCapabilityStatus()}
@@ -499,20 +827,75 @@ function restoreVideoTimeline(mp4,track,samples){
 async function parseMp4(f){
  return new Promise((resolve,reject)=>{let mp4=MP4Box.createFile(true),videoSamples=[],audioSamples=[],info=null,ready=false,readingDone=false;mp4.onError=(m,e)=>reject(new Error(`${m}: ${e}`));mp4.onReady=async movie=>{try{info=movie;let vt=movie.videoTracks?.[0];if(!vt)throw new Error(tr('映像トラックがありません','No video track found'));let at=movie.audioTracks?.[0]||null;let vtrak=mp4.getTrackById(vt.id),vEntry=vtrak.mdia.minf.stbl.stsd.entries[0],aEntry=at?mp4.getTrackById(at.id).mdia.minf.stbl.stsd.entries[0]:null;let codec=vt.codec,desc=vEntry.avcC?serializeBoxPayload(vEntry.avcC):(vEntry.hvcC?serializeBoxPayload(vEntry.hvcC):undefined);let h264=/^(avc1|avc3)(?:\.|$)/i.test(codec),hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),recognized=h264||hevc;let decoderCodec=recognized?await probeDecoderCodec(codec,desc,vt.video.width,vt.video.height):null,decoderOk=!!decoderCodec,supported=!!(recognized&&decoderOk),rotation=rotationFromTrackMatrix(vt.matrix),codedW=vt.video.width,codedH=vt.video.height;if(rotation===0&&video.videoWidth===codedH&&video.videoHeight===codedW&&codedW!==codedH)rotation=90;let rotated=rotation===90||rotation===270,displayW=rotated?codedH:codedW,displayH=rotated?codedW:codedH,browserVideoOriented=video.videoWidth===displayW&&video.videoHeight===displayH;input={info:movie,videoTrack:vt,audioTrack:at,videoSampleEntry:vEntry,audioSampleEntry:aEntry,videoSamples,audioSamples,supported,codec,decoderCodec,h264,hevc,decoderOk,encoderOk:false,encoderConfig:null,rotation,displayWidth:displayW,displayHeight:displayH,browserVideoOriented};mp4.setExtractionOptions(vt.id,'video',{nbSamples:250});if(at)mp4.setExtractionOptions(at.id,'audio',{nbSamples:500});mp4.start();ready=true;if(readingDone)finish()}catch(e){reject(e)}};
  mp4.onSamples=(id,user,samples)=>{let dest=user==='video'?videoSamples:user==='audio'?audioSamples:null;if(dest){for(let x of samples)dest.push({data:new Uint8Array(x.data),is_sync:x.is_sync,cts:x.cts,dts:x.dts,duration:x.duration,timescale:x.timescale,number:x.number})}if(samples.length)mp4.releaseUsedSamples(id,samples[samples.length-1].number+1)};
- function finish(){try{mp4.flush();const timeline=restoreVideoTimeline(mp4,input.videoTrack,videoSamples);input.videoSamples=timeline.samples;input.videoClockSpan=timeline.span;input.audioSourceTimelineOk=timeline.ok&&sourceTimelineMatches(mp4,input.audioTrack,audioSamples);setTimeout(()=>resolve(input),0)}catch(e){reject(e)}}
- (async()=>{try{const CH=8*1024*1024;let off=0;while(off<f.size){let ab=await f.slice(off,Math.min(f.size,off+CH)).arrayBuffer();ab.fileStart=off;mp4.appendBuffer(ab,off+ab.byteLength>=f.size);off+=ab.byteLength}readingDone=true;if(ready)finish()}catch(e){reject(e)}})();
+ function finish(){try{mp4.flush();
+   if (!videoSamples.length) throw new Error(tr('読み込める映像がありません','No readable video samples'));
+   const timeline=restoreVideoTimeline(mp4,input.videoTrack,videoSamples);input.videoSamples=timeline.samples;input.videoClockSpan=timeline.span;
+   input.videoStartTicks=videoStartTicks(input.videoTrack,timeline.samples,input.info.timescale);
+   if (input.videoStartTicks === null || (!timeline.ok && input.videoTrack.edits?.length)) {
+     input.unsupportedEdit = true;
+     input.supported = false;
+   }
+   input.audioSourceTimelineOk=timeline.ok&&sourceTimelineMatches(mp4,input.audioTrack,audioSamples);setTimeout(()=>resolve(input),0)}catch(e){reject(e)}}
+ (async()=>{try{const CH=8*1024*1024;let off=0;while(off<f.size){let ab=await f.slice(off,Math.min(f.size,off+CH)).arrayBuffer();ab.fileStart=off;mp4.appendBuffer(ab,off+ab.byteLength>=f.size);off+=ab.byteLength}readingDone=true;if(ready)finish();else if(!info)reject(new Error(tr('MP4 / MOVの動画情報がありません','Missing MP4 / MOV metadata')))}catch(e){reject(e)}})();
  })
 }
 
+function renderSourceInfo(){
+  if (!input && !switchingVideo) updateCompatWarnings();
+  if (fileLoadFailed) {
+    $('meta').textContent = tr('動画を読み込めませんでした。別のMP4 / MOVを選択してください。','Could not open this video. Choose another MP4 / MOV.');
+    $('analysisStatus').textContent = tr('動画を開けません','Could not open video');
+    return;
+  }
+  if (!input?.videoTrack || !file) {
+    if (switchingVideo) {
+      $('meta').textContent = tr('読み込み中…','Opening video…');
+      $('analysisStatus').textContent = tr('動画を確認しています…','Checking video…');
+    } else if (session) {
+      $('analysisStatus').textContent = tr('顔検出モデルを準備しました','Face detector ready');
+    }
+    return;
+  }
+  const vt = input.videoTrack, dd = displayDims();
+  const coded = `${vt.video.width}×${vt.video.height}`, shown = `${dd.w}×${dd.h}`;
+  const resolution = shown === coded ? shown : shown + tr(`（内部 ${coded}）`,` (stored as ${coded})`);
+  const codec = input.h264 ? 'H.264' : input.hevc ? 'H.265 / HEVC' : vt.codec;
+  const parts = [`${codec} · ${resolution}`, fmt(videoSummaryDuration())];
+  if (input.audioTrack) parts.push(tr('音声あり','audio'));
+  $('meta').textContent = `${(file.size/1048576).toFixed(1)} MB · ${parts.join(' · ')}`;
+  if (input.unsupportedEdit) $('analysisStatus').textContent = tr('編集区間を安全に再現できないため、顔検出と保存はできません。','These edits prevent safe face detection and export.');
+  else if (!input.supported) $('analysisStatus').textContent = tr('この動画はこのブラウザで読み込めません。上の対応状況を確認してください。','This video cannot be opened in this browser. Check the compatibility status above.');
+  else if (pendingAutoAnalyze) $('analysisStatus').textContent = tr('動画を読み込みました。顔を自動で探します…','Video opened. Finding faces automatically…');
+  updateCompatWarnings();
+}
+
 async function loadFile(f){
- if(busy)return;busy=true;switchingVideo=true;pendingAutoAnalyze=false;manualMode=false;drag=null;video.pause();stopPlaybackPreview();clearReviewFrame();analysisFrameInfo.clear();lastRenderTime=-1;canvas.classList.remove('manual-editing','manual-active');analysisDone=false;setExportEnabled(false);tracks=[];nextTrackId=1;selectedTrackId=null;input=null;$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');browserCaps.encoder=null;browserCaps.encoderCodec=null;if(canvas.width&&canvas.height){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#15171a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}$('seek').value=0;$('seek').max=0;$('time').textContent='0:00 / 0:00';$('marks').innerHTML='';$('analysisBar').style.width='0%';setAnalysisPreviewProgress(false,0);renderTracks();renderCapabilityStatus();$('analyze').disabled=true;$('redetectFrame').disabled=true;$('export').disabled=true;$('transport').classList.add('hidden');$('tracksPanel').classList.add('hidden');$('compat').classList.add('hidden');setManualEnabled(false);$('analysisStatus').textContent=tr('動画を確認しています…','Checking video…');$('fileName').textContent=f.name;$('fileName').title=f.name;$('meta').textContent=tr('読み込み中…','Opening video…');try{if(!mp4boxReady)mp4boxReady=initMp4Box();await mp4boxReady;file=f;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(f);sourceBase=(f.name||'video').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'video';$('outputName').value=`${sourceBase}-redacted.mp4`;
+ if(busy)return;
+ resetReviewHistory();
+ clearExportResult();
+ busy=true;switchingVideo=true;fileLoadFailed=false;pendingAutoAnalyze=false;manualMode=false;drag=null;video.pause();stopPlaybackPreview();clearReviewFrame();analysisFrameInfo.clear();lastRenderTime=-1;canvas.classList.remove('manual-editing','manual-active');analysisDone=false;setExportEnabled(false);tracks=[];nextTrackId=1;selectedTrackId=null;input=null;$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');browserCaps.encoder=null;browserCaps.encoderCodec=null;if(canvas.width&&canvas.height){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#15171a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}$('seek').value=0;$('seek').max=0;$('time').textContent='0:00 / 0:00';$('marks').innerHTML='';$('analysisBar').style.width='0%';setAnalysisPreviewProgress(false,0);renderTracks();renderCapabilityStatus();$('analyze').disabled=true;$('redetectFrame').disabled=true;$('export').disabled=true;$('transport').classList.add('hidden');$('tracksPanel').classList.add('hidden');$('compat').classList.add('hidden');setManualEnabled(false);$('fileName').textContent=f.name;$('fileName').title=f.name;renderSourceInfo();try{if(!mp4boxReady)mp4boxReady=initMp4Box();await mp4boxReady;file=f;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(f);sourceBase=(f.name||'video').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'video';$('outputName').value=`${sourceBase}-redacted.mp4`;
    video.preload='auto';video.src=fileUrl;video.load();await new Promise((res,rej)=>{let done=false,finish=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);res()},onData=()=>finish(),onError=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);rej(new Error(tr('動画を開けません','Could not open video')))};video.addEventListener('loadeddata',onData);video.addEventListener('error',onError)});video.currentTime=0;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('seek').max=video.duration;$('seek').value=0;$('transport').classList.remove('hidden');$('viewer').classList.remove('empty');$('viewer').classList.add('has-video');setManualEnabled(false);drawPreview(true,0);
-   await parseMp4(f);let vt=input.videoTrack,at=input.audioTrack;refreshAudioSupport();let dd=displayDims(),coded=`${vt.video.width}×${vt.video.height}`,shown=`${dd.w}×${dd.h}`,resolutionLabel=shown;if(shown!==coded)resolutionLabel+=tr(`（内部 ${coded}）`,` (stored as ${coded})`);let parts=[`${input.h264?'H.264':(input.hevc?'H.265 / HEVC':vt.codec)} · ${resolutionLabel}`,`${fmt(videoSummaryDuration())}`];if(at)parts.push(tr('音声あり','audio'));$('meta').textContent=`${(f.size/1048576).toFixed(1)} MB · ${parts.join(' · ')}`;canvas.width=dd.w;canvas.height=dd.h;
-   browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;renderCapabilityStatus();await refreshEncoderSupport();updateCompatWarnings();
-   $('analyze').disabled=!(session&&input.supported);setManualEnabled(!!input.supported);$('redetectFrame').disabled=!(session&&input.supported);setExportEnabled(false);pendingAutoAnalyze=!!input.supported;$('analysisStatus').textContent=input.supported?tr('動画を読み込みました。顔を自動で探します…','Video opened. Finding faces automatically…'):tr('この動画はこのブラウザで読み込めません。上の対応状況を確認してください。','This video cannot be opened in this browser. Check the compatibility status above.');drawPreview(true)
- }catch(e){console.error(e);input=null;file=null;if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=''}video.removeAttribute('src');video.load();$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');$('transport').classList.add('hidden');setManualEnabled(false);$('meta').textContent=tr('動画を読み込めませんでした。別のMP4 / MOVを選択してください。','Could not open this video. Choose another MP4 / MOV.');toast(tr('読み込みに失敗: ','Load failed: ')+e.message);$('analysisStatus').textContent=e.message}finally{switchingVideo=false;busy=false;startAutoAnalysisIfReady()}}
+   await parseMp4(f);refreshAudioSupport();let dd=displayDims();canvas.width=dd.w;canvas.height=dd.h;
+   browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;renderCapabilityStatus();await refreshEncoderSupport();
+   $('analyze').disabled=!(session&&input.supported);setManualEnabled(!!input.supported);$('redetectFrame').disabled=!(session&&input.supported);setExportEnabled(false);pendingAutoAnalyze=!!input.supported;renderSourceInfo();drawPreview(true)
+ }catch(e){console.error(e);input=null;file=null;if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=''}video.removeAttribute('src');video.load();$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');$('transport').classList.add('hidden');setManualEnabled(false);
+   fileLoadFailed=true;
+   $('keepAudio').checked=false;
+   $('keepAudio').disabled=true;
+   $('seek').max=0;
+   $('time').textContent='0:00 / 0:00';
+   renderCapabilityStatus();
+   updateCompatWarnings();
+   renderSourceInfo();
+   toast(tr('読み込みに失敗: ','Load failed: ')+e.message);
+ }finally{switchingVideo=false;busy=false;startAutoAnalysisIfReady()}}
 function setManualEnabled(ok){let enabled=!!(ok&&input?.supported);$('manual').disabled=!enabled;$('quickManual').disabled=!enabled}
-function setExportEnabled(ok){let enabled=!!(ok&&input?.supported&&input?.encoderOk&&!busy);if($('export'))$('export').disabled=!enabled;mobileBottom?.setEnabled('save',enabled)}
+function setExportEnabled(ok){
+  const enabled = Boolean(ok && input?.supported && input?.encoderOk && !busy);
+  $('export').disabled = !enabled;
+  mobileBottom?.setEnabled('save',enabled);
+  updateReviewAvailability();
+}
 function startAutoAnalysisIfReady(){if(!pendingAutoAnalyze||busy||analysisDone||!session||!input?.supported)return false;pendingAutoAnalyze=false;$('analysisStatus').textContent=tr('顔を自動で探しています…','Finding faces automatically…');queueMicrotask(()=>analyzeVideo());return true}
 function setAnalysisPreviewProgress(show,percent=0,label=null){let box=$('analysisPreviewProgress'),bar=$('analysisPreviewBar'),pct=$('analysisPreviewPercent'),text=$('analysisPreviewLabel');if(!box)return;let p=clamp(Math.round(+percent||0),0,100);box.classList.toggle('hidden',!show);if(bar)bar.style.width=p+'%';if(pct)pct.textContent=p+'%';if(text)text.textContent=label||tr('顔を探しています…','Finding faces…')}
 
@@ -522,12 +905,22 @@ function analysisResultLabel(){
   const label = tr(`顔を追跡した区間が${paths}件あります。`, `${paths} tracked face segment${paths === 1 ? '' : 's'}.`);
   return candidates ? label + tr(` 一瞬だけ検出した候補が${candidates}件あります。`, ` Brief detections to review: ${candidates}.`) : label;
 }
-async function analyzeVideo(){if(!input?.supported||!session||busy)return;pendingAutoAnalyze=false;busy=true;setManualEnabled(false);analysisDone=false;let autoReviewAfterAnalysis=false,analysisActive=true,decoder=null;video.pause();clearReviewFrame();analysisFrameInfo.clear();$('analyze').disabled=true;$('redetectFrame').disabled=true;setExportEnabled(false);tracks=tracks.filter(t=>t.manual);renderTracks();let fps=+$('detectFps').value||5,interval=1e6/fps,nextUs=0,lastUs=lastVideoFrameTimeUs(),lastAnalyzedUs=-Infinity,processed=0,total=Math.max(1,Math.ceil(video.duration*fps)+1),chain=Promise.resolve(),pendingDetections=0,decodeError=null;$('analysisStatus').textContent=tr('顔を探しています…','Finding faces…');$('analysisBar').style.width='0%';setAnalysisPreviewProgress(true,0,tr('顔を探しています…','Finding faces…'));
+async function analyzeVideo(){if(!input?.supported||!session||busy)return;
+ resetReviewHistory();
+ if (!tracks.some(track => track.id === selectedTrackId && track.manual)) selectedTrackId = null;
+ pendingAutoAnalyze=false;busy=true;setManualEnabled(false);analysisDone=false;let autoReviewAfterAnalysis=false,analysisActive=true,decoder=null;video.pause();clearReviewFrame();analysisFrameInfo.clear();$('analyze').disabled=true;$('redetectFrame').disabled=true;setExportEnabled(false);tracks=tracks.filter(t=>t.manual);renderTracks();renderMarks();let fps=+$('detectFps').value||5,interval=1e6/fps,nextUs=0,lastUs=lastVideoFrameTimeUs(),lastAnalyzedUs=-Infinity,processed=0,total=Math.max(1,Math.ceil(video.duration*fps)+1),chain=Promise.resolve(),pendingDetections=0,decodeError=null;$('analysisStatus').textContent=tr('顔を探しています…','Finding faces…');$('analysisBar').style.width='0%';setAnalysisPreviewProgress(true,0,tr('顔を探しています…','Finding faces…'));
  try{decoder=new VideoDecoder({output:frame=>{if(!analysisActive){frame.close();return}let ts=frame.timestamp,scheduled=ts+interval*.25>=nextUs,isTail=ts>=lastUs-1;if((scheduled||isTail)&&Math.abs(ts-lastAnalyzedUs)>.5){let owned=frame.clone();lastAnalyzedUs=ts;if(scheduled)while(nextUs<=ts+interval*.25)nextUs+=interval;pendingDetections++;chain=chain.then(async()=>{if(!analysisActive)return;let dets=await detectFrame(owned),at=owned.timestamp/1e6;if(!analysisActive)return;addDetectionSet(at,dets,Math.max(.65,2.2/fps));setAnalysisFrameInfo(owned.timestamp,dets.length,'sampled');processed++;let p=Math.min(99,processed/total*100);$('analysisBar').style.width=p+'%';$('analysisStatus').textContent=tr(`顔を探しています… ${processed}/${total}`,`Finding faces… ${processed}/${total}`);setAnalysisPreviewProgress(true,p,tr('顔を探しています…','Finding faces…'))}).catch(e=>{decodeError=e}).finally(()=>{try{owned.close()}catch{}pendingDetections--})}frame.close()},error:e=>{if(analysisActive)decodeError=e}});decoder.configure({codec:input.decoderCodec||input.codec,description:getDecoderDescription(),optimizeForLatency:true});for(let i=0;i<input.videoSamples.length;i++){if(decodeError)throw decodeError;decoder.decode(sampleToChunk(input.videoSamples[i]));if(i%30===29)await waitUntil(()=>pendingDetections<4&&decoder.decodeQueueSize<6)}await decoder.flush();await chain;if(decodeError)throw decodeError;decoder.close();decoder=null;compactTracks(fps);$('analysisBar').style.width='100%';setAnalysisPreviewProgress(true,100,tr('顔を見つけました','Faces found'));$('analysisStatus').textContent=analysisResultLabel();$('tracksPanel').classList.remove('hidden');analysisDone=true;autoReviewAfterAnalysis=true;setExportEnabled(true);toast(tr('解析が完了しました。動画全体を再生します。','Analysis complete. Playing the video for review.'));drawPreview(true)
  }catch(e){analysisDone=false;autoReviewAfterAnalysis=false;console.error(e);$('analysisStatus').textContent=tr('顔を探せませんでした: ','Could not find faces: ')+e.message;toast(e.message)}finally{analysisActive=false;if(decoder){try{decoder.close()}catch{}}busy=false;setManualEnabled(true);renderTracks();setAnalysisPreviewProgress(false);$('analyze').disabled=!(session&&input?.supported);$('redetectFrame').disabled=!(session&&input?.supported);setExportEnabled(!!input?.supported&&!!input?.encoderOk&&analysisDone);renderReviewState(currentTime());if(autoReviewAfterAnalysis)queueMicrotask(()=>startContinuousReviewPlayback(true,true))}}
 
 function clearReviewFrame(){reviewDecodeToken++;if(reviewFrame){try{reviewFrame.close()}catch{}}reviewFrame=null;reviewFrameTime=null;reviewDecoding=false}
-function currentTime(){if(reviewFrame&&video.paused&&Number.isFinite(reviewFrameTime))return reviewFrameTime;return Number.isFinite(video.currentTime)?video.currentTime:0}
+function currentTime(){
+  if (reviewFrame && video.paused && Number.isFinite(reviewFrameTime)) return reviewFrameTime;
+  if (!Number.isFinite(video.currentTime)) return 0;
+  if (input && video.paused && video.duration > 0 && video.currentTime >= video.duration) {
+    return frameRefs().at(-1)?.t ?? video.currentTime;
+  }
+  return video.currentTime;
+}
 function sourceDims(){return{w:input?.videoTrack?.video?.width||video.videoWidth||canvas.width,h:input?.videoTrack?.video?.height||video.videoHeight||canvas.height}}
 function normalizeRotation(v){v=Math.round((+v||0)/90)*90;return((v%360)+360)%360}
 function rotationFromTrackMatrix(matrix){if(!matrix||matrix.length<5)return 0;let a=(+matrix[0]||0)/65536,b=(+matrix[1]||0)/65536;if(Math.hypot(a,b)<.2)return 0;return normalizeRotation(Math.atan2(b,a)*180/Math.PI)}
@@ -536,10 +929,13 @@ function codedBoxToDisplay(b){if(!b)return null;let {w:W,h:H}=sourceDims(),r=inp
 function displayBoxToCoded(b){if(!b)return null;let {w:W,h:H}=sourceDims(),r=input?.rotation||0;if(r===90)return{x:b.y,y:H-(b.x+b.w),w:b.h,h:b.w,score:b.score};if(r===180)return{x:W-(b.x+b.w),y:H-(b.y+b.h),w:b.w,h:b.h,score:b.score};if(r===270)return{x:W-(b.y+b.h),y:b.x,w:b.h,h:b.w,score:b.score};return{x:b.x,y:b.y,w:b.w,h:b.h,score:b.score}}
 function drawOrientedSource(targetCtx,source,w,h){let r=input?.rotation||0;targetCtx.save();targetCtx.setTransform(1,0,0,1,0,0);targetCtx.clearRect(0,0,w,h);if(r===90){targetCtx.translate(w,0);targetCtx.rotate(Math.PI/2);targetCtx.drawImage(source,0,0,h,w)}else if(r===180){targetCtx.translate(w,h);targetCtx.rotate(Math.PI);targetCtx.drawImage(source,0,0,w,h)}else if(r===270){targetCtx.translate(0,h);targetCtx.rotate(-Math.PI/2);targetCtx.drawImage(source,0,0,h,w)}else targetCtx.drawImage(source,0,0,w,h);targetCtx.restore()}
 function drawPreviewSource(source){let dd=displayDims();if(source===video&&input?.browserVideoOriented!==false){ctx.drawImage(source,0,0,canvas.width,canvas.height);return}drawOrientedSource(ctx,source,canvas.width,canvas.height)}
-function fmtPts(t){if(!Number.isFinite(t))return'0:00.000';let m=Math.floor(t/60),s=t-m*60;return`${m}:${s.toFixed(3).padStart(6,'0')}`}
+function fmtPts(t){
+  const ms = Number.isFinite(t) ? Math.max(0,Math.round(t*1000)) : 0;
+  return `${Math.floor(ms/60000)}:${((ms%60000)/1000).toFixed(3).padStart(6,'0')}`;
+}
 function setAnalysisFrameInfo(timestampUs,count,kind='sampled'){analysisFrameInfo.set(Math.round(timestampUs),{count,kind})}
 function analysisInfoAt(t){let us=Math.round(t*1e6),direct=analysisFrameInfo.get(us);if(direct)return direct;let ref=nearestFrameRef(t);if(!ref)return null;let tol=Math.max(800,Math.round(((ref.s.duration||1)/ref.s.timescale)*1e6*.45));if(Math.abs(ref.t-t)*1e6>tol)return null;return analysisFrameInfo.get(Math.round(ref.t*1e6))||null}
-function renderReviewState(t=currentTime()){let el=$('reviewState'),pts=$('reviewPts');if(!el||!pts)return;el.className='review-state';pts.textContent=tr(`動画位置 ${fmtPts(t)}`,`Position ${fmtPts(t)}`);if(!video.paused&&!video.ended){el.classList.add('playing');el.textContent=tr('再生中','Playing');return}if(reviewDecoding){el.classList.add('busy');el.textContent=tr('1コマ読み込み中','Loading frame');return}let info=analysisInfoAt(t);if(info){el.classList.add('good');let label=info.kind==='redetect'?tr('探し直し済み','Re-checked'):tr('この場面で確認済み','Checked here');el.textContent=`${label} · ${info.count}${tr('人',' face'+(info.count===1?'':'s'))}`;return}if(analysisDone){el.classList.add('warn');el.textContent=tr('前後から位置を予測','Position estimated');return}el.textContent=tr('まだ顔を探していません','Not checked yet')}
+function renderReviewState(t=currentTime()){updateReviewButtons(t);let el=$('reviewState'),pts=$('reviewPts');if(!el||!pts)return;el.className='review-state';pts.textContent=tr(`動画位置 ${fmtPts(t)}`,`Position ${fmtPts(t)}`);if(!video.paused&&!video.ended){el.classList.add('playing');el.textContent=tr('再生中','Playing');return}if(reviewDecoding){el.classList.add('busy');el.textContent=tr('1コマ読み込み中','Loading frame');return}let info=analysisInfoAt(t);if(info){el.classList.add('good');let label=info.kind==='redetect'?tr('再検出','Re-detected'):tr('自動検出','Auto-detected');el.textContent=`${label} · ${info.count}${tr('人',' face'+(info.count===1?'':'s'))}`;return}if(analysisDone){el.classList.add('warn');el.textContent=tr('前後から位置を予測','Position estimated');return}el.textContent=tr('まだ顔を探していません','Not checked yet')}
 function readMaskStyle(){
   return {
     effect: $('effect').value, padding: Number($('padding').value),
@@ -550,43 +946,161 @@ function readMaskStyle(){
 function drawEffect(targetCtx,b,scaleX,scaleY,style){let pb=paddedBox(b,style.padding),x=pb.x*scaleX,y=pb.y*scaleY,w=pb.w*scaleX,h=pb.h*scaleY,W=targetCtx.canvas.width,H=targetCtx.canvas.height;x=clamp(x,0,W);y=clamp(y,0,H);w=clamp(w,1,W-x);h=clamp(h,1,H-y);if(w<=1||h<=1)return;let eff=style.effect;
  if(eff==='fill'){targetCtx.save();targetCtx.fillStyle=style.fillColor;targetCtx.beginPath();targetCtx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);targetCtx.fill();targetCtx.restore();return}
  if(eff==='emoji'){let em=style.emoji;targetCtx.save();targetCtx.font=`${Math.max(12,Math.round(Math.max(w,h)*.92))}px system-ui,"Apple Color Emoji","Segoe UI Emoji"`;targetCtx.textAlign='center';targetCtx.textBaseline='middle';targetCtx.fillText(em,x+w/2,y+h/2);targetCtx.restore();return}
- let sx=Math.floor(x),sy=Math.floor(y),sw=Math.max(1,Math.ceil(w)),sh=Math.max(1,Math.ceil(h));scratch.width=sw;scratch.height=sh;scratchCtx.clearRect(0,0,sw,sh);scratchCtx.filter='none';scratchCtx.drawImage(targetCtx.canvas,sx,sy,sw,sh,0,0,sw,sh);
- if(eff==='blur'){targetCtx.save();targetCtx.filter=`blur(${style.blurSize}px)`;targetCtx.drawImage(scratch,sx,sy,sw,sh);targetCtx.restore()}else{let block=Math.max(4,style.pixelSize),dw=Math.max(1,Math.round(sw/block)),dh=Math.max(1,Math.round(sh/block));let small=document.createElement('canvas');small.width=dw;small.height=dh;let sc=small.getContext('2d');sc.imageSmoothingEnabled=false;sc.drawImage(scratch,0,0,dw,dh);targetCtx.save();targetCtx.imageSmoothingEnabled=false;targetCtx.drawImage(small,0,0,dw,dh,sx,sy,sw,sh);targetCtx.restore()}}
+ // Downsample to an opaque layer before applying blur. Drawing a filtered
+ // transparent crop directly over the original can reveal small faces.
+ const sx = Math.floor(x), sy = Math.floor(y);
+ const sw = Math.min(W, Math.ceil(x+w)) - sx, sh = Math.min(H, Math.ceil(y+h)) - sy;
+ const blur = eff === 'blur';
+ const amount = blur ? Math.max(2, style.blurSize) : Math.max(4, style.pixelSize);
+ const dw = Math.max(1, Math.round(sw/amount)), dh = Math.max(1, Math.round(sh/amount));
+ if (scratch.width !== dw) scratch.width = dw;
+ if (scratch.height !== dh) scratch.height = dh;
+ scratchCtx.imageSmoothingEnabled = blur;
+ if (blur) scratchCtx.imageSmoothingQuality = 'high';
+ scratchCtx.drawImage(targetCtx.canvas,sx,sy,sw,sh,0,0,dw,dh);
+ targetCtx.save();
+ targetCtx.imageSmoothingEnabled = blur;
+ targetCtx.drawImage(scratch,sx,sy,sw,sh);
+ // The opaque, smoothed layer also covers browsers without canvas filters.
+ if (blur && 'filter' in targetCtx && (dw > 1 || dh > 1)) {
+   targetCtx.beginPath();
+   targetCtx.rect(sx,sy,sw,sh);
+   targetCtx.clip();
+   targetCtx.filter = `blur(${amount}px)`;
+   targetCtx.drawImage(scratch,sx,sy,sw,sh);
+ }
+ targetCtx.restore();
+}
 function drawPreview(force=false,mediaTime=null){if(!file||!video.videoWidth)return;let t=Number.isFinite(mediaTime)?mediaTime:currentTime();if(!force&&Math.abs(t-lastRenderTime)<.005&&!drag)return;lastRenderTime=t;let dd=displayDims();if(canvas.width!==dd.w||canvas.height!==dd.h){canvas.width=dd.w;canvas.height=dd.h}let exactSource=video.paused&&reviewFrame&&Number.isFinite(reviewFrameTime)&&Math.abs(reviewFrameTime-t)<.002?reviewFrame:video;try{drawPreviewSource(exactSource)}catch{try{ctx.drawImage(video,0,0,canvas.width,canvas.height)}catch{}}let sx=canvas.width/dd.w,sy=canvas.height/dd.h,style=readMaskStyle();for(let track of tracks){let b=boxAt(track,t);if(b)drawEffect(ctx,codedBoxToDisplay(b),sx,sy,style)}
  let st=tracks.find(x=>x.id===selectedTrackId);if(st){let b=boxAt(st,t,true);if(b){let p=paddedBox(codedBoxToDisplay(b),0);ctx.save();ctx.strokeStyle='#ffbf2f';ctx.lineWidth=Math.max(2,canvas.width/500);ctx.setLineDash([8,6]);ctx.strokeRect(p.x*sx,p.y*sy,p.w*sx,p.h*sy);ctx.restore()}}
  $('seek').value=t;$('time').textContent=`${fmt(t)} / ${fmt(video.duration)}`;renderReviewState(t)}
 function stopPlaybackPreview(){if(videoFrameCallback&&typeof video.cancelVideoFrameCallback==='function'){try{video.cancelVideoFrameCallback(videoFrameCallback)}catch{}videoFrameCallback=0}if(raf){cancelAnimationFrame(raf);raf=0}}
 function startPlaybackPreview(){stopPlaybackPreview();clearReviewFrame();if(video.paused||video.ended)return;if(typeof video.requestVideoFrameCallback==='function'){let tick=(now,meta)=>{videoFrameCallback=0;if(video.paused||video.ended)return;drawPreview(true,meta?.mediaTime);videoFrameCallback=video.requestVideoFrameCallback(tick)};videoFrameCallback=video.requestVideoFrameCallback(tick)}else{let tick=()=>{raf=0;if(video.paused||video.ended)return;drawPreview(true);raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}}
-function updatePlayButton(){let playing=!video.paused&&!video.ended;if($('playIcon'))$('playIcon').textContent=playing?'❚❚':'▶';if($('playLabel'))$('playLabel').textContent=playing?tr('一時停止','Pause'):tr('連続再生','Continuous play')}
-async function decodeExactReviewFrame(t){let target=nearestFrameRef(t);if(!target)throw new Error(tr('この場面の情報を取得できません','Frame information is unavailable'));let samples=input.videoSamples,start=target.index;while(start>0&&!samples[start].is_sync)start--;let targetUs=Math.round(target.t*1e6),best=null,bestDiff=Infinity,decodeError=null;let decoder=new VideoDecoder({output:f=>{let d=Math.abs(f.timestamp-targetUs);if(d<bestDiff){if(best)try{best.close()}catch{}best=f.clone();bestDiff=d}f.close()},error:e=>{decodeError=e}});decoder.configure({codec:input.decoderCodec||input.codec,description:getDecoderDescription(),optimizeForLatency:false});for(let i=start;i<=target.index;i++){if(decodeError)throw decodeError;decoder.decode(sampleToChunk(samples[i]));if((i-start)%40===39)await waitUntil(()=>decoder.decodeQueueSize<12,30000)}await decoder.flush();decoder.close();if(decodeError)throw decodeError;if(!best)throw new Error(tr('この1コマを読み込めませんでした','Could not load this frame'));return{frame:best,t:best.timestamp/1e6,target}}
+function updatePlayButton(){
+  const playing = !video.paused && !video.ended;
+  $('playIcon').setAttribute('d', playing ? 'M3 2h4v12H3zm6 0h4v12H9z' : 'M3 1v14l11-7z');
+  $('playLabel').textContent = playing ? tr('一時停止','Pause') : tr('連続再生','Continuous play');
+}
+async function decodeExactReviewFrame(t){
+  const target = nearestFrameRef(t), token = reviewDecodeToken;
+  if (!target) throw new Error(tr('この場面の情報を取得できません','Frame information is unavailable'));
+  const samples = input.videoSamples, targetUs = Math.round(target.t*1e6);
+  let start = target.index, exact = null, decodeError = null;
+  while (start > 0 && !samples[start].is_sync) start--;
+  const decoder = new VideoDecoder({
+    output(frame){
+      if (!exact && frame.timestamp === targetUs) exact = frame;
+      else frame.close();
+    },
+    error(e){decodeError = e}
+  });
+  try {
+    decoder.configure({codec:input.decoderCodec || input.codec, description:getDecoderDescription(), optimizeForLatency:false});
+    for (let i = start; i <= target.index; i++) {
+      if (decodeError) throw decodeError;
+      if (token !== reviewDecodeToken) throw new Error('Frame request superseded');
+      decoder.decode(sampleToChunk(samples[i]));
+      if ((i-start)%40 === 39) await waitUntil(() => decodeError || token !== reviewDecodeToken || decoder.decodeQueueSize < 12,30000);
+    }
+    await decoder.flush();
+    if (decodeError) throw decodeError;
+    if (!exact) throw new Error(tr('この1コマを読み込めませんでした','Could not load this frame'));
+    const frame = exact;
+    exact = null;
+    return {frame, t:targetUs/1e6, target};
+  } finally {
+    try {decoder.close()} catch {}
+    exact?.close();
+  }
+}
 async function showExactFrameAt(t,{syncVideo=true}={}){if(!input?.supported||busy)return null;let token=++reviewDecodeToken;video.pause();stopPlaybackPreview();reviewDecoding=true;renderReviewState(t);try{let r=await decodeExactReviewFrame(t);if(token!==reviewDecodeToken){r.frame.close();return null}if(reviewFrame)try{reviewFrame.close()}catch{}reviewFrame=r.frame;reviewFrameTime=r.t;if(syncVideo&&Math.abs(video.currentTime-r.t)>.0005)video.currentTime=clamp(r.t,0,Math.max(0,video.duration));drawPreview(true,r.t);return r}catch(e){if(token===reviewDecodeToken){console.warn('Exact frame decode failed',e);toast(tr('この1コマの読み込みに失敗しました: ','Frame load failed: ')+e.message)}return null}finally{if(token===reviewDecodeToken){reviewDecoding=false;renderReviewState(currentTime())}}}
 async function startContinuousReviewPlayback(restart=false,automatic=false){if(!file||busy||switchingVideo)return false;try{let start=restart?0:currentTime();clearReviewFrame();if(restart||video.ended||start>=Math.max(0,video.duration-.002))start=0;if(Math.abs(video.currentTime-start)>.002)video.currentTime=start;await video.play();return true}catch(e){console.warn('Continuous review playback failed',e);toast(automatic?tr('顔検出は完了しましたが、ブラウザの自動再生制限で再生を開始できませんでした。「連続再生」を押してください。','Face detection finished, but browser autoplay restrictions blocked playback. Press Continuous play.'):tr('連続再生を開始できませんでした。ブラウザの動画再生設定を確認してください。','Could not start continuous playback. Check your browser media playback settings.'));updatePlayButton();return false}}
 async function toggleReviewPlayback(){if(!file||busy)return;if(!video.paused){video.pause();return}await startContinuousReviewPlayback(false,false)}
 function stepFrame(dir){if(!file||busy)return;video.pause();let refs=frameRefs();if(!refs.length)return;let t=currentTime(),eps=.0005,lo=0,hi=refs.length;while(lo<hi){let m=(lo+hi)>>1;if(refs[m].t<t-eps)lo=m+1;else hi=m}let idx=lo;if(dir>0){if(idx<refs.length&&Math.abs(refs[idx].t-t)<=.002)idx++;idx=Math.min(refs.length-1,idx)}else{if(idx>=refs.length||refs[idx].t>=t-eps)idx--;idx=Math.max(0,idx)}showExactFrameAt(refs[idx].t)}
 function seekReviewTo(t,exact=true){if(!file)return;video.pause();stopPlaybackPreview();let target=clamp(+t||0,0,Math.max(0,video.duration||videoEndTime()));$('seek').value=target;if(exact){showExactFrameAt(target);return}clearReviewFrame();video.currentTime=target;renderReviewState(target)}
-function applyRedetectionAt(t,dets){let fps=+$('detectFps').value||5,maxGap=Math.max(.65,2.2/fps),tol=Math.max(.001,(nearestFrameRef(t)?.s?.duration||1)/(nearestFrameRef(t)?.s?.timescale||1000)*.35),auto=tracks.filter(x=>!x.manual),preds=[];for(let trk of auto){trk.keyframes=trk.keyframes.filter(k=>!k.synthetic);if(!trk.keyframes.length)continue;trk.keyframes.sort((a,b)=>a.t-b.t);trk.first=trk.keyframes[0].t;trk.last=trk.keyframes[trk.keyframes.length-1].t;if(t>=trk.first-maxGap&&t<=trk.last+maxGap){let b=keyframeBoxAt(trk,t,'linear');if(b)preds.push({track:trk,box:b})}}
- for(let trk of auto)trk.keyframes=trk.keyframes.filter(k=>Math.abs(k.t-t)>tol);let pairs=[];for(let pi=0;pi<preds.length;pi++)for(let di=0;di<dets.length;di++){let sc=matchScore(preds[pi].box,dets[di]);if(sc>.14)pairs.push({sc,pi,di})}pairs.sort((a,b)=>b.sc-a.sc);let usedP=new Set(),usedD=new Set();for(let p of pairs){if(usedP.has(p.pi)||usedD.has(p.di))continue;let trk=preds[p.pi].track;trk.keyframes.push({...dets[p.di],t,forced:true});usedP.add(p.pi);usedD.add(p.di)}for(let i=0;i<dets.length;i++)if(!usedD.has(i)){let trk=newTrack(false);trk.keyframes.push({...dets[i],t,forced:true});trk.first=trk.last=t}tracks=tracks.filter(tk=>tk.manual||tk.keyframes.length);compactTracks(fps)}
-async function redetectCurrentFrame(){if(!input?.supported||!session||busy||reviewDecoding)return;video.pause();$('redetectFrame').disabled=true;let r=null,owned=null;try{r=await showExactFrameAt(currentTime());if(!r||!reviewFrame)return;owned=reviewFrame.clone();let dets=await detectFrame(owned),t=reviewFrameTime;applyRedetectionAt(t,dets);setAnalysisFrameInfo(Math.round(t*1e6),dets.length,'redetect');$('tracksPanel').classList.remove('hidden');renderTracks();renderMarks();drawPreview(true,t);toast(tr(`この場面の顔を探し直しました（${dets.length}人）。`,`Checked faces again here (${dets.length} face${dets.length===1?'':'s'}).`))}catch(e){console.error(e);toast(tr('顔の探し直しに失敗: ','Re-check failed: ')+e.message)}finally{if(owned)owned.close();$('redetectFrame').disabled=!(session&&input?.supported)||busy;renderReviewState(currentTime())}}
+function applyRedetectionAt(t,dets){
+ resetReviewHistory();
+ let fps=+$('detectFps').value||5,maxGap=Math.max(.65,2.2/fps),tol=Math.max(.001,(nearestFrameRef(t)?.s?.duration||1)/(nearestFrameRef(t)?.s?.timescale||1000)*.35),auto=tracks.filter(x=>!x.manual),preds=[];for(let trk of auto){trk.keyframes=trk.keyframes.filter(k=>!k.synthetic);if(!trk.keyframes.length)continue;trk.keyframes.sort((a,b)=>a.t-b.t);trk.first=trk.keyframes[0].t;trk.last=trk.keyframes[trk.keyframes.length-1].t;if(t>=trk.first-maxGap&&t<=trk.last+maxGap){let b=keyframeBoxAt(trk,t,'linear');if(b)preds.push({track:trk,box:b})}}
+ for (const track of auto) {
+   const kept = track.keyframes.filter(k => Math.abs(k.t-t) > tol);
+   if (kept.length !== track.keyframes.length) track.reviewed = false;
+   track.keyframes = kept;
+ }
+ let pairs=[];for(let pi=0;pi<preds.length;pi++)for(let di=0;di<dets.length;di++){let sc=matchScore(preds[pi].box,dets[di]);if(sc>.14)pairs.push({sc,pi,di})}pairs.sort((a,b)=>b.sc-a.sc);let usedP=new Set(),usedD=new Set();for(let p of pairs){if(usedP.has(p.pi)||usedD.has(p.di))continue;let trk=preds[p.pi].track;trk.reviewed=false;trk.keyframes.push({...dets[p.di],t,forced:true});usedP.add(p.pi);usedD.add(p.di)}for(let i=0;i<dets.length;i++)if(!usedD.has(i)){let trk=newTrack(false);trk.keyframes.push({...dets[i],t,forced:true});trk.first=trk.last=t}tracks=tracks.filter(tk=>tk.manual||tk.keyframes.length);compactTracks(fps)}
+async function redetectCurrentFrame(){if(!input?.supported||!session||busy||reviewDecoding)return;video.pause();$('redetectFrame').disabled=true;let r=null,owned=null;try{r=await showExactFrameAt(frameRangeAt(currentTime()).first);if(!r||!reviewFrame)return;owned=reviewFrame.clone();
+ const token=reviewDecodeToken, t=reviewFrameTime, dets=await detectFrame(owned);
+ if (token !== reviewDecodeToken || busy) return;
+ applyRedetectionAt(t,dets);setAnalysisFrameInfo(Math.round(t*1e6),dets.length,'redetect');$('tracksPanel').classList.remove('hidden');renderTracks();renderMarks();drawPreview(true,t);toast(tr(`この場面の顔を探し直しました（${dets.length}人）。`,`Checked faces again here (${dets.length} face${dets.length===1?'':'s'}).`))}catch(e){console.error(e);toast(tr('顔の探し直しに失敗: ','Re-check failed: ')+e.message)}finally{if(owned)owned.close();$('redetectFrame').disabled=!(session&&input?.supported)||busy;renderReviewState(currentTime())}}
 video.addEventListener('play',()=>{updatePlayButton();startPlaybackPreview()});video.addEventListener('pause',()=>{stopPlaybackPreview();updatePlayButton();if(!switchingVideo)drawPreview(true)});video.addEventListener('ended',()=>{stopPlaybackPreview();updatePlayButton();if(!switchingVideo)drawPreview(true)});video.addEventListener('seeked',()=>{if(!switchingVideo)drawPreview(true)});video.addEventListener('timeupdate',()=>{if(!switchingVideo&&video.paused&&!reviewFrame)drawPreview(true)});
 $('play').onclick=toggleReviewPlayback;$('prevFrame').onclick=()=>stepFrame(-1);$('nextFrame').onclick=()=>stepFrame(1);$('redetectFrame').onclick=redetectCurrentFrame;$('seek').oninput=()=>seekReviewTo(+$('seek').value,false);$('seek').onchange=()=>seekReviewTo(+$('seek').value,true);
 
+function bindPlaybackRate(media, select){
+  select.onchange = () => {
+    const rate = Number(select.value);
+    media.defaultPlaybackRate = rate;
+    media.playbackRate = rate;
+  };
+  // Native video controls can also offer speeds outside our three presets.
+  media.addEventListener('ratechange', () => {
+    const rate = String(media.playbackRate);
+    if (select.value === rate) return;
+    select.querySelector('[data-native]')?.remove();
+    select.value = rate;
+    if (!select.value) {
+      const option = new Option(rate + '×', rate, false, true);
+      option.dataset.native = '';
+      select.add(option);
+    }
+  });
+}
+bindPlaybackRate(video, $('playbackRate'));
+bindPlaybackRate($('exportVideo'), $('exportRate'));
+
 function manualRangeLabel(t){let mode=t.rangeMode||'3';if(mode==='frame')return tr('1コマだけ','1 frame only');if(mode==='all')return tr('動画全体','whole video');return tr(`前後${mode}秒`,`±${mode} sec`)}
-function manualAnchorTime(t){if(!t?.manual)return currentTime();if(Number.isFinite(t.anchorTime))return clamp(t.anchorTime,0,videoEndTime());if(t.keyframes?.length){let mid=(t.first+t.last)/2,best=t.keyframes[0];for(let k of t.keyframes)if(Math.abs(k.t-mid)<Math.abs(best.t-mid))best=k;return clamp(best.t,0,videoEndTime())}return clamp(t.first||0,0,videoEndTime())}
+function manualAnchorTime(t){if(!t?.manual)return currentTime();if(t.rangeMode==='frame')return t.first;if(Number.isFinite(t.anchorTime))return clamp(t.anchorTime,0,videoEndTime());if(t.keyframes?.length){let mid=(t.first+t.last)/2,best=t.keyframes[0];for(let k of t.keyframes)if(Math.abs(k.t-mid)<Math.abs(best.t-mid))best=k;return clamp(best.t,0,videoEndTime())}return clamp(t.first||0,0,videoEndTime())}
 function syncManualControls(t){if(!t?.manual)return;$('manualDuration').value=t.rangeMode||'3';$('manualInterp').value=t.interpolation||'linear';if(typeof syncManualMobileUi==='function')syncManualMobileUi()}
-function maskSummaryCounts(){let auto=0,autoTotal=0,manual=0,manualTotal=0,disabled=0,flagged=0;for(let t of tracks){if(t.manual){manualTotal++;if(t.enabled)manual++}else{autoTotal++;if(t.enabled){auto++;if(needsReview(t))flagged++}}if(!t.enabled)disabled++}return{auto,autoTotal,manual,manualTotal,disabled,flagged}}
+function maskSummaryCounts(){
+  let auto=0, autoTotal=0, manual=0, manualTotal=0, disabled=0, flagged=0, pending=0, reviewed=dismissedCount;
+  for (const track of tracks) {
+    if (!track.enabled) disabled++;
+    if (track.manual) {
+      manualTotal++;
+      if (track.enabled) manual++;
+      continue;
+    }
+    autoTotal++;
+    if (track.enabled) auto++;
+    if (!reviewTarget(track)) continue;
+    if (!track.enabled) pending++;
+    else if (track.reviewed) reviewed++;
+    else flagged++;
+  }
+  return {auto, autoTotal, manual, manualTotal, disabled, flagged, pending, reviewed};
+}
+function reviewTarget(track){
+  return Boolean(track && !track.manual && track.uncertain && (track.candidate || track.enabled));
+}
 function needsReview(track){
-  return !track.manual && track.uncertain && (track.candidate ? !track.enabled : track.enabled);
+  return reviewTarget(track) && !(track.enabled && track.reviewed);
+}
+function setTrackEnabled(track, enabled){
+  track.enabled = enabled;
+  // Choosing to hide a pending candidate is itself an explicit decision.
+  if (!track.manual) track.reviewed = Boolean(track.candidate && enabled);
 }
 function reviewTrackTime(track){
   return track.manual ? manualAnchorTime(track) : track.first;
 }
 function renderMaskSummary(){
   const counts = maskSummaryCounts();
-  const pending = tracks.filter(track => track.candidate && !track.enabled).length;
+  const {pending, reviewed} = counts;
+  const total = reviewed + counts.flagged + pending;
+  const progress = total ? tr(`確認済み ${reviewed} / ${total} 件`, `Reviewed ${reviewed} of ${total}`) : '';
   const empty = analysisDone && counts.auto + counts.manual === 0;
   const values = {
     maskAuto: `${counts.auto} / ${counts.autoTotal}`, maskManual: `${counts.manual} / ${counts.manualTotal}`,
     maskDisabled: String(counts.disabled), maskFlagged: String(counts.flagged),
+    reviewCount: progress, reviewSummary: progress, sceneProgress: progress,
     maskAnalysisStatus: analysisDone
       ? tr('全体の解析が完了しました。引き続き動画全体の確認が必要です。','Full analysis finished. Whole-video review still required.')
       : tr('全体の解析は未完了です。書き出す前に顔検出を完了してください。','Full analysis is not complete. Finish finding faces before export.'),
@@ -599,7 +1113,11 @@ function renderMaskSummary(){
     if (el.textContent !== value) el.textContent = value;
   }
   $('candidateSummary').classList.toggle('hidden', !pending);
-  const hasFlagged = tracks.some(needsReview);
+  $('reviewBar').max = total || 1;
+  $('reviewBar').value = reviewed;
+  $('reviewProgress').classList.toggle('hidden', !total);
+  $('reviewSummary').classList.toggle('hidden', !total);
+  const hasFlagged = reviewed < total;
   $('reviewNext').classList.toggle('hidden', !hasFlagged);
   $('reviewFlagged').classList.toggle('hidden', !hasFlagged);
 }
@@ -620,14 +1138,61 @@ function reviewTrack(track){
 function nextReviewTrack(){
   const flagged = tracks.filter(needsReview).sort((a,b) => a.first-b.first || a.id-b.id);
   if (!flagged.length) return;
-  const selected = flagged.findIndex(track => track.id === selectedTrackId);
-  reviewTrack(flagged[(selected+1) % flagged.length]);
+  const current = tracks.find(track => track.id === selectedTrackId);
+  const next = reviewTarget(current) && flagged.find(track =>
+    track.first > current.first || (track.first === current.first && track.id > current.id));
+  reviewTrack(next || flagged[0]);
+}
+function canReview(track, time = currentTime()){
+  return reviewTarget(track) && !busy && !reviewDecoding && video.paused &&
+    (reviewFrame || !video.seeking) && Boolean(boxAt(track, time, true));
+}
+function updateReviewAvailability(){
+  $('clearTracks').disabled = busy || !tracks.some(track => !track.manual);
+  for (const id of ['undoDelete','reviewNext','reviewFlagged','reviewPosition']) $(id).disabled = busy;
+  document.querySelectorAll('#trackList [data-del], #trackList [data-select], #marks .mark').forEach(button => {
+    button.disabled = busy;
+  });
+  updateReviewButtons(currentTime());
+}
+function updateReviewButtons(time){
+  if (selectedTrackId === null || (!video.paused && $('markReviewed').disabled)) return;
+  const track = tracks.find(item => item.id === selectedTrackId);
+  if (!reviewTarget(track)) return;
+  const disabled = !canReview(track, time);
+  for (const id of ['markReviewed','acceptCandidate','dismissCandidate']) {
+    if ($(id).disabled !== disabled) $(id).disabled = disabled;
+  }
+}
+function renderReviewActions(track){
+  $('reviewActions').classList.toggle('hidden', !reviewTarget(track));
+  const candidate = track?.candidate && !track.enabled;
+  $('candidateActions').classList.toggle('hidden', !candidate);
+  $('markReviewed').classList.toggle('hidden', Boolean(candidate));
+  if (!reviewTarget(track)) return;
+  const label = candidate ? tr('一瞬の候補','Brief detection') : tr('追跡区間','Segment');
+  $('reviewLocation').textContent = `${label} ${tracks.indexOf(track) + 1} · ${fmtPts(track.first)}`;
+  $('reviewPosition').title = tr('この場面に戻る','Return to this scene');
+  const more = tracks.some(other => other !== track && needsReview(other));
+  $('markReviewed').textContent = track.reviewed ? tr('未確認に戻す','Mark unreviewed') :
+    more ? tr('確認済みにして次へ','Mark reviewed and continue') : tr('確認済みにする','Mark reviewed');
+  updateReviewButtons(currentTime());
+}
+function markReviewed(){
+  const track = tracks.find(item => item.id === selectedTrackId);
+  if (!canReview(track) || !track.enabled) return;
+  track.reviewed = !track.reviewed;
+  renderMarks();
+  if (track.reviewed && tracks.some(needsReview)) nextReviewTrack();
+  else renderTracks();
 }
 function renderTracks(){
   renderMaskSummary();
   if (analysisDone) $('analysisStatus').textContent = analysisResultLabel();
   const selected = tracks.find(track => track.id === selectedTrackId);
-  $('candidateActions').classList.toggle('hidden', !(selected?.candidate && !selected.enabled));
+  renderReviewActions(selected);
+  $('undoDelete').classList.toggle('hidden', !deletionHistory.length);
+  $('clearTracks').disabled = busy || !tracks.some(track => !track.manual);
   const list = $('trackList');
   $('trackCount').textContent = String(tracks.length);
   if (!tracks.length) {
@@ -646,15 +1211,18 @@ function renderTracks(){
       detail = `${tr('設定位置','Edit point')} ${fmt(at)} · ${manualRangeLabel(track)} · ${movement}`;
     }
     const title = `${name} ${number}`, selected = track.id === selectedTrackId;
+    const badge = !reviewTarget(track) ? '' : needsReview(track)
+      ? `<span class="review-tag">${tr('要確認','Review')}</span>`
+      : `<span class="review-tag done">${tr('確認済み','Reviewed')}</span>`;
     return `<div class="track ${selected ? 'selected' : ''}">
       <input type="checkbox" data-toggle="${track.id}" aria-label="${tr(title+'を隠す','Hide '+title)}" ${track.enabled ? 'checked' : ''}>
-      <button type="button" data-select="${track.id}" aria-pressed="${selected}"><strong>${title}</strong>
-      <small>${fmtPts(track.first)} – ${fmtPts(track.last)} · ${detail}${needsReview(track) ? tr(' · 要確認',' · Review') : ''}</small></button>
-      <button type="button" data-del="${track.id}" aria-label="${tr(title+'を削除','Delete '+title)}" title="${tr('削除','Delete')}">×</button></div>`;
+      <button type="button" data-select="${track.id}" aria-pressed="${selected}" ${busy ? 'disabled' : ''}><strong>${title}</strong>${badge}
+      <small>${fmtPts(track.first)} – ${fmtPts(track.last)} · ${detail}</small></button>
+      <button type="button" data-del="${track.id}" aria-label="${tr(title+'を削除','Delete '+title)}" title="${tr('削除','Delete')}" ${busy ? 'disabled' : ''}>×</button></div>`;
   }).join('');
   list.querySelectorAll('[data-toggle]').forEach(button => button.onchange = () => {
     const track = tracks.find(t => t.id == button.dataset.toggle);
-    track.enabled = button.checked;
+    setTrackEnabled(track, button.checked);
     renderTracks();
     list.querySelector(`[data-toggle="${track.id}"]`)?.focus({preventScroll:true});
     renderMarks();
@@ -664,14 +1232,58 @@ function renderTracks(){
   list.querySelectorAll('[data-del]').forEach(button => button.onclick = () => removeTrack(Number(button.dataset.del)));
 }
 function removeTrack(id){
-  tracks = tracks.filter(track => track.id !== id);
-  if (selectedTrackId === id) {
+  removeTracks(track => track.id === id);
+}
+function resetReviewHistory(){
+  deletionHistory.length = 0;
+  dismissedCount = 0;
+}
+function removeTracks(matches, dismissed = false){
+  if (busy || drag) return;
+  const removed = [];
+  tracks = tracks.filter((track, index) => {
+    if (!matches(track)) return true;
+    removed.push({track, index});
+    return false;
+  });
+  if (!removed.length) return;
+  const selected = removed.find(item => item.track.id === selectedTrackId)?.track;
+  // Keep only the removed paths, in their original order. A bulk clear is one undo.
+  deletionHistory.push({removed, selected, dismissed, style: maskStyleKey});
+  if (deletionHistory.length > MAX_DELETIONS) deletionHistory.shift();
+  if (dismissed) dismissedCount++;
+  if (selected) {
     selectedTrackId = null;
     canvas.classList.remove('manual-editing');
   }
   renderTracks();
   renderMarks();
   drawPreview(true);
+  $('undoDelete').focus({preventScroll:true});
+  toast(dismissed ? tr('候補から外しました。マスク一覧で元に戻せます。','Candidate dismissed. Undo in Masks.') :
+    tr(`マスクを${removed.length}件削除しました。マスク一覧で元に戻せます。`,
+       `Deleted ${removed.length} mask${removed.length === 1 ? '' : 's'}. Undo in Masks.`));
+}
+function undoDelete(){
+  if (busy || drag || !deletionHistory.length) return;
+  const {removed, selected, dismissed, style} = deletionHistory.pop();
+  for (const {track, index} of removed) {
+    if (style !== maskStyleKey) track.reviewed = false;
+    tracks.splice(index, 0, track);
+  }
+  if (dismissed) dismissedCount--;
+  if (selected && selectedTrackId === null && !manualMode) {
+    selectedTrackId = selected.id;
+    canvas.classList.toggle('manual-editing', selected.manual);
+    if (selected.manual) syncManualControls(selected);
+  }
+  renderTracks();
+  renderMarks();
+  drawPreview(true);
+  if (!deletionHistory.length) {
+    $('trackList').querySelector(`[data-select="${(selected || removed[0].track).id}"]`)?.focus({preventScroll:true});
+  }
+  toast(tr(`${removed.length}件を元に戻しました。`, `Restored ${removed.length} item${removed.length === 1 ? '' : 's'}.`));
 }
 function renderMarks(){
   const marks = $('marks');
@@ -681,6 +1293,7 @@ function renderMarks(){
     const at = reviewTrackTime(track), button = document.createElement('button');
     button.type = 'button';
     button.className = 'mark';
+    button.disabled = busy;
     button.style.left = `clamp(10px, ${clamp(at/video.duration*100,0,100)}%, calc(100% - 10px))`;
     button.title = tr(`${fmtPts(at)} の区間を確認`, `Review segment at ${fmtPts(at)}`);
     button.setAttribute('aria-label', button.title);
@@ -690,20 +1303,32 @@ function renderMarks(){
 }
 $('reviewNext').onclick = nextReviewTrack;
 $('reviewFlagged').onclick = nextReviewTrack;
+$('reviewPosition').onclick = () => reviewTrack(tracks.find(track => track.id === selectedTrackId));
+$('markReviewed').onclick = markReviewed;
 $('acceptCandidate').onclick = () => {
   const track = tracks.find(t => t.id === selectedTrackId && t.candidate);
-  if (!track) return;
-  track.enabled = true;
+  if (!canReview(track) || track.enabled) return;
+  setTrackEnabled(track, true);
   renderTracks();
   renderMarks();
   drawPreview(true);
   $('viewer').focus({preventScroll:true});
 };
 $('dismissCandidate').onclick = () => {
-  removeTrack(selectedTrackId);
-  $('viewer').focus({preventScroll:true});
+  const track = tracks.find(t => t.id === selectedTrackId && t.candidate);
+  if (!canReview(track) || track.enabled) return;
+  removeTracks(item => item === track, true);
 };
-$('clearTracks').onclick=()=>{tracks=tracks.filter(t=>t.manual);renderTracks();renderMarks();drawPreview(true)};
+$('clearTracks').onclick=()=>removeTracks(track => !track.manual);
+$('undoDelete').onclick = undoDelete;
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey ||
+      !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'z' ||
+      event.target.isContentEditable || event.target.closest('input, textarea, select, dialog') ||
+      busy || drag || !deletionHistory.length) return;
+  event.preventDefault();
+  undoDelete();
+});
 
 function enterManual(){
   if (!input?.supported || busy) return;
@@ -730,13 +1355,70 @@ $('manual').onclick = enterManual;
 $('quickManual').onclick = enterManual;
 $('cancelManual').onclick = cancelManual;
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && manualMode && !$('helpDialog').open) cancelManual();
+  if (event.key === 'Escape' && manualMode && !document.querySelector('dialog[open]')) cancelManual();
 });
-canvas.addEventListener('pointercancel', () => { drag = null; drawPreview(true); });
-function pointerPos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
-canvas.addEventListener('pointerdown',e=>{if(!file||busy)return;let p=pointerPos(e),dd=displayDims(),dsx=dd.w/canvas.width,dsy=dd.h/canvas.height;if(manualMode){drag={kind:'new',x:p.x,y:p.y,cx:p.x,cy:p.y,dsx,dsy};canvas.setPointerCapture(e.pointerId);return}let st=tracks.find(x=>x.id===selectedTrackId&&x.manual);if(st){let b=boxAt(st,currentTime());if(b){let db=codedBoxToDisplay(b),bx=db.x/dsx,by=db.y/dsy,bw=db.w/dsx,bh=db.h/dsy;if(p.x>=bx&&p.x<=bx+bw&&p.y>=by&&p.y<=by+bh){drag={kind:'move',start:p,orig:b,origDisplay:db,track:st,dsx,dsy};canvas.setPointerCapture(e.pointerId)}}}});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;let p=pointerPos(e);if(drag.kind==='new'){drag.cx=p.x;drag.cy=p.y;drawPreview(true);ctx.save();ctx.strokeStyle='#ffbf2f';ctx.lineWidth=3;ctx.strokeRect(Math.min(drag.x,p.x),Math.min(drag.y,p.y),Math.abs(p.x-drag.x),Math.abs(p.y-drag.y));ctx.restore()}else if(drag.kind==='move'){let dx=(p.x-drag.start.x)*drag.dsx,dy=(p.y-drag.start.y)*drag.dsy;let t=currentTime(),track=drag.track,db={...drag.origDisplay,x:drag.origDisplay.x+dx,y:drag.origDisplay.y+dy},cb=displayBoxToCoded(db),b={...drag.orig,...cb,t};let idx=track.keyframes.findIndex(k=>Math.abs(k.t-t)<.08);if(idx>=0)track.keyframes[idx]=b;else track.keyframes.push(b);track.keyframes.sort((a,b)=>a.t-b.t);track.first=track.keyframes[0].t;track.last=track.keyframes[track.keyframes.length-1].t;drawPreview(true)}});
-canvas.addEventListener('pointerup',e=>{if(!drag)return;if(drag.kind==='new'){let x=Math.min(drag.x,drag.cx),y=Math.min(drag.y,drag.cy),w=Math.abs(drag.cx-drag.x),h=Math.abs(drag.cy-drag.y);if(w>12&&h>12){let dd=displayDims(),dsx=dd.w/canvas.width,dsy=dd.h/canvas.height,t=currentTime(),trk=newTrack(true),db={x:x*dsx,y:y*dsy,w:w*dsx,h:h*dsy,score:1},b=displayBoxToCoded(db),mode=$('manualDuration').value,range=manualRangeAt(t,mode);trk.rangeMode=mode;trk.interpolation=$('manualInterp').value;trk.anchorTime=t;trk.first=range.first;trk.last=range.last;let times=[range.first,clamp(t,range.first,range.last),range.last].sort((a,b)=>a-b),unique=[];for(let q of times)if(!unique.length||Math.abs(q-unique[unique.length-1])>.0001)unique.push(q);trk.keyframes=unique.map(q=>({...b,t:q}));selectedTrackId=trk.id;canvas.classList.add('manual-editing');$('tracksPanel').classList.remove('hidden');renderTracks();toast(tr('手動で隠す範囲を追加しました。枠をドラッグして位置を調整できます。適用時間や動きの追い方は後から変更できます。','Manual cover added. Drag the outline to reposition it. Duration and movement behavior can be changed later.'))}manualMode=false;canvas.classList.remove('manual-active')}drag=null;drawPreview(true)});
+function moveManualMask(track, t, box){
+  // Repositioning must never change the interval, even one frame from its edge.
+  if (track.interpolation === 'hold' || track.rangeMode === 'frame') {
+    track.keyframes = track.keyframes.map(k => ({...box, t:k.t}));
+    return;
+  }
+  t = clamp(t, track.first, track.last);
+  const index = track.keyframes.findIndex(k => Math.round(k.t*1e6) === Math.round(t*1e6));
+  const frames = track.keyframes.slice();
+  if (index >= 0) frames[index] = {...box, t:frames[index].t};
+  else frames.push({...box, t});
+  track.keyframes = frames.sort((a,b) => a.t-b.t);
+}
+canvas.addEventListener('pointercancel', e => {
+  if (e.pointerId !== drag?.pointerId) return;
+  if (drag.kind === 'move') drag.track.keyframes = drag.originalFrames;
+  drag = null;
+  drawPreview(true);
+});
+function pointerPos(e){
+  const r = canvas.getBoundingClientRect();
+  return {x:clamp((e.clientX-r.left)*canvas.width/r.width,0,canvas.width),
+          y:clamp((e.clientY-r.top)*canvas.height/r.height,0,canvas.height)};
+}
+canvas.addEventListener('pointerdown', e => {
+  if (!input?.supported || busy || reviewDecoding || drag || e.button !== 0 || (!reviewFrame && video.seeking)) return;
+  const p = pointerPos(e), dd = displayDims(), dsx = dd.w/canvas.width, dsy = dd.h/canvas.height;
+  const t = currentTime(), pointerId = e.pointerId;
+  if (manualMode) {
+    drag = {kind:'new', x:p.x, y:p.y, cx:p.x, cy:p.y, t, pointerId};
+  } else {
+    const track = tracks.find(x => x.id === selectedTrackId && x.manual);
+    const box = track && boxAt(track,t);
+    if (!box) return;
+    const orig = codedBoxToDisplay(box);
+    if (p.x*dsx < orig.x || p.x*dsx > orig.x+orig.w || p.y*dsy < orig.y || p.y*dsy > orig.y+orig.h) return;
+    drag = {kind:'move', start:p, orig, originalFrames:track.keyframes, track, t, dsx, dsy, pointerId};
+  }
+  video.pause();
+  canvas.setPointerCapture(pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const p = pointerPos(e);
+  if (drag.kind === 'new') {
+    drag.cx = p.x;
+    drag.cy = p.y;
+    drawPreview(true);
+    ctx.save();
+    ctx.strokeStyle = '#ffbf2f';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(Math.min(drag.x,p.x),Math.min(drag.y,p.y),Math.abs(p.x-drag.x),Math.abs(p.y-drag.y));
+    ctx.restore();
+  } else {
+    const {orig, start, dsx, dsy, t, track} = drag, dd = displayDims();
+    const x = clamp(orig.x+(p.x-start.x)*dsx,0,dd.w-orig.w);
+    const y = clamp(orig.y+(p.y-start.y)*dsy,0,dd.h-orig.h);
+    moveManualMask(track,t,displayBoxToCoded({...orig,x,y}));
+    drawPreview(true);
+  }
+});
+canvas.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.pointerId)return;if(drag.kind==='new'){let x=Math.min(drag.x,drag.cx),y=Math.min(drag.y,drag.cy),w=Math.abs(drag.cx-drag.x),h=Math.abs(drag.cy-drag.y);if(w>12&&h>12){let dd=displayDims(),dsx=dd.w/canvas.width,dsy=dd.h/canvas.height,t=drag.t,trk=newTrack(true),db={x:x*dsx,y:y*dsy,w:w*dsx,h:h*dsy,score:1},b=displayBoxToCoded(db),mode=$('manualDuration').value,range=manualRangeAt(t,mode);trk.rangeMode=mode;trk.interpolation=$('manualInterp').value;trk.anchorTime=t;trk.first=range.first;trk.last=range.last;let times=[range.first,clamp(t,range.first,range.last),range.last].sort((a,b)=>a-b),unique=[];for(let q of times)if(!unique.length||Math.abs(q-unique[unique.length-1])>.0001)unique.push(q);trk.keyframes=unique.map(q=>({...b,t:q}));selectedTrackId=trk.id;canvas.classList.add('manual-editing');$('tracksPanel').classList.remove('hidden');renderTracks();toast(tr('手動で隠す範囲を追加しました。枠をドラッグして位置を調整できます。適用時間や動きの追い方は後から変更できます。','Manual cover added. Drag the outline to reposition it. Duration and movement behavior can be changed later.'))}manualMode=false;canvas.classList.remove('manual-active')}drag=null;drawPreview(true)});
 
 function outputSize(){let {w,h}=displayDims(),v=$('resolution').value;if(v==='source')return{w:Math.max(2,w&~1),h:Math.max(2,h&~1)};let targetShort=+v,short=Math.min(w,h);if(short<=targetShort)return{w:Math.max(2,w&~1),h:Math.max(2,h&~1)};let scale=targetShort/short;return{w:Math.max(2,Math.round(w*scale/2)*2),h:Math.max(2,Math.round(h*scale/2)*2)}}
 function bitrateFor(w,h){let q=$('quality').value,pixels=w*h,base=pixels/(1920*1080)*6000000;if(q==='high')base*=1.6;if(q==='small')base*=.55;let src=input.videoTrack.bitrate||base;return Math.round(clamp(q==='high'?Math.max(base,src*.95):base,500000,25000000))}
@@ -759,7 +1441,12 @@ function audioEditNear(segment,media,movieScale,mediaScale){
  const difference=BigInt(segment)*BigInt(mediaScale)-BigInt(media)*BigInt(movieScale);return(difference<0n?-difference:difference)<=BigInt(mediaScale)+BigInt(movieScale)
 }
 function audioCopyPlan(){
- const at=input?.audioTrack,e=input?.audioSampleEntry,fail=reason=>({ok:false,reason});if(!at||!/^mp4a(?:\.|$)/i.test(at.codec)||!(e?.esds||e?.wave?.esds))return fail('format');
+ const at=input?.audioTrack,e=input?.audioSampleEntry,fail=reason=>({ok:false,reason});
+ // mp4a is also used for MP3 and other codecs. Check the MPEG object type
+ // and, for MPEG-4 Audio, the specific AAC profile reported by MP4Box.
+ const aac = /^mp4a\.(?:6[678]|40\.(?:[1-6]|17|19|20|23|29|39))$/i;
+ if (input?.unsupportedEdit) return fail('timeline');
+ if (!at || !aac.test(at.codec) || !(e?.esds || e?.wave?.esds)) return fail('format');
  const integer=Number.isSafeInteger,movieScale=at.movie_timescale??input.info?.timescale,vt=input.videoTrack,videoScale=vt?.movie_timescale??input.info?.timescale,audio=audioTimelineSpan(at,input.audioSamples),certified=input.videoClockSpan?certifyVideoClock(vt,input.videoSamples):null,visual=input.videoClockSpan?(certified?.end===input.videoClockSpan.end&&certified.duration===input.videoClockSpan.duration?certified:null):audioTimelineSpan(vt,input.videoSamples,true);if(input.audioSourceTimelineOk!==true||!integer(movieScale)||movieScale<=0||!integer(videoScale)||videoScale<=0||!audio||!visual)return fail('timeline');
  const validEdit=x=>!!x&&integer(x.segment_duration)&&x.segment_duration>0&&integer(x.media_time)&&x.media_time>=-1&&x.media_rate_integer===1&&x.media_rate_fraction===0;
  const videoEdits=vt.edits===undefined?[]:vt.edits;if(!Array.isArray(videoEdits)||videoEdits.length>1)return fail('timeline');if(videoEdits.length){const v=videoEdits[0];if(!validEdit(v)||v.media_time!==visual.start||!audioEditNear(v.segment_duration,visual.end-visual.start,videoScale,vt.timescale))return fail('timeline')}else if(visual.start!==0)return fail('timeline');
@@ -775,6 +1462,63 @@ function addCopiedAudioTrack(out){
 }
 function finalizeMovieDurations(out){let movieScale=out.moov?.mvhd?.timescale||1000000,maxMovie=0;if(!out.moov)return;for(let trak of out.moov.traks||[]){let media=trak.samples_duration||0,scale=trak.mdia?.mdhd?.timescale||1;if(trak.mdia?.mdhd)trak.mdia.mdhd.duration=media;let presentation=media;if(trak.mdia?.hdlr?.handler==='vide'&&trak.samples?.length){let end=0,base=trak.first_dts||0;for(const sample of trak.samples)end=Math.max(end,sample.cts+sample.duration);presentation=end-base}let edits=trak.edts?.elst?.entries,movieDur=edits?.length?edits.reduce((sum,edit)=>sum+edit.segment_duration,0):Math.round(presentation/scale*movieScale);if(trak.tkhd)trak.tkhd.duration=movieDur;maxMovie=Math.max(maxMovie,movieDur)}out.moov.mvhd.duration=maxMovie}
 function saveBlob(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1800)}
+function renderExportResult(){
+  if (!lastExport) return;
+  const {blob, filename, copyAudio} = lastExport;
+  const audio = copyAudio ? tr('音声あり','With audio') : tr('音声なし','No audio');
+  $('exportBar').style.width = '100%';
+  $('exportStatus').textContent = `${tr('完了','Done')} · ${(blob.size/1048576).toFixed(1)} MB · ${audio}`;
+  $('exportFilename').textContent = filename;
+  $('exportAudio').textContent = audio;
+  $('previewExport').classList.remove('hidden');
+}
+function releasePreview(){
+  if (!previewUrl) return;
+  const media = $('exportVideo');
+  media.pause();
+  media.removeAttribute('src');
+  media.load();
+  URL.revokeObjectURL(previewUrl);
+  previewUrl = '';
+}
+function clearExportResult(){
+  if ($('exportDialog').open) $('exportDialog').close();
+  releasePreview();
+  lastExport = null;
+  $('previewExport').classList.add('hidden');
+  $('exportBar').style.width = '0%';
+  $('exportStatus').textContent = $('exportFilename').textContent = $('exportAudio').textContent = '';
+}
+function previewExport(){
+  const dialog = $('exportDialog');
+  if (!lastExport || dialog.open) return;
+  video.pause();
+  releasePreview();
+  $('exportVideoError').classList.add('hidden');
+  // The download URL expires independently. Preview the exact same MP4 bytes.
+  previewUrl = URL.createObjectURL(lastExport.blob);
+  $('exportVideo').src = previewUrl;
+  dialog.showModal();
+  dialog.querySelector('.dialog-body').scrollTop = 0;
+}
+$('previewExport').onclick = previewExport;
+$('exportVideo').onerror = () => {
+  if (previewUrl) $('exportVideoError').classList.remove('hidden');
+};
+$('saveAgain').onclick = () => {
+  if (lastExport) saveBlob(lastExport.blob, lastExport.filename);
+};
+$('exportClose').onclick = () => $('exportDialog').close();
+closeOnBackdrop($('exportDialog'));
+$('exportDialog').addEventListener('close', () => {
+  if ($('exportDialog').open) return;
+  releasePreview();
+  if (lastExport) $('previewExport').focus({preventScroll:true});
+});
+window.addEventListener('pagehide', () => {
+  if ($('exportDialog').open) $('exportDialog').close();
+  releasePreview();
+});
 function getOutputFilename(){let raw=($('outputName')?.value||'').trim(),stem=raw.replace(/\.(mp4|mov|m4v)$/i,'').replace(/[\\/:*?"<>|]/g,'_').trim().replace(/[. ]+$/,'');if(!stem)stem=`${sourceBase||'video'}-redacted`;let name=`${stem}.mp4`;$('outputName').value=name;return name}
 function captureExportSettings(){
   return {
@@ -790,12 +1534,70 @@ async function exportVideo(){if(!input?.supported||!input?.encoderOk||!analysisD
     '有効なマスクは0件です。顔を隠さずに動画を書き出しますか？',
     'There are no enabled masks. Export this video without hiding faces?'
   ))) return;
+  clearExportResult();
   const settings=captureExportSettings();
-  busy=true;setManualEnabled(false);video.pause();setExportEnabled(false);$('analyze').disabled=true;$('exportBar').style.width='0%';$('exportStatus').textContent=tr('書き出し準備中…','Preparing export…');let encoder=null,decoder=null;try{let {w,h}=outputSize(),cfg=await chooseEncoderConfig(w,h),encoded=[],decoderConfig=null,processed=0,total=input.videoSamples.length,renderCanvas=document.createElement('canvas');renderCanvas.width=w;renderCanvas.height=h;let rc=renderCanvas.getContext('2d',{alpha:false}),encodeChain=Promise.resolve(),pendingFrames=0,codecError=null;encoder=new VideoEncoder({output:(chunk,meta)=>{if(meta?.decoderConfig?.description)decoderConfig=meta.decoderConfig;let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);encoded.push({data,timestamp:chunk.timestamp,duration:chunk.duration||33333,type:chunk.type})},error:e=>{codecError=e}});encoder.configure(cfg);decoder=new VideoDecoder({output:frame=>{let owned=frame.clone();frame.close();pendingFrames++;encodeChain=encodeChain.then(async()=>{drawOrientedSource(rc,owned,w,h);let t=owned.timestamp/1e6,dd=displayDims(),sx=w/dd.w,sy=h/dd.h;for(let track of settings.tracks){let b=boxAt(track,t);if(b)drawEffect(rc,codedBoxToDisplay(b),sx,sy,settings.style)}let vf=new VideoFrame(renderCanvas,{timestamp:owned.timestamp,duration:owned.duration||undefined});let dur=(owned.duration||33333)/1e6,key=Math.floor(t/2)!==Math.floor((t-dur)/2);encoder.encode(vf,{keyFrame:key});vf.close();processed++;$('exportBar').style.width=Math.min(92,processed/total*92)+'%';$('exportStatus').textContent=tr(`映像処理中… ${processed}/${total}`,`Processing video… ${processed}/${total}`);await waitUntil(()=>encoder.encodeQueueSize<10,120000)}).catch(e=>{codecError=e}).finally(()=>{try{owned.close()}catch{}pendingFrames--})},error:e=>{codecError=e}});decoder.configure({codec:input.decoderCodec||input.codec,description:getDecoderDescription()});for(let i=0;i<input.videoSamples.length;i++){if(codecError)throw codecError;decoder.decode(sampleToChunk(input.videoSamples[i]));if(i%16===15)await waitUntil(()=>pendingFrames<5&&decoder.decodeQueueSize<6,120000)}await decoder.flush();await encodeChain;if(codecError)throw codecError;decoder.close();await encoder.flush();if(codecError)throw codecError;encoder.close();if(!decoderConfig?.description)throw new Error(tr('動画を保存するための情報を取得できませんでした','Could not get the information needed to save the video'));
+  busy=true;setManualEnabled(false);video.pause();setExportEnabled(false);$('analyze').disabled=true;$('exportBar').style.width='0%';$('exportStatus').textContent=tr('書き出し準備中…','Preparing export…');let encoder=null,decoder=null,exportActive=true;try{let {w,h}=outputSize(),cfg=await chooseEncoderConfig(w,h),encoded=[],decoderConfig=null,processed=0,total=input.videoSamples.length,renderCanvas=document.createElement('canvas');renderCanvas.width=w;renderCanvas.height=h;let rc=renderCanvas.getContext('2d',{alpha:false}),encodeChain=Promise.resolve(),pendingFrames=0,codecError=null;encoder=new VideoEncoder({output:(chunk,meta)=>{if(meta?.decoderConfig?.description)decoderConfig=meta.decoderConfig;let data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);encoded.push({data,timestamp:chunk.timestamp,duration:chunk.duration||33333,type:chunk.type})},error:e=>{codecError=e}});encoder.configure(cfg);decoder = new VideoDecoder({
+    output(frame){
+      if (!exportActive || codecError) {frame.close();return}
+      pendingFrames++;
+      encodeChain = encodeChain.then(async () => {
+        if (!exportActive || codecError) return;
+        drawOrientedSource(rc,frame,w,h);
+        const t = frame.timestamp/1e6, dd = displayDims(), sx = w/dd.w, sy = h/dd.h;
+        for (const track of settings.tracks) {
+          const box = boxAt(track,t);
+          if (box) drawEffect(rc,codedBoxToDisplay(box),sx,sy,settings.style);
+        }
+        const vf = new VideoFrame(renderCanvas,{timestamp:frame.timestamp,duration:frame.duration || undefined});
+        const dur = (frame.duration || 33333)/1e6;
+        try {encoder.encode(vf,{keyFrame:Math.floor(t/2)!==Math.floor((t-dur)/2)})}
+        finally {vf.close()}
+        processed++;
+        $('exportBar').style.width = Math.min(92,processed/total*92)+'%';
+        $('exportStatus').textContent = tr(`映像処理中… ${processed}/${total}`,`Processing video… ${processed}/${total}`);
+        await waitUntil(() => !exportActive || codecError || encoder.encodeQueueSize < 10,120000);
+      }).catch(e => {codecError = e}).finally(() => {
+        frame.close();
+        pendingFrames--;
+      });
+    },
+    error(e){codecError = e}
+  });
+  decoder.configure({codec:input.decoderCodec || input.codec,description:getDecoderDescription()});
+  for (let i = 0; i < total; i++) {
+    if (codecError) throw codecError;
+    decoder.decode(sampleToChunk(input.videoSamples[i]));
+    if (i%16 === 15) await waitUntil(() => codecError || (pendingFrames < 5 && decoder.decodeQueueSize < 6),120000);
+  }
+  await decoder.flush();
+  await encodeChain;
+  if (codecError) throw codecError;
+  decoder.close();
+  decoder = null;
+  await encoder.flush();
+  if (codecError) throw codecError;
+  encoder.close();
+  encoder = null;
+  if (!total || processed !== total || encoded.length !== total) {
+    throw new Error(tr('一部のコマを処理できませんでした。解像度を下げて再試行してください。','Some frames could not be processed. Try a lower resolution.'));
+  }
+  if (!decoderConfig?.description) throw new Error(tr('動画を保存するための情報を取得できませんでした','Could not get the information needed to save the video'));
  $('exportStatus').textContent=tr('動画ファイルを仕上げています…','Finalizing video file…');let out=MP4Box.createFile();out.discardMdatData=false;let vId=out.addTrack({type:'avc1',timescale:1000000,width:w,height:h,hdlr:'vide',name:'Video Face Redactor',brands:['isom','iso6','mp41'],avcDecoderConfigRecord:decoderConfig.description});if(!vId)throw new Error('MP4Box video track creation failed');let aId=null,copyAudio=settings.copyAudio;if(copyAudio)aId=addCopiedAudioTrack(out);
- let events=encoded.map(v=>({kind:'v',time:v.timestamp/1e6,v}));if(copyAudio)events.push(...input.audioSamples.map(a=>({kind:'a',time:a.dts/a.timescale,a})));events.sort((a,b)=>a.time-b.time||(a.kind==='a'?-1:1));let done=0;for(let ev of events){if(ev.kind==='v'){let v=ev.v;out.addSample(vId,v.data,{dts:Math.max(0,Math.round(v.timestamp)),cts:Math.max(0,Math.round(v.timestamp)),duration:Math.max(1,Math.round(v.duration||33333)),is_sync:v.type==='key'})}else{let a=ev.a;out.addSample(aId,new Uint8Array(a.data),{dts:a.dts,cts:a.cts,duration:a.duration,is_sync:a.is_sync!==false})}done++;if(done%250===0){$('exportBar').style.width=(92+done/events.length*7)+'%';await new Promise(r=>setTimeout(r,0))}}finalizeMovieDurations(out);
- let stream=out.getBuffer(),ab=stream.buffer,blob=new Blob([ab],{type:'video/mp4'}),outputName=settings.filename;saveBlob(blob,outputName);$('exportBar').style.width='100%';$('exportStatus').textContent=tr(`完了 · ${(blob.size/1048576).toFixed(1)} MB${copyAudio?tr(' · 音声あり',' · audio'):''}`,`Done · ${(blob.size/1048576).toFixed(1)} MB${copyAudio?' · audio copied':''}`);toast(tr('書き出しが完了しました。必ず動画を確認してください。','Export complete. Please review the exported video.'))
- }catch(e){console.error(e);$('exportStatus').textContent=tr('書き出しに失敗: ','Export failed: ')+e.message;toast(e.message)}finally{try{decoder?.close()}catch{}try{encoder?.close()}catch{}busy=false;setManualEnabled(true);$('analyze').disabled=!(session&&input?.supported);setExportEnabled(!!input?.supported&&!!input?.encoderOk&&analysisDone)}}
+ let events=encoded.map(v=>({kind:'v',time:v.timestamp/1e6,v}));if(copyAudio)for(const a of input.audioSamples)events.push({kind:'a',time:a.dts/a.timescale,a});events.sort((a,b)=>a.time-b.time||(a.kind==='a'?-1:1));let done=0;for(let ev of events){if(ev.kind==='v'){let v=ev.v;out.addSample(vId,v.data,{dts:Math.max(0,Math.round(v.timestamp)),cts:Math.max(0,Math.round(v.timestamp)),duration:Math.max(1,Math.round(v.duration||33333)),is_sync:v.type==='key'})}else{let a=ev.a;out.addSample(aId,new Uint8Array(a.data),{dts:a.dts,cts:a.cts,duration:a.duration,is_sync:a.is_sync!==false})}done++;if(done%250===0){$('exportBar').style.width=(92+done/events.length*7)+'%';await new Promise(r=>setTimeout(r,0))}}finalizeMovieDurations(out);
+ let stream=out.getBuffer(),ab=stream.buffer,blob=new Blob([ab],{type:'video/mp4'}),outputName=settings.filename;saveBlob(blob,outputName);
+ lastExport = {blob, filename: outputName, copyAudio};
+ renderExportResult();
+ if ($('previewExport').getClientRects().length) {
+   $('toast').classList.remove('show');
+   $('previewExport').scrollIntoView({block:'nearest'});
+ } else {
+   toast(tr('書き出しが完了しました。「保存」で動画を確認できます。','Export complete. Open the export settings to preview the MP4.'));
+ }
+ }catch(e){console.error(e);$('exportStatus').textContent=tr('書き出しに失敗: ','Export failed: ')+e.message;toast(e.message)}finally{
+   exportActive = false;
+   try {decoder?.close()} catch {}
+   try {encoder?.close()} catch {}
+   busy=false;setManualEnabled(true);$('analyze').disabled=!(session&&input?.supported);setExportEnabled(!!input?.supported&&!!input?.encoderOk&&analysisDone)}}
 
 $('export').onclick=exportVideo;$('analyze').onclick=analyzeVideo;
 
@@ -852,13 +1654,28 @@ function setChoice(button,active){
   button.setAttribute('aria-pressed',String(active));
 }
 function syncStrengthPresets(id){let value=+$(id).value;document.querySelectorAll('[data-strength-for="'+id+'"] button').forEach(b=>setChoice(b,+b.dataset.v===value))}
-function updateEffectUi(){for(let id of ['pixelSettings','blurSettings','fillSettings','emojiSettings'])$(id).classList.add('hidden');$(`${$('effect').value}Settings`).classList.remove('hidden');syncEffectChoiceUi();drawPreview(true)}
-$('effect').onchange=updateEffectUi;document.querySelectorAll('[data-effect-choice]').forEach(b=>b.onclick=()=>{$('effect').value=b.dataset.effectChoice;updateEffectUi()});document.querySelectorAll('[data-strength-for]').forEach(group=>group.querySelectorAll('button').forEach(b=>b.onclick=()=>{let id=group.dataset.strengthFor;$(id).value=b.dataset.v;if(id==='pixelSize')$('pixelVal').textContent=b.dataset.v;else $('blurVal').textContent=b.dataset.v;syncStrengthPresets(id);drawPreview(true)}));
+function refreshMaskStyle(){
+  const key = JSON.stringify(readMaskStyle());
+  if (maskStyleKey !== key) {
+    maskStyleKey = key;
+    if (tracks.some(track => track.reviewed)) {
+      for (const track of tracks) track.reviewed = false;
+      renderTracks();
+      renderMarks();
+      toast(tr('隠し方が変わりました。要確認の場面を再度確認してください。','Mask style changed. Review flagged scenes again.'));
+    }
+  }
+  drawPreview(true);
+}
+function updateEffectUi(){for(let id of ['pixelSettings','blurSettings','fillSettings','emojiSettings'])$(id).classList.add('hidden');$(`${$('effect').value}Settings`).classList.remove('hidden');syncEffectChoiceUi();refreshMaskStyle()}
+$('effect').onchange=updateEffectUi;document.querySelectorAll('[data-effect-choice]').forEach(b=>b.onclick=()=>{$('effect').value=b.dataset.effectChoice;updateEffectUi()});document.querySelectorAll('[data-strength-for]').forEach(group=>group.querySelectorAll('button').forEach(b=>b.onclick=()=>{let id=group.dataset.strengthFor;$(id).value=b.dataset.v;if(id==='pixelSize')$('pixelVal').textContent=b.dataset.v;else $('blurVal').textContent=b.dataset.v;syncStrengthPresets(id);refreshMaskStyle()}));
 function syncManualMobileUi(){document.querySelectorAll('[data-manual-duration]').forEach(b=>setChoice(b,b.dataset.manualDuration===$('manualDuration').value));document.querySelectorAll('[data-manual-interp]').forEach(b=>setChoice(b,b.dataset.manualInterp===$('manualInterp').value))}
 function applyManualDurationChange(showToast=true){let t=tracks.find(x=>x.id===selectedTrackId&&x.manual);if(t){setManualRange(t,$('manualDuration').value,manualAnchorTime(t));renderTracks();renderMarks();drawPreview(true);if(showToast)toast(tr('選択中の手動設定の隠す時間を変更しました。','Updated the selected manual cover duration.'))}syncManualMobileUi()}
-function applyManualInterpChange(showToast=true){let t=tracks.find(x=>x.id===selectedTrackId&&x.manual);if(t){t.interpolation=$('manualInterp').value;renderTracks();drawPreview(true);if(showToast)toast(tr('選択中の手動設定の動き方を変更しました。','Updated movement behavior for the selected manual cover.'))}syncManualMobileUi()}
+function applyManualInterpChange(showToast=true){let t=tracks.find(x=>x.id===selectedTrackId&&x.manual);if(t){const mode=$('manualInterp').value;
+ if(mode==='hold' && t.interpolation!=='hold')t.fixedAt=clamp(currentTime(),t.first,t.last);
+ t.interpolation=mode;renderTracks();drawPreview(true);if(showToast)toast(tr('選択中の手動設定の動き方を変更しました。','Updated movement behavior for the selected manual cover.'))}syncManualMobileUi()}
 for(let id of ['resolution','quality'])$(id).onchange=async()=>{if(input){browserCaps.encoder=null;input.encoderOk=false;input.encoderConfig=null;renderCapabilityStatus();updateCompatWarnings();await refreshEncoderSupport()}};$('manualDuration').onchange=()=>applyManualDurationChange();$('manualInterp').onchange=()=>applyManualInterpChange();document.querySelectorAll('[data-manual-duration]').forEach(b=>b.onclick=()=>{$('manualDuration').value=b.dataset.manualDuration;applyManualDurationChange()});document.querySelectorAll('[data-manual-interp]').forEach(b=>b.onclick=()=>{$('manualInterp').value=b.dataset.manualInterp;applyManualInterpChange()});
-function setPaddingValue(value){let v=String(clamp(+value||0,0,50));$('padding').value=v;$('paddingVal').textContent=v+'%';$('paddingPreviewCompactVal').textContent=v+'%';drawPreview(true)}$('padding').oninput=()=>setPaddingValue($('padding').value);$('paddingPreviewMinus').onclick=()=>setPaddingValue(+$('padding').value-2);$('paddingPreviewPlus').onclick=()=>setPaddingValue(+$('padding').value+2);$('pixelSize').oninput=()=>{$('pixelVal').textContent=$('pixelSize').value;syncStrengthPresets('pixelSize');drawPreview(true)};$('blurSize').oninput=()=>{$('blurVal').textContent=$('blurSize').value;syncStrengthPresets('blurSize');drawPreview(true)};$('fillColor').oninput=()=>drawPreview(true);$('emoji').oninput=()=>drawPreview(true);document.querySelectorAll('.emoji-picks button').forEach(b=>b.onclick=()=>{$('emoji').value=b.textContent;drawPreview(true)});document.querySelectorAll('#minChips button').forEach(b=>b.onclick=()=>{$('minFace').value=b.dataset.v;document.querySelectorAll('#minChips button').forEach(x=>x.classList.toggle('active',x===b))});syncEffectChoiceUi();syncManualMobileUi();syncStrengthPresets('pixelSize');syncStrengthPresets('blurSize');
+function setPaddingValue(value){let v=String(clamp(+value||0,0,50));$('padding').value=v;$('paddingVal').textContent=v+'%';$('paddingPreviewCompactVal').textContent=v+'%';refreshMaskStyle()}$('padding').oninput=()=>setPaddingValue($('padding').value);$('paddingPreviewMinus').onclick=()=>setPaddingValue(+$('padding').value-2);$('paddingPreviewPlus').onclick=()=>setPaddingValue(+$('padding').value+2);$('pixelSize').oninput=()=>{$('pixelVal').textContent=$('pixelSize').value;syncStrengthPresets('pixelSize');refreshMaskStyle()};$('blurSize').oninput=()=>{$('blurVal').textContent=$('blurSize').value;syncStrengthPresets('blurSize');refreshMaskStyle()};$('fillColor').oninput=()=>refreshMaskStyle();$('emoji').oninput=()=>refreshMaskStyle();document.querySelectorAll('.emoji-picks button').forEach(b=>b.onclick=()=>{$('emoji').value=b.textContent;refreshMaskStyle()});document.querySelectorAll('#minChips button').forEach(b=>b.onclick=()=>{$('minFace').value=b.dataset.v;document.querySelectorAll('#minChips button').forEach(x=>x.classList.toggle('active',x===b))});syncEffectChoiceUi();syncManualMobileUi();syncStrengthPresets('pixelSize');syncStrengthPresets('blurSize');
 function openPickedFile(picked){
   if (!picked) return;
   if (busy) {toast(tr('処理が終わってから動画を変更してください。','Wait for processing to finish before changing the video.'));return;}
@@ -890,7 +1707,14 @@ dropViewer.onclick = event => {
   if (dropViewer.classList.contains('empty') && !event.target.closest('button')) $('file').click();
 };
 $('help').onclick=()=>$('helpDialog').showModal();$('helpClose').onclick=()=>$('helpDialog').close();
-$('helpDialog').addEventListener('click',event=>{const dialog=$('helpDialog');if(!dialog.open||event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()});
+function closeOnBackdrop(dialog){
+  dialog.addEventListener('click', event => {
+    if (!dialog.open || event.target !== dialog) return;
+    const {left, right, top, bottom} = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+  });
+}
+closeOnBackdrop($('helpDialog'));
 $('helpDialog').addEventListener('close',()=>$('help').focus());
 window.addEventListener('resize',()=>drawPreview(true));
 async function startApp(){

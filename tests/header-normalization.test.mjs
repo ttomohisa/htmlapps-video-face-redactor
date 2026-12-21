@@ -39,15 +39,21 @@ function element(tag) {
 }
 for (const target of targets) {
   const html = fs.readFileSync(path.resolve(root, target), 'utf8');
-  test(`${target}: three-part header version matches app metadata`, () => {
+  test(`${target}: the version appears in Help and the footer only`, () => {
     assert.match(config.version, /^\d+\.\d+\.\d+$/);
-    assert.equal(html.match(/class="(?:version-badge|version)"[^>]*>([^<]+)/)?.[1], `v${config.version}`);
-    if (popup) assert.ok(html.includes(`app:'Pop-up Face Check-in',version:'${config.version}'`), 'history export app version matches');
-    if (!video && !popup && !target.startsWith('src/')) {
-      const start = html.search(/const APP_CONFIG\s*=/);
-      assert.ok(start >= 0);
-      assert.equal(JSON.parse(block(html, html.indexOf('{', start))).version, config.version);
-    }
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    const help = html.match(/<dialog id="helpDialog"[\s\S]*?<\/dialog>/)[0];
+    const version = path.resolve(root, target) === path.join(root, 'src/index.template.html') ? '__BUILD_VERSION__' : config.version;
+    assert.doesNotMatch(header, /version-badge|__BUILD_VERSION__|\d+\.\d+\.\d+/);
+    assert.equal(footer.match(/id="footerVersion">([^<]+)/)?.[1], `v${version}`);
+    assert.equal(help.match(/id="buildVersion">([^<]+)/)?.[1], version);
+    assert.match(footer, /MIT License/);
+    const { attrs } = element(footer.match(/<a\b[^>]+>/)[0]);
+    assert.equal(attrs.href, `https://github.com/${config.repository.owner}/${config.repository.name}`);
+    assert.equal(attrs.target, '_blank');
+    assert.match(attrs.rel, /\bnoopener\b/);
+    assert.match(attrs.rel, /\bnoreferrer\b/);
   });
 
   test(`${target}: repeated JA/EN controls have localized destination and Help names`, () => {

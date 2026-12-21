@@ -1,4 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../src/index.template.html'),'utf8');
-test('hide only informational footer at existing phone breakpoint',()=>assert.ok(html.includes('@media (max-width: 600px) { body > footer { display: none; } }')));
+test('hide only the informational footer at the PDF Organizer breakpoint',()=>{
+  assert.ok(html.includes('@media(max-width:760px){.app-footer{display:none}}'));
+});
 test('standard equivalent English local-processing badge',()=>assert.ok(html.includes('data-en="Fully local processing"')));

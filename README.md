@@ -18,7 +18,7 @@ GitHub Pages delivers the initial HTML. After it loads, video parsing, face dete
 
 HEVC/H.265 input depends on the browser, OS, and device decoder. The app checks compatibility when a video is selected.
 
-[![Video Face Redactor in English with a manual cover on a synthetic video](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-video-face-redactor/)
+[![Video Face Redactor with four automatically pixelated faces in the sample clip](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-video-face-redactor/)
 
 ## Features
 
@@ -27,7 +27,9 @@ HEVC/H.265 input depends on the browser, OS, and device decoder. The app checks 
 - 1 / 2 / 5 / 10 checks per second for re-analysis
 - Final-frame detection to reduce missed faces at the end of a video
 - Aspect-ratio-preserving face analysis to improve mask alignment
-- Frame-by-frame review plus continuous playback
+- Frame stepping and playback at 0.25×, 0.5× or 1×
+- Review progress for flagged scenes and undo for deleted masks
+- In-app playback and re-download of the exported MP4
 - Exact-frame review using MP4 sample timestamps
 - Re-detect the current frame when a face mask is misplaced
 - Pixelate / blur / solid fill / emoji redaction
@@ -53,33 +55,35 @@ HEVC/H.265 input depends on the browser, OS, and device decoder. The app checks 
 
 Just [open the GitHub Pages demo](https://ttomohisa.github.io/htmlapps-video-face-redactor/). No installation or account is required.
 
-### Use the generated single HTML file
+### Download a standalone copy
 
-1. Build the app once with `build-standalone.bat` on Windows.
-2. Open `dist/index.html` or the generated root-level `video-face-redactor.html` in a supported browser.
-3. Choose an MP4 or MOV video.
-4. Face detection starts automatically.
+1. Open the [latest GitHub Release](https://github.com/ttomohisa/htmlapps-video-face-redactor/releases/latest) and download **video-face-redactor.html** under **Assets**.
+2. Open the saved HTML in a browser that supports WebCodecs and gzip decompression. The app starts in Japanese. Select **EN** for English.
+3. Open **How to use & notes → App information** to check the version, UTC build time and licenses. On wider screens the footer also shows the version.
 
-No account, upload, Python, Node.js, or local web server is required.
-
-### Use it fully offline
-
-After the standalone HTML has been built, copy `dist/index.html` wherever you need it. The runtime libraries and face-detection model are embedded in the HTML, so the app can be opened later without a network connection.
-
-The first build needs network access only to download the pinned MP4Box.js files used by the build process.
+The HTML includes the face detector and video libraries. It works offline without an account, installation or local server. The smaller **video-face-redactor.self-extract.html** unpacks the same app in the browser. Only one HTML file is needed. If your browser restricts local files, use the HTTPS demo.
 
 ## Usage
 
 1. Select **Choose a video** or drop an MP4 or MOV onto the preview.
 2. Wait for automatic face detection to finish. Progress is shown in the preview.
-3. Use **Review / Edit** for playback and frame stepping. Select a track, a timeline marker, or **Go to next scene to review** in the export settings to pause on the relevant frame and outline the face. For a brief detection, choose **Hide this face** or **Dismiss candidate** after inspecting it.
-4. If a mask is misplaced, stop on that frame and use **Find faces in this scene again**.
+3. Use **Review/Edit** for playback and frame stepping. Select a track, a timeline marker, or **Go to next scene to review** in the export settings to pause on the relevant frame and outline the face. Slow playback to 0.25× or 0.5× to look for fleeting faces.
+4. If a mask is misplaced, stop on that frame and use **Find faces again here**.
 5. Choose **Pixelate**, **Blur**, **Fill**, or **Emoji** as the hiding style.
-6. Adjust the mask padding if the edge of a face remains visible.
-7. For a missed face, select **+ Add a mask** beside the playback controls and drag around the face. Use **Style → Manual mask settings** to change its duration and movement.
+6. Increase **Extra cover area** if an edge is visible. Check small faces and any gaps around emoji carefully. For sensitive footage, use **Fill** with enough extra area to cover the entire face.
+7. For a missed face, select **+ Add a mask** beside the playback controls and drag around the face. Use **Style → Manual mask settings** to change its duration and movement. **Keep position** covers the same location throughout the interval. With **Follow movement**, move the selected cover at different frames to set the positions it moves between.
 8. Select **Export** beside the desktop preview or **Save** in the phone navigation. Set the output filename, resolution, quality, and audio option.
-9. Check the Export mask summary: enabled/total automatic paths and manual covers, disabled masks, and enabled automatic paths flagged for review. Paths are not unique-person counts; zero masks or zero flags does not mean every face is hidden.
-10. Export the H.264 MP4. The entire file uses the masks and style selected at the start of the export. With zero enabled masks, select **Export without hiding faces** and confirm to continue. Review the entire result before sharing it. If a full re-analysis fails, retry it before exporting.
+9. Check the Export mask summary for enabled and disabled masks, brief detections and review progress. A person can appear in multiple segments. Faces can still be visible even with zero flags.
+10. Export the H.264 MP4. The entire file uses the masks and style selected at the start of the export. With zero enabled masks, select **Export without hiding faces** and confirm to continue. If a full re-analysis fails, retry it before exporting.
+11. Select **Preview exported MP4** and review the whole result before sharing. Use **Download again** to save another copy. Playback speed does not affect the saved file. Check audio at 1×.
+
+### Review progress and undo
+
+- Check that the face is covered, then choose **Mark reviewed and continue** to move to the next pending segment. For the last segment, select **Mark reviewed**. Select a reviewed segment in Masks and choose **Mark unreviewed** to put it back in the queue.
+- Choosing **Hide this face** or **Dismiss candidate** counts as reviewing a brief detection. Progress measures the flagged segments and candidates only. Watch the entire video to check for missed faces.
+- Changing the mask style or margin resets mask confirmations. Check any segments affected by a new detection pass again.
+- Use **Undo delete** in Masks or **Ctrl+Z** (**⌘Z** on Mac) for the last 20 deletions, including dismissed candidates and bulk clears. Changing the video or running detection again clears the history.
+- The preview shows the most recent export. Export again to include edits made after it started. Starting another export or changing the video removes the previous preview.
 
 ### Mobile controls
 
@@ -87,11 +91,11 @@ On screens up to 600px wide, a fixed bottom navigation bar provides quick access
 
 - **Video** — choose or replace the input video
 - **Faces** — face-detection settings and re-analysis
-- **Review / Edit** — playback, frame stepping, and corrections
+- **Review/Edit** — playback, frame stepping, and corrections
 - **Style** — pixelate / blur / fill / emoji and manual masks
 - **Save** — output filename and export settings
 
-On a phone, **Review / Edit** shows the mask list and **Style** shows effects and padding. The **− / +** controls in the preview also adjust padding.
+On a phone, **Review/Edit** shows the mask list and **Style** shows effects and padding. The **− / +** controls in the preview also adjust padding.
 
 ## Supported formats
 
@@ -105,13 +109,23 @@ On a phone, **Review / Edit** shows the mask list and **Style** shows effects an
 
 Pixel videos using codec strings such as `hvc1.1.6.L123` can be opened when HEVC decoding is available in the current browser/device. Compatibility is checked automatically when the video is loaded.
 
+A normal full-length MP4 edit that compensates for reordered frames is supported. Some editors leave discarded frames in the file and hide them using an edit list. If the app cannot reproduce the edit safely, it blocks export. Re-encode only the intended section in your video editor as a new MP4 and open that file here.
+
 ### Video output
 
 Export is H.264 MP4. The app checks whether the current browser/device can encode the selected output resolution before enabling export.
 
 ### Audio
 
-Compatible AAC (`mp4a`) audio is copied into the output MP4 without re-encoding. Unsupported audio formats are exported without audio after a warning.
+When audio is enabled, the app copies the first audio track without re-encoding if it contains compatible AAC. MP3, other unsupported codecs and incompatible audio timelines trigger a warning and disable audio. An `mp4a` label alone does not identify AAC. Check the audio status in the export preview. Turn audio off if voices or other sounds could identify someone.
+
+## Publish a GitHub Release
+
+1. Set an unused stable `major.minor.patch` version in [app.config.json](app.config.json), update the [changelog](CHANGELOG.md) and rebuild the standalone file in the repository root.
+2. Merge into `main`. [Publish versioned GitHub Release](.github/workflows/release.yml) runs the repository checks, builds both HTML files and tests the artifacts. After these steps pass, it creates the `v<version>` tag at the merged commit and publishes the release with generated notes.
+3. Check the [Releases page](https://github.com/ttomohisa/htmlapps-video-face-redactor/releases). The assets are `video-face-redactor.html`, `video-face-redactor.self-extract.html`, `dependency-manifest.json` and `self-extract-manifest.json`. The last file lists the two HTML files under their build names, `index.html` and `index.self-extract.html`.
+
+An existing release for the version is skipped. A tag without a matching release stops publication so its target can be checked. To retry after a failed build, run the release workflow on `main`. GitHub Pages deploys independently.
 
 ## Publish with GitHub Pages
 
@@ -139,14 +153,17 @@ See the [GitHub Pages deployment guide](docs/GITHUB_PAGES.md) for setup and trou
 ├─ scripts/
 │  ├─ build-self-extract.ps1        # Self-extracting HTML builder
 │  ├─ check-repository.ps1          # Repository checks
+│  ├─ test-artifacts.cjs           # Regression checks on generated files
 │  └─ verify-self-extract.ps1       # Self-extract verification
 ├─ dist/index.html                  # Generated standalone HTML
+├─ dist/index.self-extract.html     # Self-extracting edition
 ├─ video-face-redactor.html         # Generated root-level standalone copy
 ├─ docs/
 │  ├─ GITHUB_PAGES.md               # GitHub Pages setup and troubleshooting
 │  └─ GITHUB_PAGES.ja.md            # Japanese Pages guide
 └─ .github/workflows/
    ├─ build-standalone.yml          # Build validation on push / pull request
+   ├─ release.yml                   # Version tag and GitHub Release
    └─ deploy-pages.yml              # Build and deploy dist/ to GitHub Pages
 ```
 
@@ -224,8 +241,8 @@ The build step may use the network to obtain pinned dependencies. That is separa
 - Face detection and tracking can miss faces or place a mask incorrectly, especially with fast motion, occlusion, extreme angles, or very small faces.
 - H.265 / HEVC input depends on browser, OS, and device decoder support.
 - Export is H.264 MP4 even when the input video is HEVC.
-- Non-AAC audio and unsupported audio/video presentation timelines export silently, with a warning and disabled audio checkbox. AAC copying supports absent/identity edits or one full-tail head-priming edit, optionally preceded by an empty delay. Tail trimming, disjoint/rate-changing edits and discontinuities are deliberately unsupported. Both source tracks are checked against retained fragment timing before AAC copying. Only exact canonical microsecond video grids at the eight documented common rates may restore the observed raw timestamps lost by parsing, so ordinary own-export reimport preserves its clock. Arbitrary gaps, missing explicit fragment starts or mixed classic/fragmented tracks still disable audio. See [Audio timeline safety](APP_SPEC.md#audio-timeline-safety-101).
-- Exported MP4 is fragmented. Empty classic sample tables, missing `nb_frames`, and FFprobe raw/nominal audio duration reports require fragment-aware checks; media duration is not falsified to alter these reports.
+- Audio copying requires a compatible timeline. For supported AAC priming edits, the original compressed packets, including the encoder delay, are preserved. See [Audio timeline safety](APP_SPEC.md#audio-timeline-safety).
+- The export uses fragmented MP4. Some media tools report an empty frame count or raw audio duration. Use a fragment-aware reader to verify samples and playback.
 - Long or 4K videos can use substantial memory because compressed samples and encoded output are kept in memory before final MP4 muxing.
 - Unusual MOV structures and some rotation-metadata combinations may need further compatibility work.
 - The exported video should always be reviewed from beginning to end before it is shared.
@@ -235,7 +252,7 @@ The build step may use the network to obtain pinned dependencies. That is separa
 | Library / model | Version | License | Purpose |
 | --- | ---: | --- | --- |
 | ONNX Runtime Web | 1.27.0 | MIT | Browser-side YuNet inference |
-| YuNet face detection model | embedded model | MIT | Face detection |
+| YuNet face detection model | 2023mar | MIT | Face detection |
 | MP4Box.js | 2.4.1 | BSD-3-Clause | MP4/MOV parsing, sample extraction, and MP4 muxing |
 | WebCodecs | Browser API | — | Video decoding and H.264 encoding |
 
@@ -247,12 +264,14 @@ With Node.js 22 or newer installed, run `node --test tests/*.test.cjs tests/*.te
 
 After a full build, run `node scripts/test-artifacts.cjs` to require source/root/dist/restored-self-extract regressions and exact generated-artifact parity. CI runs this before publishing full builds; the preview check uses `--without-self-extract` because its existing build contract skips that wrapper. The standalone PowerShell builder itself retains its existing requirements and does not require Node.
 
+For browser checks, install Playwright 1.58.2 and its Chromium browser, then run `node scripts/mobile-layout.browser.cjs` and `node scripts/review-export.browser.cjs` after building. The former checks startup, offline licenses, blur and responsive layouts. The latter requires H.264 WebCodecs support and exercises the bundled sample through a real MP4 download and preview.
+
 ## Contributing
 
 Bug reports and feature proposals are welcome through GitHub Issues.
 
 ## License
 
-Copyright © 2026 ttomohisa
+Copyright © 2026 Tomohisa Takagi
 
 Licensed under the [MIT License](LICENSE).

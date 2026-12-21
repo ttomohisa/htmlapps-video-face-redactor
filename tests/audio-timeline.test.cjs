@@ -30,7 +30,8 @@ function harness(input = inputFixture(), MP4Box) {
   const context = { input, MP4Box, lang: 'en', browserCaps: { api: true }, window: { VideoDecoder: {} }, $: id => elements[id] };
   vm.createContext(context);
   vm.runInContext(['tr', 'audioCanCopy', 'cloneDescriptionBox', 'finalizeMovieDurations', 'updateCompatWarnings'].map(n => production(n)).join('\n') + '\n' +
-    ['audioCopyPlan', 'audioTimelineSpan', 'audioEditNear', 'refreshAudioSupport', 'addCopiedAudioTrack', 'certifyVideoClock'].map(n => production(n, true)).join('\n'), context);
+    ['audioCopyPlan', 'audioTimelineSpan', 'audioEditNear', 'refreshAudioSupport', 'addCopiedAudioTrack', 'certifyVideoClock',
+      'videoSampleTime', 'videoStartTicks'].map(n => production(n, true)).join('\n'), context);
   return { context, elements, run: code => vm.runInContext(code, context) };
 }
 test('full-tail priming, identity, absent edits and optional leading silence remain copyable', () => {
@@ -82,6 +83,49 @@ test('a reordered video whose single edit starts at its first PTS is compatible'
   const input = inputFixture(); for (const s of input.videoSamples) s.cts += 6000;
   [input.videoSamples[1].cts, input.videoSamples[2].cts] = [input.videoSamples[2].cts, input.videoSamples[1].cts];
   input.videoTrack.edits = [edit(3000, 6000)]; assert.equal(harness(input).run('audioCanCopy()'), true);
+});
+test('a full B-frame edit maps exact review, one-frame masks and WebCodecs to the visible clock', () => {
+  const input = inputFixture();
+  const raw = input.videoSamples;
+  for (const sample of raw) sample.cts += 6000;
+  [raw[28].cts, raw[30].cts] = [raw[30].cts, raw[28].cts];
+  input.videoTrack.edits = [edit(3000, 6000)];
+  const before = JSON.stringify(raw), h = harness(input);
+  Object.assign(h.context, { video: {duration:3}, EncodedVideoChunk: class { constructor(data) { Object.assign(this, data); } } });
+  vm.runInContext(['sampleToChunk', 'videoEndTime', 'lastVideoFrameTimeUs', 'frameRefs', 'frameTimes',
+    'frameRangeAt', 'nearestFrameRef', 'manualRangeAt'].map(n => production(n)).join('\n'), h.context);
+  h.run('input.videoStartTicks=videoStartTicks(input.videoTrack,input.videoSamples,1000)');
+  assert.equal(input.videoStartTicks, 6000);
+  assert.equal(h.run('nearestFrameRef(1).index'), 28, 'the displayed frame at 1s is the reordered sample');
+  assert.equal(h.run('lastVideoFrameTimeUs()'), 2966667);
+  assert.equal(h.run('videoEndTime()'), 3);
+  const range = h.run("manualRangeAt(1,'frame')");
+  assert.equal(range.first, 1);
+  assert.equal(range.last, 31/30);
+  const timestamps = h.run('input.videoSamples.map(sampleToChunk).map(s=>s.timestamp).sort((a,b)=>a-b)');
+  assert.deepEqual(Array.from(timestamps), Array.from({length:90}, (_, i) => Math.round(i*1e6/30)));
+  assert.equal(JSON.stringify(raw), before, 'AAC checks still see unmodified timestamps');
+  assert.equal(h.run('audioCanCopy()'), true);
+  for (const edits of [[edit(1000,6000)], [edit(3000,3000)], [edit(100,-1), edit(3000,6000)]]) {
+    input.videoTrack.edits = edits;
+    assert.equal(h.run('videoStartTicks(input.videoTrack,input.videoSamples,1000)'), null);
+    assert.equal(h.run('audioCanCopy()'), false);
+  }
+});
+test('mp4a requires an AAC object type, including when MP3 has a valid timeline and an esds box', () => {
+  const input = inputFixture(), h = harness(input);
+  for (const codec of ['mp4a.6b','mp4a.69','mp4a.40.34','mp4a.40','mp4a','ac-3']) {
+    input.audioTrack.codec = codec;
+    h.run('refreshAudioSupport(); updateCompatWarnings()');
+    assert.equal(h.elements.keepAudio.disabled, true, codec);
+    assert.equal(h.elements.keepAudio.checked, false);
+    assert.equal(input.audioWarning, 'format');
+    assert.match(h.elements.compat.textContent, /silent/);
+  }
+  for (const codec of ['mp4a.40.2','mp4a.40.5','mp4a.40.29','mp4a.67']) {
+    input.audioTrack.codec = codec;
+    assert.equal(h.run('audioCanCopy()'), true, codec);
+  }
 });
 test('audio timeline refusal is visible, unchecked and disabled; later supported file restores control', () => {
   const input = inputFixture(); input.audioTrack.edits[0].segment_duration = 2000; const h = harness(input);
@@ -250,6 +294,26 @@ async function parseThroughProduction(MP4Box, bytes) {
   await h.run('parseMp4(fileToParse)');
   return h;
 }
+test('trimmed, disjoint and rate-changing video edits cannot expose stored footage during export', async () => {
+  const mp4 = await mp4box();
+  const make = async videoEdits => parseThroughProduction(mp4, await fragmentedFixture(mp4, { videoEdits }));
+  const full = await make([edit(128000, 0)]);
+  assert.equal(full.context.input.supported, true);
+  for (const edits of [[edit(64000,64000)], [edit(64000,0)], [edit(2000,-1),edit(128000,0)],
+    [edit(64000,64000), edit(64000,0)], [{...edit(128000,0),media_rate_integer:2}]]) {
+    const h = await make(edits);
+    assert.equal(h.context.input.unsupportedEdit, true);
+    assert.equal(h.context.input.supported, false);
+    h.run('refreshAudioSupport();updateCompatWarnings()');
+    assert.equal(h.elements.keepAudio.disabled, true);
+    assert.match(h.elements.compat.textContent, /trimmed footage/);
+    h.run("lang='ja';updateCompatWarnings()");
+    assert.match(h.elements.compat.textContent, /再エンコード/);
+  }
+});
+test('incomplete MP4 boxes reject instead of leaving the file picker busy', async () => {
+  await assert.rejects(parseThroughProduction(await mp4box(), new Uint8Array([0,0,0,16,102,116,121,112])), /metadata/);
+});
 const rawAudioDts = parsed => parsed.file.moofs.flatMap(moof => moof.trafs.filter(traf => traf.tfhd.track_id === parsed.info.audioTracks[0].id).map(traf => traf.tfdt?.baseMediaDecodeTime));
 for (const secondDts of [1536, 512]) test(`serialized source AAC tfdt ${secondDts} cannot be normalized into copyable audio`, async () => {
   const MP4Box = await mp4box(), bytes = await fragmentedFixture(MP4Box, { secondDts }), parsed = parse(MP4Box, bytes);
@@ -423,12 +487,28 @@ function summaryHarness({ certified = false, end = 3000000, media = 2999970, rat
   const input = inputFixture(); input.videoTrack.timescale = 1000000; input.videoTrack.duration = media;
   input.videoClockSpan = certified ? { start: 0, end, duration: media, rate } : null;
   const h = harness(input); h.elements.meta = { textContent: '' };
-  Object.assign(h.context, { vt: input.videoTrack, at: input.audioTrack, resolutionLabel: '320×180', f: { name: 'synthetic.mp4', size: 1024 } });
-  vm.runInContext(production('fmt') + '\n' + production('videoSummaryDuration', true), h.context);
-  const load = production('loadFile'), start = load.indexOf('let parts='), endBinding = load.indexOf(';canvas.width', start);
-  assert.ok(start >= 0 && endBinding > start, 'production loaded-video summary binding');
-  return { ...h, render: () => h.run(load.slice(start, endBinding) + ';') };
+  input.videoTrack.video = {width: 320, height: 180};
+  Object.assign(h.context, { displayDims: () => ({w: 320, h: 180}), file: { name: 'synthetic.mp4', size: 1024 },
+    pendingAutoAnalyze: false, fileLoadFailed: false });
+  vm.runInContext(['fmt', 'videoSummaryDuration', 'renderSourceInfo'].map(n => production(n)).join('\n'), h.context);
+  assert.match(production('loadFile'), /renderSourceInfo\(\)/);
+  return { ...h, render: () => h.run('renderSourceInfo()') };
 }
+test('warnings and metadata switch language without changing the audio choice or codec checks', () => {
+  const h = summaryHarness();
+  h.elements.analysisStatus = {};
+  Object.assign(h.context.input, {supported:false, h264:false, audioOk:false});
+  h.context.input.videoTrack.codec = 'vp09.00';
+  h.elements.keepAudio.checked = false;
+  for (const lang of ['ja','en','ja']) {
+    h.context.lang = lang;
+    h.render();
+    assert.match(h.elements.meta.textContent, lang === 'ja' ? /音声あり/ : /audio/);
+    assert.match(h.elements.compat.textContent, lang === 'ja' ? /音声なし/ : /will be silent/);
+    assert.match(h.elements.analysisStatus.textContent, lang === 'ja' ? /読み込めません/ : /cannot be opened/);
+    assert.equal(h.elements.keepAudio.checked, false);
+  }
+});
 test('loaded summary uses certified3s presentation rather than the2.999970s media sum', () => {
   const h = summaryHarness({ certified: true }); h.render();
   assert.match(h.elements.meta.textContent, /320×180 · 0:03 · audio$/);

@@ -14,24 +14,15 @@ https://ttomohisa.github.io/htmlapps-video-face-redactor/
 2. **Settings -> Pages** を開きます。
 3. **Build and deployment** の **Source** で **GitHub Actions** を選択します。
 
-ブランチの `/root` や `/docs` を公開する方式ではありません。Actionsで生成した `dist/` をPages用成果物として公開します。
+ビルドで生成した `dist/` をPages用の成果物として公開します。ブランチのルートや `docs/` を直接公開するとビルド処理が行われません。
 
 ## 2. デプロイする
 
-次のどちらかで実行できます。
+`main` にプッシュするか、**Actions → Deploy standalone app to GitHub Pages → Run workflow** で `main` を指定します。
 
-- `main` ブランチへプッシュ
-- **Actions -> Deploy standalone app to GitHub Pages -> Run workflow** を手動実行
-
-ワークフローでは次の処理を行います。
-
-1. リポジトリをチェックアウト
-2. 利用可能なら固定版MP4Box.jsのキャッシュを復元
-3. リポジトリ検査を実行
-4. `dist/index.html` と自己解凍HTMLを生成
-5. Pagesが有効か確認
-6. `dist/` をGitHub Pages用成果物としてアップロード
-7. `github-pages` 環境へデプロイ
+1. ソースをチェックアウトし、利用可能なら固定版MP4Box.jsのキャッシュを復元してリポジトリ検査を実行します。
+2. `dist/index.html` と `dist/index.self-extract.html` をビルドし、生成物のテストと自己解凍版を展開したHTMLの一致確認を行います。
+3. Pagesが有効なら `dist/` をPages用成果物としてアップロードし、`github-pages` 環境へデプロイします。
 
 Pagesがまだ有効になっていない場合でもビルド自体は成功扱いとし、公開だけをスキップしてActionsの概要に設定手順を表示します。
 
@@ -43,13 +34,17 @@ Deployジョブが成功したら次を開きます。
 https://ttomohisa.github.io/htmlapps-video-face-redactor/
 ```
 
-GitHub Pages版は最初のHTMLだけGitHubから取得します。ユーザーが選択した動画はその後ブラウザ内で処理され、アプリから外部へアップロードされません。
+**使い方と注意事項 → アプリ情報** でバージョンと生成日時（UTC）を確認します。GitHub Pages版は最初のHTMLだけGitHubから取得します。ユーザーが選択した動画はその後ブラウザ内で処理され、アプリから外部へアップロードされません。
 
 ## 更新の流れ
 
 通常は変更を `main` へプッシュするだけです。Pages用ワークフローがソースと固定依存からHTMLを再生成するため、`dist/index.html` を手動でコミットする必要はありません。
 
-Pull Requestでは `build-standalone.yml` がビルド検証を行い、Pages公開は `main` へのpushまたは手動実行時に行います。
+プルリクエストでは [ビルド検証](../.github/workflows/build-standalone.yml) を行います。同一リポジトリから `main` に向けたPRでは [一時プレビュー](PR_PREVIEW_SECURITY.md) も生成します。
+
+## GitHub Releaseの確認
+
+`main` へのプッシュで [リリース用ワークフロー](../.github/workflows/release.yml) も起動します。新しい安定版の場合はビルド検証後にマージ後のコミットへタグを付け、2つのHTMLと2つのマニフェストを公開します。同じバージョンのReleaseがすでにあってもPagesは更新されます。公開状況は [リリース手順](../README.ja.md#タグとgithub-releaseの自動作成) と [実行履歴](https://github.com/ttomohisa/htmlapps-video-face-redactor/actions/workflows/release.yml) で確認してください。
 
 ## トラブルシューティング
 
