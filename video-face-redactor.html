@@ -344,7 +344,72 @@ body[data-starting] > :not(#appStartup){display:none!important}
 .startup-card h2 [lang=en]{color:var(--muted);font-size:14px;font-weight:500}
 #startupRetry{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.startup-spinner{animation:none}}
-</style>
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    [data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      [data-bk-actions] { column-gap: 8px; }
+    }
+    @media (max-width: 440px) {
+      header .brand-name {
+        display: block;
+        font-size: 14px;
+        line-height: 1.2;
+        white-space: normal;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+      header .brand-name > :is(#brandName, .brand-title, [data-i18n="appName"]) {
+        display: inline;
+        white-space: normal;
+      }
+    }
+  </style>
 </head>
 <body class="has-mobile-bottom-bar" data-starting>
 <section class="app-startup" id="appStartup" aria-labelledby="startupTitle" ondragover="event.preventDefault()" ondrop="event.preventDefault()">
@@ -393,9 +458,9 @@ body[data-starting] > :not(#appStartup){display:none!important}
       </div>
       <div class="brand-copy"><h1 class="brand-name" data-ja="動画顔ぼかし" data-en="Video Face Redactor">動画顔ぼかし</h1><p class="brand-meta" data-ja="端末内で処理 · 動画は送信しません" data-en="On-device processing · no uploads">端末内で処理 · 動画は送信しません</p></div>
     </div>
-    <div class="header-actions">
-      <button class="language-button" id="lang" type="button" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-      <button class="icon-button header-icon-button" id="help" type="button" aria-label="使い方と注意事項" title="使い方と注意事項"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg></button>
+    <div class="header-actions" data-bk-actions>
+      <button class="language-button" id="lang" type="button" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language">EN</button>
+      <button class="icon-button header-icon-button" id="help" type="button" aria-label="使い方と注意事項" title="使い方と注意事項" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg></button>
     </div>
   </div>
 </header>
@@ -520,7 +585,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
   </button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="helpDialog" aria-labelledby="helpTitle">
+<dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">
   <div class="dialog-header">
     <h2 id="helpTitle" data-ja="使い方と注意事項" data-en="How to use &amp; notes">使い方と注意事項</h2>
     <button class="dialog-close" id="helpClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button>
@@ -578,7 +643,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
       <dl class="about-list">
         <div class="about-row"><dt data-ja="バージョン" data-en="Version">バージョン</dt><dd id="buildVersion">1.1.0</dd></div>
         <div class="about-row"><dt data-ja="ライセンス" data-en="License">ライセンス</dt><dd>MIT License</dd></div>
-        <div class="about-row"><dt data-ja="生成日時" data-en="Built at">生成日時</dt><dd id="builtAt">2026-12-21 03:43 UTC</dd></div>
+        <div class="about-row"><dt data-ja="生成日時" data-en="Built at">生成日時</dt><dd id="builtAt">2026-12-24 22:52 UTC</dd></div>
       </dl>
       <section class="about-libraries" aria-labelledby="aboutLibrariesTitle">
         <h3 id="aboutLibrariesTitle" data-ja="使用ライブラリ" data-en="Libraries used">使用ライブラリ</h3>
