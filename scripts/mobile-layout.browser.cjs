@@ -2,7 +2,7 @@
 // Synthetic inputs only. No camera, clipboard, permissions, or external upload.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
-const cfg={"slug": "video-face-redactor", "bp": 600, "footerBp": 760, "nav": "#appMobileBottomBar", "help": "#help", "lang": "#lang", "close": "#helpClose", "badge": ".local-badge span[data-ja]", "hideBadge": true};
+const cfg={"slug": "video-face-redactor", "bp": 600, "footerBp": 820, "nav": "#appMobileBottomBar", "help": "#help", "lang": "#lang", "close": "#helpClose", "badge": ".local-badge span[data-ja]", "hideBadge": true};
 const evidence=path.resolve('test-results/mobile-layout');
 const { version } = require('../app.config.json');
 const license = fs.readFileSync(path.resolve('LICENSE'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
@@ -21,15 +21,15 @@ try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator(c
 await page.waitForFunction(()=>document.documentElement.dataset.appLoaded==='1'&&document.documentElement.dataset.mp4boxReady==='1'&&document.documentElement.dataset.ortReady==='1',{},{timeout:60000});
 if(await page.locator('html').getAttribute('lang')!==language)await page.locator(cfg.lang).click();
 assert.equal((await page.locator(cfg.badge).textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
-assert.equal(await page.locator('.local-badge').isVisible(),cfg.hideBadge?width>cfg.bp:true,label+': existing badge visibility');if(await page.locator('.local-badge').isVisible())await bounds(page.locator('.local-badge'),width,height,label,false);
-await page.locator('#viewer').evaluate(e=>e.classList.add('has-video'));assert.equal(await page.locator('#localBadge').isVisible(),width>cfg.bp,label+': preview privacy badge visibility');await page.locator('#viewer').evaluate(e=>e.classList.remove('has-video'));
+assert.equal(await page.locator('.local-badge').isVisible(),page.viewportSize().width > 820 && (cfg.hideBadge?width>cfg.bp:true),label+': existing badge visibility');if(await page.locator('.local-badge').isVisible())await bounds(page.locator('.local-badge'),width,height,label,false);
+await page.locator('#viewer').evaluate(e=>e.classList.add('has-video'));assert.equal(await page.locator('#localBadge').isVisible(),page.viewportSize().width > 820 && (width>cfg.bp),label+': preview privacy badge visibility');await page.locator('#viewer').evaluate(e=>e.classList.remove('has-video'));
 
 const capture = async (suffix = '') => {
   if (file === 'dist/index.html' && [1360, 320].includes(width)) {
     await page.screenshot({path: path.join(evidence, `${language}-${width}${suffix}.png`)});
   }
 };
-assert.equal(await page.locator('body > footer').isVisible(), width > cfg.footerBp, label + ': informational footer');
+assert.equal(await page.locator('body > footer').isVisible(), page.viewportSize().width > 820, label + ': informational footer');
 assert.equal(await page.locator('#footerVersion').textContent(), 'v' + version);
 assert.equal(await page.locator('.app-header h1').innerText(), language === 'ja' ? '動画顔ぼかし' : 'Video Face Redactor');
 if (width > cfg.footerBp) {
@@ -50,8 +50,8 @@ await page.locator(desktop ? '#settingsNav [aria-controls="effectSection"]' : '[
 assert.equal(await page.locator('[data-effect-choice="blur"]').isVisible(), true, label+': effect choice');
 for(const w of [cfg.footerBp+1,cfg.footerBp,cfg.bp+1,cfg.bp,width]){
   await page.setViewportSize({width:w,height});
-  assert.equal(await page.locator('body > footer').isVisible(),w>cfg.footerBp,label+': footer resize');
-  assert.equal(await page.locator('.local-badge').isVisible(),w>cfg.bp,label+': mobile privacy badge resize');
+  assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': footer resize');
+  assert.equal(await page.locator('.local-badge').isVisible(),page.viewportSize().width > 820 && (w>cfg.bp),label+': mobile privacy badge resize');
 }
 await page.evaluate(()=>scrollTo({left:0,top:0,behavior:'instant'}));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');if(cfg.nav&&width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);
@@ -63,7 +63,7 @@ const licenseSummary = info.locator('.license-details > summary');
 const ja = language === 'ja';
 assert.equal(await body.locator('.help-desktop').first().isVisible(), desktop, label + ': desktop instructions');
 assert.equal(await body.locator('.help-mobile').first().isVisible(), !desktop, label + ': phone instructions');
-assert.equal(await summary.innerText(), ja ? 'アプリ情報' : 'App information');
+assert.equal(await summary.innerText(), ja ? 'アプリ情報' : 'About this app');
 assert.equal(await info.locator('#buildVersion').isVisible(), false, label + ': app information starts collapsed');
 await capture('-help');
 await summary.click();
@@ -78,8 +78,13 @@ await licenseSummary.click();
 assert.equal(await info.locator('#appLicenseText').innerText(), license, label + ': embedded license');
 assert.equal(await info.locator('#thirdPartyLicenses').textContent(), notices, label + ': embedded third-party licenses');
 await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-const last=await body.locator(':scope > :visible').last().evaluate(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,last;while(node=walker.nextNode())if(node.textContent.trim())last=node;if(!last)throw Error('No final Help text');const range=document.createRange();range.setStart(last,last.textContent.trimEnd().length-1);range.setEnd(last,last.textContent.trimEnd().length);const r=range.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement)if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});
-assert.ok(last.top>=last.clipTop-1&&last.bottom<=last.clipBottom+1,label+': actual Help final character '+JSON.stringify(last));assert.ok(await body.evaluate(e=>e.scrollWidth<=e.clientWidth+1),label+': Help width');await bounds(page.locator('#helpDialog .dialog-header'),width,height,label);
+const last=await body.locator(':scope > :visible').last().evaluate(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,last;while(node=walker.nextNode()){
+  if(!node.textContent.trim())continue;
+  const visible=document.createRange();
+  visible.selectNodeContents(node);
+  if(visible.getBoundingClientRect().height>0)last=node;
+}if(!last)throw Error('No final Help text');const range=document.createRange();range.setStart(last,last.textContent.trimEnd().length-1);range.setEnd(last,last.textContent.trimEnd().length);const r=range.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement)if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});
+assert.ok(last.bottom>last.top&&last.top>=last.clipTop-1&&last.bottom<=last.clipBottom+1,label+': actual Help final character '+JSON.stringify(last));assert.ok(await body.evaluate(e=>e.scrollWidth<=e.clientWidth+1),label+': Help width');await bounds(page.locator('#helpDialog .dialog-header'),width,height,label);
 const chrome=await page.locator('#helpDialog').evaluate(dialog=>{const h=dialog.querySelector('.dialog-header'),title=dialog.querySelector('#helpTitle'),close=h.querySelector('button'),rect=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};return{dialog:rect(dialog),header:rect(h),title:rect(title),close:rect(close)};});
 for(const key of ['title','close']){const r=chrome[key],h=chrome.header,d=chrome.dialog;assert.ok(r.x>=Math.max(h.x,d.x)-1&&r.x+r.width<=Math.min(h.x+h.width,d.x+d.width)+1&&r.y>=Math.max(h.y,d.y)-1&&r.y+r.height<=Math.min(h.y+h.height,d.y+d.height)+1,label+': Help '+key+' within header '+JSON.stringify(chrome));}
 if(file==='dist/index.html'&&language==='en'&&width===320)console.log('HELP_CHROME '+JSON.stringify(chrome));

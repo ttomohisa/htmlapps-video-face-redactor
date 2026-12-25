@@ -137,12 +137,20 @@
 
 ## Help and footer
 
-- The header omits the version. At every width, Help includes device-specific instructions, review and privacy guidance, and an expandable **App information** section with the version, license, UTC build time, bundled libraries and model, and full license text.
-- Above 760px the footer shows `v<version> · MIT License` on the left and a GitHub repository link on the right. The footer follows long content and sits at the bottom of short pages.
-- The mobile navigation, help instructions, and local-processing badges still switch at 600px. The footer breakpoint does not change editing controls.
+- The header omits the version. At every width, Help includes device-specific instructions, review and privacy guidance, and an expandable **About this app** section with the version, license, UTC build time, bundled libraries and model, and full license text.
+- Above 820px the footer shows the version and the MIT app license on the left and a GitHub repository link on the right. The footer follows long content and sits at the bottom of short pages.
+- The mobile navigation and Help instructions still switch at 600px. The footer breakpoint does not change editing controls.
 
 ## Distribution
 
 - The builder reads the version from [app.config.json](app.config.json) and embeds the [app license](LICENSE) and [bundled licenses](THIRD_PARTY_NOTICES.md) in both offline editions.
 - [The release workflow](.github/workflows/release.yml) runs on pushes to `main` and manual dispatch on `main`. It skips published versions and halts if an existing tag has no release.
 - After repository, build and artifact checks pass, GitHub CLI creates the version tag at the triggering commit and publishes the two HTML files and two manifests. [GitHub Pages](docs/GITHUB_PAGES.md) has a separate workflow.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.

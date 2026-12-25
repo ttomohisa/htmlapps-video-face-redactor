@@ -48,6 +48,7 @@ $ortWasmPayload=($ortWasmParts | ForEach-Object { [IO.File]::ReadAllText($_,[Tex
 if($ortWasmPayload.Length -ne 4376504 -or -not $ortWasmPayload.StartsWith('H4sI')){throw 'Embedded WASM payload does not match its pinned format'}
 $html=$html.Replace($ortWasmPlaceholder,$ortWasmPayload)
 $buildGeneratedAt=[DateTime]::UtcNow
+$html = & (Join-Path $Root 'scripts/expand-app-info.ps1') -Template $html -Timestamp ($buildGeneratedAt.ToString('o'))
 $licenseText=[IO.File]::ReadAllText((Join-Path $Root 'LICENSE'),[Text.Encoding]::UTF8).TrimEnd()
 $notices=[IO.File]::ReadAllText((Join-Path $Root 'THIRD_PARTY_NOTICES.md'),[Text.Encoding]::UTF8)
 $licenseBlock=[regex]::Match($notices,'(?s)```text\r?\n(.+?)\r?\n```')

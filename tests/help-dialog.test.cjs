@@ -81,7 +81,7 @@ test('Close and native close (including Escape) restore Help focus repeatedly', 
 test('Help has a borderless close control and keeps review and privacy guidance visible', () => {
   assert.match(css, /#helpClose\{border:0;background:transparent\}/);
   const help = source.match(/<dialog id="helpDialog"[\s\S]*?<\/dialog>/)[0];
-  const visible = help.split('<details class="build-details">')[0].replace(/<details\b[\s\S]*?<\/details>/g, '');
+  const visible = help.split('<details data-bk-about class="build-details">')[0].replace(/<details\b[\s\S]*?<\/details>/g, '');
   assert.match(visible, /＋ 手動で隠す/);
   assert.match(visible, /顔検出は完全ではありません/);
   assert.match(visible, /Face detection is fallible/);
@@ -89,8 +89,8 @@ test('Help has a borderless close control and keeps review and privacy guidance 
   assert.doesNotMatch(source, /元の大きさでは保存できない場合があります。|If the original size cannot be saved, try/);
 });
 test('Help includes localized app information, bundled libraries and the MIT license', () => {
-  const info = source.match(/<details class="build-details">[\s\S]*?<\/dialog>/)[0];
-  for (const [ja, en] of [['アプリ情報', 'App information'], ['バージョン', 'Version'], ['ライセンス', 'License'],
+  const info = source.match(/<details data-bk-about class="build-details">[\s\S]*?<\/dialog>/)[0];
+  for (const [ja, en] of [['アプリ情報', 'About this app'], ['バージョン', 'Version'], ['ライセンス', 'License'],
     ['生成日時', 'Built at'], ['使用ライブラリ', 'Libraries used'], ['ライセンス全文', 'Full license text']]) {
     assert.ok(info.includes(`data-ja="${ja}" data-en="${en}"`), ja);
   }
@@ -99,7 +99,7 @@ test('Help includes localized app information, bundled libraries and the MIT lic
   assert.match(info, /YuNet face detection model \(MIT\)/);
   assert.match(info, /MP4Box\.js \(BSD-3-Clause\)/);
   assert.match(info, /id="builtAt">(?:__BUILD_TIMESTAMP_UTC__|\d{4}-\d\d-\d\d \d\d:\d\d UTC)<\/dd>/);
-  assert.match(info, /<details class="license-details">[\s\S]*?<pre [^>]*id="appLicenseText"/);
+  assert.match(info, /<details data-bk-license class="license-details">[\s\S]*?<pre [^>]*id="appLicenseText"/);
 });
 test('face size presets do not wrap, and detection sensitivity has a localized explanation', () => {
   assert.match(css, /\.chips#minChips button\{[^}]*white-space:nowrap/);

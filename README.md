@@ -275,3 +275,7 @@ Bug reports and feature proposals are welcome through GitHub Issues.
 Copyright © 2026 Tomohisa Takagi
 
 Licensed under the [MIT License](LICENSE).
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
