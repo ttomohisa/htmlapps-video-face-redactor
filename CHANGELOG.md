@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-26
+
+- Translate accessible labels for mask margin, effect, duration and face tracking when the language changes.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
