@@ -2,7 +2,7 @@
   "name": "Video Face Redactor",
   "nameJa": "動画顔ぼかし",
   "slug": "video-face-redactor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Find and hide faces locally in supported MP4 and MOV videos, then export and review an H.264 MP4.",
   "descriptionJa": "対応するMP4・MOV動画の顔を端末内で検出して隠し、H.264のMP4に書き出して確認できます。",
   "defaultLanguage": "ja",
