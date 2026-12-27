@@ -673,3 +673,13 @@ test('Japanese analysis result counts tracking intervals instead of people', asy
   await h.analyze();
   assert.match(h.element('analysisStatus').textContent, /顔を追跡した区間が1件あります/);
 });
+
+test('review progress keeps its label when the live count changes', () => {
+  const meter = source.match(/<div class="review-meter">([\s\S]*?)<progress id="reviewBar"/)?.[1];
+  assert.ok(meter, 'review progress markup');
+  assert.ok(/<div\b[^>]*role="status"[^>]*>\s*<label for="reviewBar" id="reviewCount"><\/label>\s*<\/div>/.test(meter),
+    'announce count updates outside the native progress label');
+  assert.match(source, /<progress\b[^>]*\bid="reviewBar"[^>]*\baria-labelledby="reviewCount"/,
+    'identify the visible count as the accessible name');
+  assert.equal((source.match(/\bid="reviewCount"/g) || []).length, 1);
+});
