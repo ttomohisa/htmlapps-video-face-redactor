@@ -20,7 +20,7 @@ const names = ['tr', 'fmt', 'clamp', 'iou', 'centerDistance', 'matchScore', 'new
   'videoSampleTime', 'videoEndTime', 'lastVideoFrameTimeUs', 'frameRefs', 'nearestFrameRef', 'frameTimes', 'frameRangeAt', 'manualRangeAt',
   'keyframeBoxAt', 'moveManualMask', 'compactTracks', 'boxAt', 'manualRangeLabel', 'manualAnchorTime', 'setExportEnabled',
   'renderSourceInfo', 'updateCompatWarnings', 'applyManualInterpChange',
-  'analyzeVideo', 'clearReviewFrame', 'currentTime', 'setAnalysisFrameInfo', 'renderTracks', 'applyLang', 'loadFile', 'applyRedetectionAt',
+  'analyzeVideo', 'clearReviewFrame', 'currentTime', 'setAnalysisFrameInfo', 'renderTracks', 'applyLang', 'prepareReplacement', 'loadFile', 'applyRedetectionAt',
   'reviewTarget', 'setTrackEnabled', 'canReview', 'updateReviewAvailability', 'updateReviewButtons', 'renderReviewActions', 'markReviewed',
   'resetReviewHistory', 'removeTracks', 'undoDelete', 'refreshMaskStyle', 'renderExportResult', 'releasePreview', 'clearExportResult',
   'previewExport', 'bindPlaybackRate', 'decodeExactReviewFrame', 'exportVideo'];
@@ -335,6 +335,38 @@ test('failed video loading revokes the old media URL and offers a fresh file sel
   assertGate(h, false);
 });
 
+test('an invalid replacement preserves the active video, manual masks, history and previous export', async () => {
+  const h = harness();
+  const env = h.sandbox;
+  env.fileUrl = 'blob:working';
+  env.input.videoTrack = { id: 1 };
+  env.document.createElement = () => ({
+    set src(value) { queueMicrotask(() => this.onerror()); },
+    removeAttribute() {}, load() {}
+  });
+  env.URL.createObjectURL = () => 'blob:unreadable';
+  env.lastExport = { filename: 'previous.mp4' };
+  h.run('removeTrack(1)');
+  const state = [env.input, env.video, env.file, env.lastExport];
+  const before = JSON.stringify(env.tracks);
+  for (const size of [0, 31]) {
+    env.nextFile = { name: 'broken.mp4', size };
+    await h.run('loadFile(nextFile)');
+    assert.equal(env.busy, false);
+    assert.equal(env.fileUrl, 'blob:working');
+    assert.equal(env.input, state[0]);
+    assert.equal(env.video, state[1]);
+    assert.equal(env.file, state[2]);
+    assert.equal(env.lastExport, state[3]);
+    assert.equal(JSON.stringify(env.tracks), before);
+    assert.equal(env.deletionHistory.length, 1);
+    assert.equal(h.calls.mediaResets, 0);
+    assert.equal(h.calls.revoked.includes('blob:working'), false);
+  }
+  assert.deepEqual(h.calls.revoked, ['blob:unreadable']);
+  h.run('undoDelete()');
+  assert.equal(env.tracks.length, 2);
+});
 test('weak isolated detections stay available for review until accepted or removed', () => {
   const h = harness();
   const weak = { ...automatic(7), keyframes: [{ ...rect(.2), score: .7 }] };

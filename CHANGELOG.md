@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 - 2026-12-28
+
+- Check the new video before switching. If loading fails, keep the previous video, masks, deletion history and last export available.
+
 ## 1.1.1 - 2026-12-26
 
 - Translate accessible labels for mask margin, effect, duration and face tracking when the language changes.

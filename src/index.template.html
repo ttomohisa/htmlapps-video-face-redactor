@@ -745,7 +745,8 @@ const YUNET_GZIP="H4sIAAAAAAACA8xZxZIczRHWsrd+bvOYxdJhXZXFPgmuZvveMdCSxhrYmJn9QR
 const $=id=>document.getElementById(id);
 let lang='ja', file=null, fileUrl='', sourceBase='video', input=null, ort=null, session=null, MP4Box=null, mp4boxReady=null, busy=false, analysisDone=false, pendingAutoAnalyze=false, tracks=[], nextTrackId=1, selectedTrackId=null, manualMode=false, drag=null, raf=0, videoFrameCallback=0, lastRenderTime=-1, reviewFrame=null, reviewFrameTime=null, reviewDecodeToken=0, reviewDecoding=false, analysisFrameInfo=new Map(), switchingVideo=false, mobileBottom=null;
 let browserCaps={api:false,decoderApi:false,encoderApi:false,decoder:null,encoder:null,encoderCodec:null};
-const video=$('video'), canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:false}), scratch=document.createElement('canvas'), scratchCtx=scratch.getContext('2d');
+let video=$('video');
+const canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:false}), scratch=document.createElement('canvas'), scratchCtx=scratch.getContext('2d');
 const DET_W=640, DET_H=640;
 const deletionHistory = [];
 const MAX_DELETIONS = 20;
@@ -945,8 +946,10 @@ function certifyVideoClock(track,samples){
 function restoreVideoTimeline(mp4,track,samples){
  const source=sourceTimelineRecords(mp4,track,samples);if(!source)return{ok:false,samples,span:null};if(!source.fragmented)return{ok:true,samples,span:null};const span=certifyVideoClock(track,source.records);if(span)return{ok:true,samples:samples.map((sample,i)=>({...sample,dts:source.records[i].dts,cts:source.records[i].cts})),span};return{ok:source.records.every((s,i)=>s.dts===samples[i].dts&&s.cts===samples[i].cts),samples,span:null}
 }
-async function parseMp4(f){
- return new Promise((resolve,reject)=>{let mp4=MP4Box.createFile(true),videoSamples=[],audioSamples=[],info=null,ready=false,readingDone=false;mp4.onError=(m,e)=>reject(new Error(`${m}: ${e}`));mp4.onReady=async movie=>{try{info=movie;let vt=movie.videoTracks?.[0];if(!vt)throw new Error(tr('映像トラックがありません','No video track found'));let at=movie.audioTracks?.[0]||null;let vtrak=mp4.getTrackById(vt.id),vEntry=vtrak.mdia.minf.stbl.stsd.entries[0],aEntry=at?mp4.getTrackById(at.id).mdia.minf.stbl.stsd.entries[0]:null;let codec=vt.codec,desc=vEntry.avcC?serializeBoxPayload(vEntry.avcC):(vEntry.hvcC?serializeBoxPayload(vEntry.hvcC):undefined);let h264=/^(avc1|avc3)(?:\.|$)/i.test(codec),hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),recognized=h264||hevc;let decoderCodec=recognized?await probeDecoderCodec(codec,desc,vt.video.width,vt.video.height):null,decoderOk=!!decoderCodec,supported=!!(recognized&&decoderOk),rotation=rotationFromTrackMatrix(vt.matrix),codedW=vt.video.width,codedH=vt.video.height;if(rotation===0&&video.videoWidth===codedH&&video.videoHeight===codedW&&codedW!==codedH)rotation=90;let rotated=rotation===90||rotation===270,displayW=rotated?codedH:codedW,displayH=rotated?codedW:codedH,browserVideoOriented=video.videoWidth===displayW&&video.videoHeight===displayH;input={info:movie,videoTrack:vt,audioTrack:at,videoSampleEntry:vEntry,audioSampleEntry:aEntry,videoSamples,audioSamples,supported,codec,decoderCodec,h264,hevc,decoderOk,encoderOk:false,encoderConfig:null,rotation,displayWidth:displayW,displayHeight:displayH,browserVideoOriented};mp4.setExtractionOptions(vt.id,'video',{nbSamples:250});if(at)mp4.setExtractionOptions(at.id,'audio',{nbSamples:500});mp4.start();ready=true;if(readingDone)finish()}catch(e){reject(e)}};
+async function parseMp4(f,media=video){
+ // Keep analysis local until parsing succeeds, even when another movie is already open.
+ let input;
+ return new Promise((resolve,reject)=>{let mp4=MP4Box.createFile(true),videoSamples=[],audioSamples=[],info=null,ready=false,readingDone=false;mp4.onError=(m,e)=>reject(new Error(`${m}: ${e}`));mp4.onReady=async movie=>{try{info=movie;let vt=movie.videoTracks?.[0];if(!vt)throw new Error(tr('映像トラックがありません','No video track found'));let at=movie.audioTracks?.[0]||null;let vtrak=mp4.getTrackById(vt.id),vEntry=vtrak.mdia.minf.stbl.stsd.entries[0],aEntry=at?mp4.getTrackById(at.id).mdia.minf.stbl.stsd.entries[0]:null;let codec=vt.codec,desc=vEntry.avcC?serializeBoxPayload(vEntry.avcC):(vEntry.hvcC?serializeBoxPayload(vEntry.hvcC):undefined);let h264=/^(avc1|avc3)(?:\.|$)/i.test(codec),hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),recognized=h264||hevc;let decoderCodec=recognized?await probeDecoderCodec(codec,desc,vt.video.width,vt.video.height):null,decoderOk=!!decoderCodec,supported=!!(recognized&&decoderOk),rotation=rotationFromTrackMatrix(vt.matrix),codedW=vt.video.width,codedH=vt.video.height;if(rotation===0&&media.videoWidth===codedH&&media.videoHeight===codedW&&codedW!==codedH)rotation=90;let rotated=rotation===90||rotation===270,displayW=rotated?codedH:codedW,displayH=rotated?codedW:codedH,browserVideoOriented=media.videoWidth===displayW&&media.videoHeight===displayH;input={info:movie,videoTrack:vt,audioTrack:at,videoSampleEntry:vEntry,audioSampleEntry:aEntry,videoSamples,audioSamples,supported,codec,decoderCodec,h264,hevc,decoderOk,encoderOk:false,encoderConfig:null,rotation,displayWidth:displayW,displayHeight:displayH,browserVideoOriented};mp4.setExtractionOptions(vt.id,'video',{nbSamples:250});if(at)mp4.setExtractionOptions(at.id,'audio',{nbSamples:500});mp4.start();ready=true;if(readingDone)finish()}catch(e){reject(e)}};
  mp4.onSamples=(id,user,samples)=>{let dest=user==='video'?videoSamples:user==='audio'?audioSamples:null;if(dest){for(let x of samples)dest.push({data:new Uint8Array(x.data),is_sync:x.is_sync,cts:x.cts,dts:x.dts,duration:x.duration,timescale:x.timescale,number:x.number})}if(samples.length)mp4.releaseUsedSamples(id,samples[samples.length-1].number+1)};
  function finish(){try{mp4.flush();
    if (!videoSamples.length) throw new Error(tr('読み込める映像がありません','No readable video samples'));
@@ -990,13 +993,72 @@ function renderSourceInfo(){
   updateCompatWarnings();
 }
 
+async function prepareReplacement(f){
+  if(!f.size)throw new Error(tr('動画を開けません','Could not open video'));
+  const media=document.createElement('video');
+  const url=URL.createObjectURL(f);
+  let accepted=false;
+  try{
+    media.playsInline=true;
+    media.preload='auto';
+    await new Promise((resolve,reject)=>{
+      const clear=()=>{media.onloadeddata=media.onerror=null};
+      media.onloadeddata=()=>{clear();resolve()};
+      media.onerror=()=>{clear();reject(new Error(tr('動画を開けません','Could not open video')))};
+      media.src=url;
+    });
+    const parsed=await parseMp4(f,media);
+    if(!parsed.supported)throw new Error(tr('この動画は編集できません','This video cannot be edited'));
+    if((tracks.some(track=>track.manual||!track.enabled)||deletionHistory.length)&&
+       !window.confirm(tr('動画を変更すると現在のマスクと編集履歴は消えます。変更しますか？','Changing videos will discard the current masks and edit history. Change videos?')))return null;
+    accepted=true;
+    return {media,url,parsed};
+  }finally{
+    if(!accepted){
+      media.removeAttribute('src');
+      media.load();
+      URL.revokeObjectURL(url);
+    }
+  }
+}
+
 async function loadFile(f){
  if(busy)return;
+ let prepared;
+ if(fileUrl&&file&&input?.videoTrack){
+   busy=true;
+   try{
+     prepared=await prepareReplacement(f);
+   }catch(e){
+     toast(tr('動画を変更できませんでした。元の編集を残しました。','Cannot change videos. Your previous edits are still here.'));
+   }finally{
+     busy=false;
+   }
+   if(!prepared)return;
+ }
  resetReviewHistory();
  clearExportResult();
- busy=true;switchingVideo=true;fileLoadFailed=false;pendingAutoAnalyze=false;manualMode=false;drag=null;video.pause();stopPlaybackPreview();clearReviewFrame();analysisFrameInfo.clear();lastRenderTime=-1;canvas.classList.remove('manual-editing','manual-active');analysisDone=false;setExportEnabled(false);tracks=[];nextTrackId=1;selectedTrackId=null;input=null;$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');browserCaps.encoder=null;browserCaps.encoderCodec=null;if(canvas.width&&canvas.height){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#15171a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}$('seek').value=0;$('seek').max=0;$('time').textContent='0:00 / 0:00';$('marks').innerHTML='';$('analysisBar').style.width='0%';setAnalysisPreviewProgress(false,0);renderTracks();renderCapabilityStatus();$('analyze').disabled=true;$('redetectFrame').disabled=true;$('export').disabled=true;$('transport').classList.add('hidden');$('tracksPanel').classList.add('hidden');$('compat').classList.add('hidden');setManualEnabled(false);$('fileName').textContent=f.name;$('fileName').title=f.name;renderSourceInfo();try{if(!mp4boxReady)mp4boxReady=initMp4Box();await mp4boxReady;file=f;if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(f);sourceBase=(f.name||'video').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'video';$('outputName').value=`${sourceBase}-redacted.mp4`;
-   video.preload='auto';video.src=fileUrl;video.load();await new Promise((res,rej)=>{let done=false,finish=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);res()},onData=()=>finish(),onError=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);rej(new Error(tr('動画を開けません','Could not open video')))};video.addEventListener('loadeddata',onData);video.addEventListener('error',onError)});video.currentTime=0;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('seek').max=video.duration;$('seek').value=0;$('transport').classList.remove('hidden');$('viewer').classList.remove('empty');$('viewer').classList.add('has-video');setManualEnabled(false);drawPreview(true,0);
-   await parseMp4(f);refreshAudioSupport();let dd=displayDims();canvas.width=dd.w;canvas.height=dd.h;
+ busy=true;switchingVideo=true;fileLoadFailed=false;pendingAutoAnalyze=false;manualMode=false;drag=null;video.pause();stopPlaybackPreview();clearReviewFrame();analysisFrameInfo.clear();lastRenderTime=-1;canvas.classList.remove('manual-editing','manual-active');analysisDone=false;setExportEnabled(false);tracks=[];nextTrackId=1;selectedTrackId=null;input=null;$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');browserCaps.encoder=null;browserCaps.encoderCodec=null;if(canvas.width&&canvas.height){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#15171a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}$('seek').value=0;$('seek').max=0;$('time').textContent='0:00 / 0:00';$('marks').innerHTML='';$('analysisBar').style.width='0%';setAnalysisPreviewProgress(false,0);renderTracks();renderCapabilityStatus();$('analyze').disabled=true;$('redetectFrame').disabled=true;$('export').disabled=true;$('transport').classList.add('hidden');$('tracksPanel').classList.add('hidden');$('compat').classList.add('hidden');setManualEnabled(false);$('fileName').textContent=f.name;$('fileName').title=f.name;renderSourceInfo();try{if(!mp4boxReady)mp4boxReady=initMp4Box();await mp4boxReady;file=f;
+   if(prepared){
+     const prior=video;
+     video=prepared.media;
+     video.id='video';
+     video.volume=prior.volume;
+     video.muted=prior.muted;
+     video.defaultPlaybackRate=prior.defaultPlaybackRate;
+     video.playbackRate=prior.playbackRate;
+     bindPlaybackRate(video, $('playbackRate'));
+     prior.replaceWith(video);
+     bindSourcePlayback(video);
+     prior.removeAttribute('src');
+     prior.load();
+   }
+   if(fileUrl)URL.revokeObjectURL(fileUrl);
+   fileUrl=prepared?prepared.url:URL.createObjectURL(f);
+   sourceBase=(f.name||'video').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'video';$('outputName').value=`${sourceBase}-redacted.mp4`;
+   if(!prepared){video.preload='auto';video.src=fileUrl;video.load();await new Promise((res,rej)=>{let done=false,finish=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);res()},onData=()=>finish(),onError=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);rej(new Error(tr('動画を開けません','Could not open video')))};video.addEventListener('loadeddata',onData);video.addEventListener('error',onError)});}
+   video.currentTime=0;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('seek').max=video.duration;$('seek').value=0;$('transport').classList.remove('hidden');$('viewer').classList.remove('empty');$('viewer').classList.add('has-video');setManualEnabled(false);drawPreview(true,0);
+   input=prepared?prepared.parsed:await parseMp4(f);refreshAudioSupport();let dd=displayDims();canvas.width=dd.w;canvas.height=dd.h;
    browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;renderCapabilityStatus();await refreshEncoderSupport();
    $('analyze').disabled=!(session&&input.supported);setManualEnabled(!!input.supported);$('redetectFrame').disabled=!(session&&input.supported);setExportEnabled(false);pendingAutoAnalyze=!!input.supported;renderSourceInfo();drawPreview(true)
  }catch(e){console.error(e);input=null;file=null;if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=''}video.removeAttribute('src');video.load();$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');$('transport').classList.add('hidden');setManualEnabled(false);
@@ -1152,17 +1214,27 @@ async function redetectCurrentFrame(){if(!input?.supported||!session||busy||revi
  const token=reviewDecodeToken, t=reviewFrameTime, dets=await detectFrame(owned);
  if (token !== reviewDecodeToken || busy) return;
  applyRedetectionAt(t,dets);setAnalysisFrameInfo(Math.round(t*1e6),dets.length,'redetect');$('tracksPanel').classList.remove('hidden');renderTracks();renderMarks();drawPreview(true,t);toast(tr(`この場面の顔を探し直しました（${dets.length}人）。`,`Checked faces again here (${dets.length} face${dets.length===1?'':'s'}).`))}catch(e){console.error(e);toast(tr('顔の探し直しに失敗: ','Re-check failed: ')+e.message)}finally{if(owned)owned.close();$('redetectFrame').disabled=!(session&&input?.supported)||busy;renderReviewState(currentTime())}}
-video.addEventListener('play',()=>{updatePlayButton();startPlaybackPreview()});video.addEventListener('pause',()=>{stopPlaybackPreview();updatePlayButton();if(!switchingVideo)drawPreview(true)});video.addEventListener('ended',()=>{stopPlaybackPreview();updatePlayButton();if(!switchingVideo)drawPreview(true)});video.addEventListener('seeked',()=>{if(!switchingVideo)drawPreview(true)});video.addEventListener('timeupdate',()=>{if(!switchingVideo&&video.paused&&!reviewFrame)drawPreview(true)});
+function bindSourcePlayback(media){
+  const on=(event,fn)=>media.addEventListener(event,()=>{if(media===video)fn()});
+  on('play',()=>{updatePlayButton();startPlaybackPreview()});
+  const stop=()=>{stopPlaybackPreview();updatePlayButton();if(!switchingVideo)drawPreview(true)};
+  on('pause',stop);
+  on('ended',stop);
+  on('seeked',()=>{if(!switchingVideo)drawPreview(true)});
+  on('timeupdate',()=>{if(!switchingVideo&&video.paused&&!reviewFrame)drawPreview(true)});
+}
+bindSourcePlayback(video);
 $('play').onclick=toggleReviewPlayback;$('prevFrame').onclick=()=>stepFrame(-1);$('nextFrame').onclick=()=>stepFrame(1);$('redetectFrame').onclick=redetectCurrentFrame;$('seek').oninput=()=>seekReviewTo(+$('seek').value,false);$('seek').onchange=()=>seekReviewTo(+$('seek').value,true);
 
 function bindPlaybackRate(media, select){
-  select.onchange = () => {
+  const setRate = select.onchange = () => {
     const rate = Number(select.value);
     media.defaultPlaybackRate = rate;
     media.playbackRate = rate;
   };
   // Native video controls can also offer speeds outside our three presets.
   media.addEventListener('ratechange', () => {
+    if(select.onchange!==setRate)return;
     const rate = String(media.playbackRate);
     if (select.value === rate) return;
     select.querySelector('[data-native]')?.remove();
