@@ -162,3 +162,7 @@ Translate accessible labels for mask margin, effect, duration and face tracking 
 ## v1.1.2 — Interaction requirements
 
 Check the new video before switching. If loading fails, keep the previous video, masks, deletion history and last export available.
+
+## v1.1.3 — Status messages
+
+Use a native label for the review progress bar and a separate live status container for updates. Expose the count in Japanese and English while the meter is visible.

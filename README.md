@@ -287,3 +287,7 @@ Translate accessible labels for mask margin, effect, duration and face tracking 
 ## v1.1.2
 
 Check the new video before switching. If loading fails, keep the previous video, masks, deletion history and last export available.
+
+## v1.1.3
+
+The review progress bar now has an accessible name that includes the number of reviewed scenes. The count still updates as you mark scenes as reviewed.
