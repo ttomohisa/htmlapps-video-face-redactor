@@ -158,3 +158,7 @@
 ## v1.1.1 — Interaction requirements
 
 Translate accessible labels for mask margin, effect, duration and face tracking when the language changes.
+
+## v1.1.2 — Interaction requirements
+
+Check the new video before switching. If loading fails, keep the previous video, masks, deletion history and last export available.

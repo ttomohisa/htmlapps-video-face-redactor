@@ -291,7 +291,7 @@ async function parseThroughProduction(MP4Box, bytes) {
     probeDecoderCodec: async codec => codec, rotationFromTrackMatrix: () => 0 });
   vm.runInContext(production('parseMp4') + '\n' + production('serializeBoxPayload') + '\n' + ['sourceTimelineMatches', 'sourceTimelineRecords', 'restoreVideoTimeline'].map(n => production(n, true)).join('\n'), h.context);
   h.context.fileToParse = new Blob([bytes]);
-  await h.run('parseMp4(fileToParse)');
+  h.context.input = await h.run('parseMp4(fileToParse)');
   return h;
 }
 test('trimmed, disjoint and rate-changing video edits cannot expose stored footage during export', async () => {
