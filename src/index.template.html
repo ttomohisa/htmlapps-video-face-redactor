@@ -1269,10 +1269,16 @@ function drawEffect(targetCtx,b,scaleX,scaleY,style){
      targetCtx.rect(sx,sy,sw,sh);
      targetCtx.clip();
      targetCtx.fillStyle = '#fff';
-     targetCtx.font = `${Math.max(1,Math.round(Math.min(sw,sh)*.92))}px system-ui,"Apple Color Emoji","Segoe UI Emoji"`;
+     targetCtx.font = `${Math.min(sw,sh)}px system-ui,"Apple Color Emoji","Segoe UI Emoji"`;
      targetCtx.textAlign = 'center';
      targetCtx.textBaseline = 'middle';
-     targetCtx.fillText(style.emoji,sx+sw/2,sy+sh/2,sw);
+     // Font size and baseline do not describe the visible bounds of an emoji.
+     const {width, actualBoundingBoxLeft:left=width/2, actualBoundingBoxRight:right=width/2,
+       actualBoundingBoxAscent:up=0, actualBoundingBoxDescent:down=0} = targetCtx.measureText(style.emoji);
+     const fit = Math.min(1, .9*sw/Math.max(1,left+right), .9*sh/Math.max(1,up+down));
+     targetCtx.translate(sx+sw/2,sy+sh/2);
+     targetCtx.scale(fit,fit);
+     targetCtx.fillText(style.emoji,(left-right)/2,(up-down)/2);
    }
    targetCtx.restore();
    return;

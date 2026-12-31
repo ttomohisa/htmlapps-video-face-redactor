@@ -697,7 +697,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
       <dl class="about-list">
         <div class="about-row"><dt data-ja="バージョン" data-en="Version">バージョン</dt><dd id="buildVersion">1.2.0</dd></div>
         <div class="about-row"><dt data-ja="ライセンス" data-en="License">本体ライセンス</dt><dd>MIT License</dd></div>
-        <div class="about-row"><dt data-ja="生成日時" data-en="Built at">生成日時</dt><dd id="builtAt">2026-12-31 11:30 UTC</dd></div>
+        <div class="about-row"><dt data-ja="生成日時" data-en="Built at">生成日時</dt><dd id="builtAt">2026-12-31 11:37 UTC</dd></div>
       </dl>
       <section class="about-libraries" aria-labelledby="aboutLibrariesTitle">
         <h3 id="aboutLibrariesTitle" data-ja="使用ライブラリ" data-en="Libraries used">使用ライブラリ</h3>
@@ -804,7 +804,7 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       </details>
-        <div data-bk-info data-name="Video Face Redactor" data-version="1.2.0" data-built="2026-12-31 11:30 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Video Face Redactor" data-version="1.2.0" data-built="2026-12-31 11:37 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 Tomohisa Takagi</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-video-face-redactor" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-video-face-redactor</a></div>
           <div class="bk-actions">
@@ -1441,10 +1441,16 @@ function drawEffect(targetCtx,b,scaleX,scaleY,style){
      targetCtx.rect(sx,sy,sw,sh);
      targetCtx.clip();
      targetCtx.fillStyle = '#fff';
-     targetCtx.font = `${Math.max(1,Math.round(Math.min(sw,sh)*.92))}px system-ui,"Apple Color Emoji","Segoe UI Emoji"`;
+     targetCtx.font = `${Math.min(sw,sh)}px system-ui,"Apple Color Emoji","Segoe UI Emoji"`;
      targetCtx.textAlign = 'center';
      targetCtx.textBaseline = 'middle';
-     targetCtx.fillText(style.emoji,sx+sw/2,sy+sh/2,sw);
+     // Font size and baseline do not describe the visible bounds of an emoji.
+     const {width, actualBoundingBoxLeft:left=width/2, actualBoundingBoxRight:right=width/2,
+       actualBoundingBoxAscent:up=0, actualBoundingBoxDescent:down=0} = targetCtx.measureText(style.emoji);
+     const fit = Math.min(1, .9*sw/Math.max(1,left+right), .9*sh/Math.max(1,up+down));
+     targetCtx.translate(sx+sw/2,sy+sh/2);
+     targetCtx.scale(fit,fit);
+     targetCtx.fillText(style.emoji,(left-right)/2,(up-down)/2);
    }
    targetCtx.restore();
    return;
