@@ -92,6 +92,8 @@ async function main() {
     assert.equal(await page.locator('#trackList').isVisible(), false);
     await page.locator('[data-effect-choice="fill"]').click();
     await page.locator('#fillColor').fill('#ff00ff');
+    await page.locator('#padding').press('Home');
+    assert.equal(await page.locator('#padding').inputValue(), '0');
     await page.locator('#manualOptions summary').click();
     await page.locator('[data-manual-duration="all"]').click();
     await page.locator('#manual').click();
@@ -114,6 +116,14 @@ async function main() {
     assert.equal(await page.locator('#maskManual').textContent(), '0 / 0');
     await page.keyboard.press('Control+z');
     assert.equal(await page.locator('#maskManual').textContent(), '1 / 1');
+    // Sample just inside the four corners, away from the selected mask outline
+    // and any compression artifacts at the edges of the exported rectangle.
+    const corners = [[.36,.36],[.64,.36],[.36,.64],[.64,.64]];
+    const previewCorners = () => canvas.evaluate((el,points) => {
+      const ctx = el.getContext('2d');
+      return points.map(([x,y]) => [...ctx.getImageData(x*el.width,y*el.height,1,1).data].slice(0,3));
+    }, corners);
+    for (const rgb of await previewCorners()) assert.deepEqual(rgb, [255,0,255]);
     await page.locator('[data-mobile-key="save"]').click();
     await page.locator('#outputName').fill('snapshot.mp4');
     await page.keyboard.press('End');
@@ -155,7 +165,7 @@ async function main() {
     assert.equal(await page.locator('#maskManual').textContent(), '0 / 1');
     assert.equal(await page.locator('#effect').inputValue(), 'emoji');
     const bytes = await fs.readFile(await download.path());
-    const pixels = await page.evaluate(async base64 => {
+    const exportPixels = (data,points) => page.evaluate(async ({base64,points}) => {
       const video = document.createElement('video');
       const media = new Blob([Uint8Array.from(atob(base64), c => c.charCodeAt(0))], {type:'video/mp4'});
       const url = URL.createObjectURL(media);
@@ -171,12 +181,15 @@ async function main() {
         const ctx = canvas.getContext('2d', {willReadFrequently:true}), samples = [];
         for (const t of [.1, video.duration/2, video.duration-.1]) {
           const seek = once('seeked'); video.currentTime = t; await seek;
-          ctx.drawImage(video, Math.floor(video.videoWidth/2), Math.floor(video.videoHeight/2), 1, 1, 0, 0, 1, 1);
-          samples.push(Array.from(ctx.getImageData(0,0,1,1).data).slice(0,3));
+          for (const [x,y] of points) {
+            ctx.drawImage(video, Math.floor(video.videoWidth*x), Math.floor(video.videoHeight*y), 1, 1, 0, 0, 1, 1);
+            samples.push(Array.from(ctx.getImageData(0,0,1,1).data).slice(0,3));
+          }
         }
         return samples;
       } finally { video.removeAttribute('src'); video.load(); URL.revokeObjectURL(url); }
-    }, bytes.toString('base64'));
+    }, {base64:data.toString('base64'),points});
+    const pixels = await exportPixels(bytes, [...corners,[.5,.5]]);
     for (const [r,g,b] of pixels) assert.ok(r > 200 && g < 50 && b > 200, 'snapshot pixel '+[r,g,b]);
     const preview = page.locator('#previewExport'), player = page.locator('#exportVideo');
     await page.waitForFunction(() => window.mp4Urls.size === 0);
@@ -204,13 +217,24 @@ async function main() {
     assert.ok(bytes.equals(await fs.readFile(await again.path())), 're-download uses the same MP4');
     await page.locator('#exportClose').click();
     await page.locator('#file').setInputFiles({name:'bad.mp4', mimeType:'video/mp4', buffer:Buffer.from('invalid')});
-    await page.waitForFunction(() => document.querySelector('#meta').textContent.includes('Could not open'));
+    await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Cannot change videos'));
     assert.equal(await player.getAttribute('src'), null);
-    assert.equal(await page.locator('#exportFilename').textContent(), '');
-    assert.equal(await preview.isVisible(), false);
-    assert.equal(await page.locator('#undoDelete').isVisible(), false);
+    assert.equal(await page.locator('#exportFilename').textContent(), 'snapshot.mp4');
+    // A failed replacement keeps the original video and the disabled manual
+    // mask. Enable it again and export with the live Emoji setting.
+    await page.locator('[data-mobile-key="review"]').click();
+    assert.equal(await page.locator('#undoDelete').isVisible(), true);
+    await page.locator('#trackList [data-toggle]').click();
+    for (const rgb of await previewCorners()) assert.deepEqual(rgb, [32,35,39]);
+    await page.locator('[data-mobile-key="save"]').click();
+    assert.equal(await preview.isVisible(), true);
+    const [emoji] = await Promise.all([page.waitForEvent('download', {timeout:120000}), page.locator('#export').click()]);
+    const backdrop = await exportPixels(await fs.readFile(await emoji.path()), corners);
+    for (const rgb of backdrop) {
+      assert.ok(rgb.every((v,i) => Math.abs(v-[32,35,39][i]) < 10), 'Emoji backdrop pixel '+rgb);
+    }
     assert.deepEqual(errors, []);
-    console.log('Verified review progress, undo, playback speeds, mobile save and MP4 preview. RGB samples:', pixels);
+    console.log('Verified review progress, undo, playback speeds, mobile save, Fill and Emoji in preview and MP4.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

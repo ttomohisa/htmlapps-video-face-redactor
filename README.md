@@ -24,7 +24,7 @@ HEVC/H.265 input depends on the browser, OS, and device decoder. The app checks 
 
 - Automatically starts face detection after a video is loaded
 - Face detection with YuNet + ONNX Runtime Web
-- 1 / 2 / 5 / 10 checks per second for re-analysis
+- Scan at 1, 2, 5 or 10 checks per second or check every frame
 - Final-frame detection to reduce missed faces at the end of a video
 - Aspect-ratio-preserving face analysis to improve mask alignment
 - Frame stepping and playback at 0.25×, 0.5× or 1×
@@ -66,11 +66,11 @@ The HTML includes the face detector and video libraries. It works offline withou
 ## Usage
 
 1. Select **Choose a video** or drop an MP4 or MOV onto the preview.
-2. Wait for automatic face detection to finish. Progress is shown in the preview.
+2. Wait for automatic face detection to finish. The default is five checks per second. For faces that appear briefly, choose **Every frame** under **Scan detail** and select **Find faces**. This takes longer and can still miss faces.
 3. Use **Review/Edit** for playback and frame stepping. Select a track, a timeline marker, or **Go to next scene to review** in the export settings to pause on the relevant frame and outline the face. Slow playback to 0.25× or 0.5× to look for fleeting faces.
 4. If a mask is misplaced, stop on that frame and use **Find faces again here**.
 5. Choose **Pixelate**, **Blur**, **Fill**, or **Emoji** as the hiding style.
-6. Increase **Extra cover area** if an edge is visible. Check small faces and any gaps around emoji carefully. For sensitive footage, use **Fill** with enough extra area to cover the entire face.
+6. **Fill** covers the entire rectangle in the selected color. **Emoji** draws the character on an opaque dark rectangle. Increase **Extra cover area** if any part of a face extends past the mask.
 7. For a missed face, select **+ Add a mask** beside the playback controls and drag around the face. Use **Style → Manual mask settings** to change its duration and movement. **Keep position** covers the same location throughout the interval. With **Follow movement**, move the selected cover at different frames to set the positions it moves between.
 8. Select **Export** beside the desktop preview or **Save** in the phone navigation. Set the output filename, resolution, quality, and audio option.
 9. Check the Export mask summary for enabled and disabled masks, brief detections and review progress. A person can appear in multiple segments. Faces can still be visible even with zero flags.
@@ -264,7 +264,7 @@ With Node.js 22 or newer installed, run `node --test tests/*.test.cjs tests/*.te
 
 After a full build, run `node scripts/test-artifacts.cjs` to require source/root/dist/restored-self-extract regressions and exact generated-artifact parity. CI runs this before publishing full builds; the preview check uses `--without-self-extract` because its existing build contract skips that wrapper. The standalone PowerShell builder itself retains its existing requirements and does not require Node.
 
-For browser checks, install Playwright 1.58.2 and its Chromium browser, then run `node scripts/mobile-layout.browser.cjs` and `node scripts/review-export.browser.cjs` after building. The former checks startup, offline licenses, blur and responsive layouts. The latter requires H.264 WebCodecs support and exercises the bundled sample through a real MP4 download and preview.
+For browser checks, install Playwright 1.58.2 and its Chromium browser, then run `node scripts/mobile-layout.browser.cjs` and `node scripts/review-export.browser.cjs` after building. The former checks startup, offline licenses, mask pixels and responsive layouts. The latter requires H.264 WebCodecs support and checks Fill and Emoji in the editor and downloaded MP4 using the bundled sample.
 
 ## Contributing
 
@@ -291,3 +291,7 @@ Check the new video before switching. If loading fails, keep the previous video,
 ## v1.1.3
 
 The review progress bar now has an accessible name that includes the number of reviewed scenes. The count still updates as you mark scenes as reviewed.
+
+## v1.2.0
+
+If you used **Fill** or **Emoji** in an earlier version, review the saved MP4 before sharing. Older exports may show the corners of a mask or parts of a face through an emoji. To apply the fix, open the original video, check the masks and export again.

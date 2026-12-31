@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 - 2026-12-31
+
+- Fill now covers the entire padded rectangle, including the corners. Emoji paints an opaque dark rectangle before drawing the character. Both use the same coverage in the editor and the exported MP4.
+- Add an optional **Every frame** scan for faces that appear between checks. The default stays at five checks per second. An incomplete every-frame scan keeps export disabled.
+- Reuse the detection canvas and model input tensor within each scan.
+
 ## 1.1.3 - 2026-12-28
 
 - The review progress bar now has an accessible name that includes the number of reviewed scenes. The count still updates as you mark scenes as reviewed.
@@ -11,9 +17,6 @@
 ## 1.1.1 - 2026-12-26
 
 - Translate accessible labels for mask margin, effect, duration and face tracking when the language changes.
-
-## Unreleased
-
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.
 
