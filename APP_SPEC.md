@@ -13,7 +13,8 @@
 ## Face processing
 
 - YuNet + ONNX Runtime Web is reused from Face Redactor.
-- After a supported video loads, YuNet face analysis starts automatically with the default 5 fps setting; users can re-run it at 1 / 2 / 5 / 10 fps. The final real source frame is explicitly analyzed.
+- After a supported video loads, YuNet starts automatically. The default is five checks per second. Sampled scans at 1, 2, 5 or 10 checks per second always include the final real frame.
+- **Every frame** runs detection on each decoded frame, including variable-rate footage. Verify the processed count and source presentation timestamps before enabling export. A failed scan preserves manual masks. Each scan reuses its own 640×640 canvas and input tensor for sequential inference.
 - Detections are associated into face tracks with IoU, center-distance, and size similarity.
 - Boxes between keyframes are linearly interpolated.
 - Masks default to 18% padding to reduce visible-face leakage when tracking shifts slightly.
@@ -25,8 +26,9 @@
 
 - Pixelate
 - Blur uses an opaque downsampled layer and an optional clipped canvas filter. It must hide fine detail on small regions even when filtering is unavailable.
-- Fill (solid ellipse)
-- Emoji (including quick picks and arbitrary emoji input)
+- Fill paints a fully opaque rectangle in the chosen color.
+- Emoji paints the same rectangle in dark gray and clips the chosen character to it. Missing or transparent glyphs leave the opaque background intact.
+- The editor and export renderer round the scaled, padded bounds outwards to whole pixels and clip them to the frame, including one-pixel intersections at the edges.
 
 ## Safety / UX
 

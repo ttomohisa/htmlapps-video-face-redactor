@@ -16,6 +16,53 @@ module.exports = async function verifyRedaction(browser) {
       html.match(/^function paddedBox\(.*$/m)[0],
       html.slice(start,end)
     ].join('\n')});
+    // The glyph can vary by platform. No pixel inside the mask should depend
+    // on the source, even if the chosen character draws nothing.
+    const coverage = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 160;
+      const ctx = canvas.getContext('2d', {willReadFrequently:true});
+      const cases = [
+        // Input box, padding, scale and expected half-open pixel bounds.
+        [[30,30,100,100], 18, [1,1], [12,12,148,148]],
+        [[30,30,100,100], 0, [1,1], [30,30,130,130]],
+        [[12,42,136,78], 0, [1,1], [12,42,148,120]],
+        [[1,2,50,50], 18, [1,1], [0,0,60,61]],
+        [[213,241,110,90], 0, [.5,.5], [106,120,160,160]],
+        [[638,637,2,3], 0, [.25,.25], [159,159,160,160]]
+      ];
+      const failures = [];
+      for (const [[x,y,w,h],padding,[sx,sy],[left,top,right,bottom]] of cases) {
+        for (const emoji of [null,'😎','\u200b','WWWW']) {
+          const effect = emoji === null ? 'fill' : 'emoji';
+          const render = color => {
+            ctx.fillStyle = color;
+            ctx.fillRect(0,0,160,160);
+            drawEffect(ctx,{x,y,w,h},sx,sy,{effect,padding,emoji,fillColor:'#123456'});
+            return new DataView(ctx.getImageData(0,0,160,160).data.buffer);
+          };
+          const a = render('#d5b092'), b = render('#004488');
+          let visibleText = false, leaked = 0, outside = 0, clipped = 0;
+          for (let i=0; i<160*160; i++) {
+            const px = i%160, py = Math.floor(i/160);
+            const first = a.getUint32(i*4), second = b.getUint32(i*4);
+            if (px>=left && px<right && py>=top && py<bottom) {
+              if (first !== second || (effect === 'fill' && first !== 0x123456ff)) leaked++;
+              if (emoji && first !== 0x202327ff) {
+                visibleText = true;
+                if (w >= 100 && (px===left || py===top || px===right-1 || py===bottom-1)) clipped++;
+              }
+            } else if (first !== 0xd5b092ff || second !== 0x004488ff) outside++;
+          }
+          if (leaked || outside || clipped || (emoji === 'WWWW' && w === 100 && !visibleText)) {
+            failures.push({effect,emoji,x,y,w,h,padding,leaked,outside,clipped,visibleText});
+          }
+        }
+      }
+      return failures;
+    });
+    assert.deepEqual(coverage, [], 'Fill and Emoji must hide every covered pixel and leave the rest unchanged');
+    console.log('PASS opaque Fill and Emoji masks, including scaled and clipped edges');
     const results = await page.evaluate(() => {
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 128;

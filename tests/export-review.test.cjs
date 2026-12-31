@@ -68,8 +68,12 @@ function harness({ initialDone = true, failure = null, encoderOk = true, busy = 
     video: { duration: .6, paused: true, currentTime: 0, pause() { this.paused = true; }, removeAttribute() {}, load() { calls.mediaResets++; } },
     reviewDecodeToken: 0, reviewFrame: null, reviewFrameTime: null, reviewDecoding: false, analysisFrameInfo: new Map(),
     $: element, mobileBottom: { enabled: null, setEnabled(key, value) { assert.equal(key, 'save'); this.enabled = value; } },
-    VideoDecoder: SyntheticDecoder, detectFrame: async f => { calls.detect++; if (behavior.failure === 'partial' && calls.detect === 2) throw Error('synthetic detection failure'); return [rect(f.timestamp / 1e6, 10 + f.timestamp / 100000)]; },
-    getDecoderDescription() {}, sampleToChunk: sample => sample, waitUntil: async predicate => assert.equal(predicate(), true),
+    VideoDecoder: SyntheticDecoder, createDetectionBuffer: () => ({}),
+    detectFrame: async f => { calls.detect++; if (behavior.failure === 'partial' && calls.detect === 2) throw Error('synthetic detection failure'); return [rect(f.timestamp / 1e6, 10 + f.timestamp / 100000)]; },
+    getDecoderDescription() {}, sampleToChunk: sample => sample, waitUntil: async predicate => {
+      await new Promise(resolve => setImmediate(resolve));
+      assert.ok(predicate());
+    },
     renderMarks() {}, setAnalysisPreviewProgress() {}, toast() {}, drawPreview() {}, renderReviewState() {},
     updatePlayButton() {}, renderCapabilityStatus() {}, stopPlaybackPreview() {}, setManualEnabled() {}, startAutoAnalysisIfReady() {},
     document: { documentElement: {}, querySelectorAll() { return []; } },
@@ -97,6 +101,47 @@ function assertGate(h, enabled) {
   assert.equal(!h.element('export').disabled, enabled, 'Desktop Export availability');
   assert.equal(h.sandbox.mobileBottom.enabled, enabled, 'Mobile Save availability');
 }
+test('every-frame analysis finds a fleeting face between the default checks on a variable-rate timeline', async () => {
+  const h = harness();
+  const times = [0,33000,71000,151000,180000,204000,388000,417000];
+  h.sandbox.input.videoSamples = times.map((cts,i) => ({
+    cts, dts:cts, duration:(times[i+1] ?? 450000)-cts, timescale:1e6, is_sync:true
+  }));
+  h.sandbox.video.duration = .45;
+  const buffers = new Set();
+  h.sandbox.detectFrame = async (frame, buffer) => {
+    buffers.add(buffer);
+    return frame.timestamp === 71000 ? [rect(.071)] : [];
+  };
+  await h.analyze();
+  assert.deepEqual([...h.sandbox.analysisFrameInfo.keys()], [0,151000,388000,417000], 'standard scan includes tail');
+  assert.equal(h.sandbox.tracks.length, 1, 'manual mask only');
+  h.element('detectFps').value = 'all';
+  await h.analyze();
+  assertGate(h,true);
+  assert.deepEqual([...h.sandbox.analysisFrameInfo.keys()], times);
+  assert.equal(h.sandbox.tracks.filter(t => t.manual).length, 1);
+  assert.equal(h.run('boxAt(tracks.find(t => !t.manual), .071).x'), 10);
+  assert.equal(buffers.size, 2, 'reuse one detector buffer per pass, isolated across passes');
+});
+for (const fault of ['missing','duplicated']) test(`a ${fault} frame in every-frame mode blocks export and preserves manual masks`, async () => {
+  const h = harness();
+  h.element('detectFps').value = 'all';
+  const original = JSON.stringify(h.sandbox.tracks[1]);
+  h.sandbox.VideoDecoder = class extends h.sandbox.VideoDecoder {
+    decode(sample) {
+      if (sample.cts !== 200000) super.decode(sample);
+      else if (fault === 'duplicated') super.decode({...sample,cts:0});
+    }
+  };
+  await h.analyze();
+  assertGate(h,false);
+  assert.equal(h.sandbox.analysisDone, false);
+  assert.equal(h.element('detectFps').disabled, false);
+  assert.equal(h.calls.queuedReview, 0);
+  assert.equal(JSON.stringify(h.sandbox.tracks.find(t => t.manual)), original);
+  assert.match(h.element('analysisStatus').textContent, /every frame/i);
+});
 for (const failure of ['configure', 'partial']) {
   test(`successful pass followed by ${failure} failure disables both export actions and preserves manual geometry`, async () => {
     const h = harness({ failure }); const before = JSON.stringify(h.sandbox.tracks[1]);
@@ -115,8 +160,10 @@ test('completion resets synchronously before a pending analysis and becomes true
   h.sandbox.detectFrame = async () => { await pending; return []; };
   const running = h.analyze();
   assert.equal(h.sandbox.analysisDone, false); assertGate(h, false);
+  assert.equal(h.element('detectFps').disabled, true);
   resolve(); await running;
   assert.equal(h.sandbox.analysisDone, true); assertGate(h, true);
+  assert.equal(h.element('detectFps').disabled, false);
 });
 test('failed rerun can retry successfully', async () => {
   const h = harness({ failure: 'configure' }); await h.analyze(); assertGate(h, false);
