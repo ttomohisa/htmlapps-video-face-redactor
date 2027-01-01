@@ -44,11 +44,12 @@ async function ready(page,file){
   } catch(error) {
     const state=await page.evaluate(()=>({
       ui:Object.fromEntries(['fileName','meta','analysisStatus','exportStatus','compat','toast','capApi','capDecoder','capEncoder'].map(id=>[id,document.getElementById(id)?.textContent])),
-      startup:document.documentElement.dataset.appLoaded, busy, pendingAutoAnalyze, modelReady:!!session,
-      input: input&&{supported:input.supported,codec:input.codec,encoderOk:input.encoderOk,decoderOk:input.decoderOk,
-        unsupportedGeometry:input.unsupportedGeometry,unsupportedEdit:input.unsupportedEdit,unsupportedTimeline:input.unsupportedTimeline,
-        geometry:input.geometry,clock:input.videoSamples.slice(0,8).map(({dts,cts,duration,timescale})=>({dts,cts,duration,timescale})),track:input.videoTrack},
-      media:{width:video.videoWidth,height:video.videoHeight,duration:video.duration,readyState:video.readyState,error:video.error?.message}
+      readiness:{...document.documentElement.dataset},
+      exportDisabled:document.getElementById('export').disabled,
+      analyzeDisabled:document.getElementById('analyze').disabled,
+      media:{width:document.getElementById('video').videoWidth,height:document.getElementById('video').videoHeight,
+        duration:document.getElementById('video').duration,readyState:document.getElementById('video').readyState,
+        error:document.getElementById('video').error?.message}
     }));
     console.error('Could not prepare '+base,JSON.stringify(state));
     console.error(execFileSync('ffprobe',['-v','error','-show_streams','-show_format',file],{encoding:'utf8'}));
