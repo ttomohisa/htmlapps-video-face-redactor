@@ -7,6 +7,7 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {execFileSync} = require('node:child_process');
 const launch = require('./launch-media-browser.cjs');
+const {waitForAppReady, waitForExportReady} = require('./media-test-readiness.cjs');
 async function run(){
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mask-editor-')), browser=await launch();
   const ffmpeg=(args,out)=>execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-threads','1','-filter_threads','1',...args,'-an','-c:v','libx264','-threads','1','-pix_fmt','yuv420p',path.join(dir,out)]);
@@ -20,10 +21,11 @@ async function run(){
     page.on('request',r=>{if (/^https?:/.test(r.url()))requests.push(r.url());});
     page.setDefaultTimeout(15000);
     await page.goto(pathToFileURL(source).href);
+    await waitForAppReady(page);
     const el=id=>page.locator('#'+id), read=id=>el(id).textContent();
     const upload=name=>el('file').setInputFiles(path.join(dir,name));
-    const idle=()=>page.waitForFunction(()=>!document.getElementById('export').disabled,null,{timeout:120000});
-    await upload('faces.mp4'); await idle();
+    const idle=(name=null)=>waitForExportReady(page,name);
+    await upload('faces.mp4'); await idle('faces.mp4');
     let count=await read('maskAuto');
     assert.ok(parseInt(count)>0, 'short demo produced face paths');
     await page.locator('#settingsNav [aria-controls="detectSection"]').click();

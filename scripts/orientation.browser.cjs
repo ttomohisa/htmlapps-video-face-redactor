@@ -29,9 +29,31 @@ function tagged(base,id,coeff,tx=0,ty=0){
   [a,b,0,c,d,0,tx,ty].forEach((n,i)=>bytes.writeInt32BE(n*65536,pos+48+i*4));
   const out=name(id+'.mp4');fs.writeFileSync(out,bytes);return out;
 }
+async function startup(page){
+  // A file input can be populated by automation while the loading overlay
+  // still blocks real users. Wait for both local decoder and model startup.
+  await page.waitForFunction(()=>document.documentElement.dataset.appLoaded==='1',null,{timeout:120000});
+  await page.locator('#viewerOpen').waitFor({state:'visible'});
+}
 async function ready(page,file){
+  const base=path.basename(file);
+  console.log('Testing '+base);
   await page.locator('#file').setInputFiles(file);
-  await page.waitForFunction(n=>document.querySelector('#fileName').textContent===n&&!document.querySelector('#export').disabled,path.basename(file),{timeout:120000});
+  try {
+    await page.waitForFunction(n=>document.querySelector('#fileName').textContent===n&&!document.querySelector('#export').disabled,base,{timeout:120000});
+  } catch(error) {
+    const state=await page.evaluate(()=>({
+      ui:Object.fromEntries(['fileName','meta','analysisStatus','exportStatus','compat','toast','capApi','capDecoder','capEncoder'].map(id=>[id,document.getElementById(id)?.textContent])),
+      startup:document.documentElement.dataset.appLoaded, busy, pendingAutoAnalyze, modelReady:!!session,
+      input: input&&{supported:input.supported,codec:input.codec,encoderOk:input.encoderOk,decoderOk:input.decoderOk,
+        unsupportedGeometry:input.unsupportedGeometry,unsupportedEdit:input.unsupportedEdit,unsupportedTimeline:input.unsupportedTimeline,
+        geometry:input.geometry,clock:input.videoSamples.slice(0,8).map(({dts,cts,duration,timescale})=>({dts,cts,duration,timescale})),track:input.videoTrack},
+      media:{width:video.videoWidth,height:video.videoHeight,duration:video.duration,readyState:video.readyState,error:video.error?.message}
+    }));
+    console.error('Could not prepare '+base,JSON.stringify(state));
+    console.error(execFileSync('ffprobe',['-v','error','-show_streams','-show_format',file],{encoding:'utf8'}));
+    throw error;
+  }
 }
 async function pixels(canvas){return canvas.evaluate((c,pts)=>pts.map(([x,y])=>Array.from(c.getContext('2d').getImageData(Math.floor(x*c.width),Math.floor(y*c.height),1,1).data).slice(0,3)),points)}
 async function checkCase(page,file,labels,w,h){
@@ -79,9 +101,10 @@ async function main(){
       ['half-turn',[-1,0,0,-1],'YBGR'],['mirror-y',[1,0,0,-1],'BYRG'],
       ['transpose',[0,1,1,0],'RBGY'],['anti-transpose',[0,-1,-1,0],'YGBR']
     ];
-    browser=await launch();const page=await browser.newPage({viewport:{width:1280,height:830},reducedMotion:'reduce',locale:'en'});
+    browser=await launch();console.log('Orientation browser: '+browser.version()+'; '+execFileSync('ffmpeg',['-version'],{encoding:'utf8'}).split('\n')[0]);const page=await browser.newPage({viewport:{width:1280,height:830},reducedMotion:'reduce',locale:'en'});
     page.on('dialog',d=>d.accept());const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(15000);
-    await page.goto(app);
+    page.on('console',msg=>{if(msg.type()==='error'||msg.type()==='warning')console.error('browser console:',msg.text())});
+    await page.goto(app);await startup(page);
     for(const [id,matrix,labels] of cases){
       const swapped=!matrix[0],x=id==='mirror-x'?160:0;
       const file=tagged(wide,id,matrix,x);
@@ -98,7 +121,7 @@ async function main(){
     await ready(page,tagged(stored,'faces-upright-by-metadata',[0,1,-1,0]));
     assert.equal(await page.locator('#maskAuto').textContent(),auto,'upright rotated inference matches reference');
     console.log('PASS upright and physically rotated + tagged face fixture: '+auto);
-    await page.reload();await page.locator('#file').setInputFiles(tagged(wide,'unsupported-shear',[1,0,0.25,1]));
+    await page.reload();await startup(page);await page.locator('#file').setInputFiles(tagged(wide,'unsupported-shear',[1,0,0.25,1]));
     await page.waitForFunction(()=>/向き|orientation/i.test(document.querySelector('#compat').textContent));
     for(const id of ['analyze','redetectFrame','quickManual','export'])assert.equal(await page.locator('#'+id).isDisabled(),true);
     assert.deepEqual(errors,[]);console.log('PASS unsupported shear blocks detection, masks and export');

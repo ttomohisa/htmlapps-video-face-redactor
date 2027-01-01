@@ -8,6 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const launch = require('./launch-media-browser.cjs');
+const {waitForAppReady, waitForExportReady} = require('./media-test-readiness.cjs');
 
 function boxes(b,start=0,end=b.length){
   const result=[];
@@ -74,10 +75,11 @@ async function main(){
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     async function open(name,blocked=false){
       await page.goto(pathToFileURL(path.resolve(process.env.APP_SOURCE||'dist/index.html')).href);
+      await waitForAppReady(page);
       if(await page.locator('html').getAttribute('lang')!=='en')await page.locator('#lang').click();
       await page.locator('#file').setInputFiles(file(name));
       if(blocked)await page.getByText(/masks cannot be matched to the original frame times/).waitFor();
-      else await page.waitForFunction(()=>!document.querySelector('#export').disabled,null,{timeout:90000});
+      else await waitForExportReady(page,name,90000);
     }
     async function save(name){
       await page.locator('#settingsNav [aria-controls="exportSection"]').click();
@@ -139,6 +141,7 @@ async function main(){
       console.log(name+': hidden or gain-modified audio was not copied.');
     }
     await page.goto(pathToFileURL(path.resolve(process.env.APP_SOURCE||'dist/index.html')).href);
+    await waitForAppReady(page);
     if(await page.locator('html').getAttribute('lang')!=='en')await page.locator('#lang').click();
     await page.locator('#file').setInputFiles(file('disabled-video.mp4'));
     await page.waitForFunction(()=>document.querySelector('#compat').textContent.includes('visible area cannot be verified')||
