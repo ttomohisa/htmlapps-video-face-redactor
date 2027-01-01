@@ -28,10 +28,20 @@ $mp4dep=$deps.dependencies|Where-Object{$_.name -eq 'mp4box'}|Select-Object -Fir
 if(-not $mp4dep){throw 'mp4box dependency is missing'}
 New-Item -ItemType Directory -Force -Path $VendorDir|Out-Null
 foreach($depFile in $mp4dep.files){
+  if([string]$depFile.sha256 -cnotmatch '^[a-f0-9]{64}$'){throw "Missing or invalid pinned SHA-256 for $($depFile.file)"}
   $local=Join-Path $VendorDir ([string]$depFile.file)
-  if($RefreshDependencies -or -not(Test-Path $local)){
+  if($RefreshDependencies -or -not(Test-Path -LiteralPath $local)){
     Write-Host "Downloading $($depFile.file) (MP4Box.js $($mp4dep.version))..." -ForegroundColor Cyan
-    try{[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;$wc=New-Object Net.WebClient;try{$wc.DownloadFile([string]$depFile.url,$local)}finally{$wc.Dispose()}}catch{throw "Could not download $($depFile.url). Save it manually as $local. $($_.Exception.Message)"}
+    # Keep a good offline cache if refresh fails. Never cache unverified bytes.
+    $tmp=$local+'.'+[Guid]::NewGuid().ToString('N')+'.tmp'
+    try{
+      [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
+      $wc=New-Object Net.WebClient
+      try{$wc.DownloadFile([string]$depFile.url,$tmp)}finally{$wc.Dispose()}
+      if((Get-Sha256Hex $tmp) -cne [string]$depFile.sha256){throw "Downloaded file does not match pinned SHA-256"}
+      [IO.File]::Copy($tmp,$local,$true)
+    }catch{throw "Could not refresh $($depFile.url): $($_.Exception.Message)"}
+    finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Force}}
   }
 }
 $specified=-not[string]::IsNullOrWhiteSpace($OutputPath)
@@ -61,14 +71,29 @@ $buildInfo=@{
 }
 foreach($key in $buildInfo.Keys){if(-not $html.Contains($key)){throw "Build info placeholder missing: $key"};$html=$html.Replace($key,[string]$buildInfo[$key])}
 
+$manifestFiles=@()
 foreach($depFile in $mp4dep.files){
   $local=Join-Path $VendorDir ([string]$depFile.file)
   $placeholder=[string]$depFile.placeholder
   if(-not $html.Contains($placeholder)){throw "Dependency placeholder missing: $placeholder"}
   $rawBytes=[IO.File]::ReadAllBytes($local)
+  $digest=Get-Sha256HexFromBytes $rawBytes
+  if($digest -cne [string]$depFile.sha256){throw "SHA-256 mismatch in $local. Run build-standalone.ps1 -RefreshDependencies to restore the pinned file."}
   $gzipBytes=Compress-GzipBytes $rawBytes
-  $payload=[Convert]::ToBase64String($gzipBytes)
-  $html=$html.Replace($placeholder,$payload)
+  $html=$html.Replace($placeholder,[Convert]::ToBase64String($gzipBytes))
+  # Describe the same verified buffers embedded in the HTML, not a second cache read.
+  $manifestFiles += [pscustomobject]@{
+    file=[string]$depFile.file
+    source=[string]$depFile.url
+    sha256=$digest
+    bytes=$rawBytes.Length
+    embedded=[pscustomobject]@{
+      compression='gzip'
+      bytes=$gzipBytes.Length
+      sha256=(Get-Sha256HexFromBytes $gzipBytes)
+      encoding='base64'
+    }
+  }
 }
 $required=@('Video Face Redactor','connect-src ''none''','ORT_JS_GZIP','ORT_WASM_GZIP','YUNET_GZIP','VideoDecoder','VideoEncoder','MP4Box.createFile()','MP4BOX_MAIN_GZIP_B64','gunzipTextB64','emoji')
 foreach($item in $required){if(-not $html.Contains($item)){throw "Required content missing: $item"}}
@@ -79,25 +104,6 @@ if($html -match '<script[^>]+src=["'']https?://'){throw 'Runtime external script
 # Keep a convenient expanded root-level copy for local use and GitHub releases.
 $RootHtml = Join-Path $Root 'video-face-redactor.html'
 [IO.File]::WriteAllText($RootHtml,$html,(New-Object Text.UTF8Encoding($false)))
-# Record exact dependency bytes used for this build.
-$manifestFiles=@()
-foreach($depFile in $mp4dep.files){
-  $local=Join-Path $VendorDir ([string]$depFile.file)
-  $rawBytes=[IO.File]::ReadAllBytes($local)
-  $gzipBytes=Compress-GzipBytes $rawBytes
-  $manifestFiles += [pscustomobject]@{
-    file=[string]$depFile.file
-    source=[string]$depFile.url
-    sha256=(Get-Sha256Hex $local)
-    bytes=$rawBytes.Length
-    embedded=[pscustomobject]@{
-      compression='gzip'
-      bytes=$gzipBytes.Length
-      sha256=(Get-Sha256HexFromBytes $gzipBytes)
-      encoding='base64'
-    }
-  }
-}
 $manifest=[pscustomobject]@{
   generatedAt=$buildGeneratedAt.ToString('o')
   app=[pscustomobject]@{name=[string]$app.name;version=[string]$app.version}

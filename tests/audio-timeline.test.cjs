@@ -18,7 +18,7 @@ function production(name, optional = false) {
 }
 const edit = (segment_duration, media_time = 1024) => ({ segment_duration, media_time, media_rate_integer: 1, media_rate_fraction: 0 });
 function inputFixture() {
-  return { audioSourceTimelineOk: true, info: { timescale: 1000 }, supported: true, h264: true, decoderOk: true, encoderOk: true,
+  return { audioSourcePresentationOk:true,audioSourceTimelineOk: true, info: { timescale: 1000 }, supported: true, h264: true, decoderOk: true, encoderOk: true,
     audioTrack: { codec: 'mp4a.40.2', timescale: 48000, duration: 145024, movie_timescale: 1000, edits: [edit(3000)], audio: { channel_count: 1, sample_rate: 48000, sample_size: 16 } },
     audioSampleEntry: { type: 'mp4a', esds: {} },
     audioSamples: Array.from({ length: 142 }, (_, i) => ({ dts: i * 1024, cts: i * 1024, timescale: 48000, duration: i === 141 ? 640 : 1024, data: new Uint8Array([i % 256]), is_sync: true })),
@@ -30,19 +30,25 @@ function harness(input = inputFixture(), MP4Box) {
   const context = { input, MP4Box, lang: 'en', browserCaps: { api: true }, window: { VideoDecoder: {} }, $: id => elements[id] };
   vm.createContext(context);
   vm.runInContext(['tr', 'audioCanCopy', 'cloneDescriptionBox', 'finalizeMovieDurations', 'updateCompatWarnings'].map(n => production(n)).join('\n') + '\n' +
-    ['audioCopyPlan', 'audioTimelineSpan', 'audioEditNear', 'refreshAudioSupport', 'addCopiedAudioTrack', 'certifyVideoClock',
+    ['audioCopyPlan', 'audioCopySamples', 'audioTimelineSpan', 'audioEditNear', 'refreshAudioSupport', 'addCopiedAudioTrack', 'certifyVideoClock',
       'videoSampleTime', 'videoStartTicks'].map(n => production(n, true)).join('\n'), context);
   return { context, elements, run: code => vm.runInContext(code, context) };
 }
 test('full-tail priming, identity, absent edits and optional leading silence remain copyable', () => {
-  for (const head of [0, 512, 1024, 2048]) {
-    const input = inputFixture(); input.audioTrack.edits = [edit(Math.round((145024 - head) / 48), head)];
+  for (const head of [0, 1024]) {
+    const input = inputFixture(); input.audioTrack.edits = [edit(Math.ceil((145024 - head) / 48), head)];
     assert.equal(harness(input).run('audioCanCopy()'), true, `head=${head}`);
     input.audioTrack.edits.unshift(edit(250, -1)); assert.equal(harness(input).run('audioCanCopy()'), true);
   }
   const input = inputFixture(); delete input.audioTrack.edits; assert.equal(harness(input).run('audioCanCopy()'), true);
 });
 const unsafe = {
+  'half-packet head trim': i => i.audioTrack.edits = [edit(3011,512)],
+  'two-packet head trim': i => i.audioTrack.edits = [edit(2979,2048)],
+  'whole seconds hidden before a valid full tail': i => i.audioTrack.edits = [edit(1022,96000)],
+  'unverified partial final packet in the edit': i => i.audioTrack.edits = [edit(2999,1024)],
+  '1024 ticks in a mismatched audio clock': i => i.audioTrack.audio.sample_rate = 44100,
+  '1024 ticks in a different AAC profile': i => i.audioTrack.codec = 'mp4a.40.5',
   'one-second shortened tail': i => i.audioTrack.edits[0].segment_duration = 2000,
   'tail exceeds one-tick quantization tolerance': i => i.audioTrack.edits[0].segment_duration = 2998,
   'overlong edit': i => i.audioTrack.edits[0].segment_duration = 4000,
@@ -56,6 +62,7 @@ const unsafe = {
   'out-of-range media time': i => i.audioTrack.edits[0].media_time = 145024,
   'noninteger edit': i => i.audioTrack.edits[0].segment_duration = 2999.5,
   'unsafe integer': i => i.audioTrack.edits[0].segment_duration = Number.MAX_SAFE_INTEGER + 1,
+  'multiple source audio tracks': i => i.info.audioTracks=[i.audioTrack,{...i.audioTrack,id:3}],
   'unknown audio duration': i => delete i.audioTrack.duration,
   'zero duration': i => i.audioTrack.duration = 0,
   'unknown movie timescale': i => { delete i.audioTrack.movie_timescale; delete i.info.timescale; },
@@ -78,6 +85,15 @@ const unsafe = {
 };
 for (const [label, change] of Object.entries(unsafe)) test(`unsafe ${label} disables AAC copying`, () => {
   const input = inputFixture(); change(input); assert.equal(harness(input).run('audioCanCopy()'), false);
+});
+test('coarse movie ticks never conceal an entire video frame or any tail of a copied soundtrack', () => {
+  const input=inputFixture(), h=harness(input);
+  input.audioTrack.movie_timescale=1;
+  input.audioTrack.edits=[edit(2,1024)]; // Raw audio after the first AAC packet: 3 s, edited: 2 s.
+  assert.equal(h.run('audioCopyPlan().reason'),'trim');
+  input.videoTrack.movie_timescale=1;
+  input.videoTrack.edits=[edit(2,0)]; // One movie tick shorter, but many video frames hidden.
+  assert.equal(h.run('videoStartTicks(input.videoTrack,input.videoSamples,1)'),null);
 });
 test('a reordered video whose single edit starts at its first PTS is compatible', () => {
   const input = inputFixture(); for (const s of input.videoSamples) s.cts += 6000;
@@ -122,6 +138,7 @@ test('mp4a requires an AAC object type, including when MP3 has a valid timeline 
     assert.equal(input.audioWarning, 'format');
     assert.match(h.elements.compat.textContent, /silent/);
   }
+  delete input.audioTrack.edits;
   for (const codec of ['mp4a.40.2','mp4a.40.5','mp4a.40.29','mp4a.67']) {
     input.audioTrack.codec = codec;
     assert.equal(h.run('audioCanCopy()'), true, codec);
@@ -131,7 +148,7 @@ test('audio timeline refusal is visible, unchecked and disabled; later supported
   const input = inputFixture(); input.audioTrack.edits[0].segment_duration = 2000; const h = harness(input);
   h.run('refreshAudioSupport(); updateCompatWarnings()');
   assert.equal(h.context.input.audioOk, false); assert.equal(h.elements.keepAudio.checked, false); assert.equal(h.elements.keepAudio.disabled, true);
-  assert.match(h.elements.compat.textContent, /timeline.*silent/i);
+  assert.match(h.elements.compat.textContent, /silent.*trimmed audio/i);
   h.context.input = inputFixture(); h.run('refreshAudioSupport(); updateCompatWarnings()');
   assert.equal(h.elements.keepAudio.disabled, false); assert.equal(h.elements.keepAudio.checked, true); assert.equal(h.elements.compat.textContent, '');
   h.elements.keepAudio.checked = false; h.run('refreshAudioSupport()'); assert.equal(h.elements.keepAudio.checked, false, 'preserve chosen silent export');
@@ -168,18 +185,20 @@ function parse(MP4Box, bytes) {
   const buffer = Uint8Array.from(bytes).buffer; buffer.fileStart = 0; file.appendBuffer(buffer); file.flush();
   assert.ok(info); return { file, info, samples };
 }
-test('pinned MP4Box mux preserves priming edit, source packet bytes/times and media versus presentation duration', async () => {
+test('pinned MP4Box mux physically removes the priming packet, rebasing only retained AAC and its edit', async () => {
   const MP4Box = await mp4box(), original = parse(MP4Box, fs.readFileSync(path.join(__dirname, 'fixtures/synthetic-aac-priming.m4a')));
   const input = inputFixture(); input.audioTrack = original.info.audioTracks[0]; input.audioSampleEntry = original.file.getTrackById(input.audioTrack.id).mdia.minf.stbl.stsd.entries[0]; input.audioSamples = original.samples;
   const editsBefore = JSON.stringify(input.audioTrack.edits), h = harness(input, MP4Box), out = MP4Box.createFile(); out.init({ timescale: 1000000 }); out.discardMdatData = false;
   h.context.out = out; const aId = h.run('addCopiedAudioTrack(out)'); assert.ok(aId);
-  for (const a of input.audioSamples) out.addSample(aId, new Uint8Array(a.data), { dts: a.dts, cts: a.cts, duration: a.duration, is_sync: a.is_sync });
+  for (const a of h.run('audioCopySamples(audioCopyPlan())')) out.addSample(aId, new Uint8Array(a.data), { dts: a.dts, cts: a.cts, duration: a.duration, is_sync: a.is_sync });
   h.run('finalizeMovieDurations(out)'); const restored = parse(MP4Box, new Uint8Array(out.getBuffer().buffer)), track = restored.file.moov.traks[0];
-  assert.equal(track.mdia.mdhd.duration, 7168); assert.equal(track.tkhd.duration, 128000); assert.equal(restored.file.moov.mvhd.duration, 128000);
-  assert.deepEqual(track.edts.elst.entries, [edit(128000)]); assert.equal(JSON.stringify(input.audioTrack.edits), editsBefore);
+  assert.equal(restored.info.audioTracks[0].audio.sample_rate, 48000);
+  assert.equal(restored.file.moov.mvhd.volume,1);
+  assert.equal(track.mdia.mdhd.duration, 6144); assert.equal(track.tkhd.duration, 128000); assert.equal(restored.file.moov.mvhd.duration, 128000);
+  assert.deepEqual(track.edts.elst.entries, [edit(128000,0)]); assert.equal(JSON.stringify(input.audioTrack.edits), editsBefore);
   assert.notEqual(out.moov.traks[0].edts.elst.entries[0], input.audioTrack.edits[0]);
   const packets = samples => samples.map(s => ({ dts: s.dts, cts: s.cts, duration: s.duration, bytes: Buffer.from(s.data).toString('hex') }));
-  assert.deepEqual(packets(restored.samples), packets(input.audioSamples));
+  assert.deepEqual(packets(restored.samples), packets(input.audioSamples.slice(1).map(s => ({...s,dts:s.dts-1024,cts:s.cts-1024}))));
 });
 test('finalization keeps raw mdhd and uses edit presentation duration for tkhd and movie maximum', async () => {
   const MP4Box = await mp4box(), h = harness(undefined, MP4Box), out = MP4Box.createFile(); out.init({ timescale: 1000000 });
@@ -189,18 +208,17 @@ test('finalization keeps raw mdhd and uses edit presentation duration for tkhd a
   h.context.out = out; h.run('finalizeMovieDurations(out)');
   assert.equal(out.getTrackById(a).mdia.mdhd.duration, 145024); assert.equal(out.getTrackById(a).tkhd.duration, 3250000); assert.equal(out.moov.mvhd.duration, 3500000);
 });
-test('edit conversion rounds cumulative movie boundaries and preserves signed 64-bit media times', async () => {
+test('very long heads cannot leave recoverable packets in an exported audio track', async () => {
   const MP4Box = await mp4box(), input = inputFixture(); input.audioTrack.movie_timescale = 3; input.audioTrack.timescale = 3; input.audioTrack.duration = 2147483653;
   input.audioSamples = [{ dts: 0, cts: 0, duration: 2147483653, timescale: 3, data: new Uint8Array([1]) }];
-  input.audioTrack.edits = [edit(1, -1), edit(5, 2147483648)]; const h = harness(input, MP4Box), out = MP4Box.createFile(); out.init({ timescale: 1000000 }); h.context.out = out;
-  const id = h.run('addCopiedAudioTrack(out)'); const elst = out.getTrackById(id).edts.elst;
-  assert.equal(elst.version, 1); assert.deepEqual(Array.from(elst.entries, e => e.segment_duration), [333333, 1666667]);
-  const stream = new MP4Box.DataStream(); elst.write(stream); const read = new MP4Box.DataStream(stream.buffer); read.seek(8); const parsed = new MP4Box.BoxParser.box.elst(); parsed.parse(read);
-  assert.equal(parsed.version, 1); assert.equal(parsed.entries[1].media_time, 2147483648);
+  input.audioTrack.edits = [edit(1, -1), edit(5, 2147483648)]; const h=harness(input,MP4Box);
+  assert.equal(h.run('audioCopyPlan().reason'),'trim');
+  assert.throws(()=>h.run('audioCopySamples(audioCopyPlan())'), /cannot be copied safely/);
 });
 test('production load and export wire the guarded audio path', () => {
   assert.match(production('loadFile'), /refreshAudioSupport\(\)/);
-  assert.match(production('exportVideo'), /addCopiedAudioTrack\(out\)/);
+  assert.match(production('exportVideo'), /addCopiedAudioTrack\(out,audioPlan\)/);
+  assert.match(production('exportVideo'), /audioCopySamples\(audioPlan\)/);
   assert.doesNotMatch(production('exportVideo'), /if\(!aId\)copyAudio=false/);
 });
 test('ordinary silent/no-AAC paths remain explicit and localized', () => {
@@ -226,7 +244,7 @@ test('copy creation rejects unsafe timelines and track creation failure instead 
 test('absent/identity edits retain samples without synthesizing a priming shift', async () => {
   const MP4Box = await mp4box();
   for (const identity of [false, true]) {
-    const input = inputFixture(); input.audioTrack.edits = identity ? [edit(Math.round(145024 / 48), 0)] : [];
+    const input = inputFixture(); input.audioTrack.edits = identity ? [edit(Math.ceil(145024 / 48), 0)] : [];
     const h = harness(input, MP4Box), out = MP4Box.createFile(); out.init({ timescale: 1000000 }); h.context.out = out;
     const id = h.run('addCopiedAudioTrack(out)'), track = out.getTrackById(id);
     if (identity) assert.equal(track.edts.elst.entries[0].media_time, 0);
@@ -243,12 +261,17 @@ test('a presentation edit exceeding unsigned 32-bit movie duration uses version 
 // This boundary regression serializes actual fragments, then runs the production
 // parseMp4 callback chain with pinned MP4Box. No decoder runs; the video payload is
 // an opaque synthetic sample used only to satisfy the container's video track.
-async function fragmentedFixture(MP4Box, { secondDts = 1024, durationSource = 'trun', omitTfdt = false, offset = 0, grouped = false, videoSecondDts = 64000, videoClock = null, videoScale = 1000000, videoEdits, videoOrigin = 0 } = {}) {
+async function fragmentedFixture(MP4Box, { secondDts = 1024, durationSource = 'trun', omitTfdt = false, offset = 0, grouped = false, videoSecondDts = 64000, videoClock = null, videoScale = 1000000, videoEdits, videoOrigin = 0, multiVideo = false } = {}) {
   const original = parse(MP4Box, fs.readFileSync(path.join(__dirname, 'fixtures/synthetic-aac-priming.m4a')));
   const entry = original.file.moov.traks[0].mdia.minf.stbl.stsd.entries[0];
   const file = MP4Box.createFile(); file.discardMdatData = false;
+  file.init({timescale:1000000}); file.moov.mvhd.volume=1;
   const vId = file.addTrack({ type: 'avc1', hdlr: 'vide', timescale: videoScale, width: 320, height: 180 });
-  const aId = file.addTrack({ type: 'mp4a', hdlr: 'soun', timescale: 48000, description: entry.esds, channel_count: 1, samplerate: 48000 * 65536 });
+  if(multiVideo){
+    const other=file.addTrack({type:'avc1',hdlr:'vide',timescale:videoScale,width:320,height:180});
+    file.addSample(other,new Uint8Array([0,0,0,1,9]),{dts:0,cts:0,duration:128000,is_sync:true});
+  }
+  const aId = file.addTrack({ type: 'mp4a', hdlr: 'soun', timescale: 48000, description: entry.esds, channel_count: 1, samplerate: 48000 });
   videoClock ||= [{ dts: 0, cts: 0, duration: 64000 }, { dts: videoSecondDts, cts: videoSecondDts, duration: 64000 }];
   for (const s of videoClock) file.addSample(vId, new Uint8Array([0, 0, 0, 1, 9]), { ...s, is_sync: true });
   if (videoEdits) file.getTrackById(vId).addBox(new MP4Box.BoxParser.box.edts()).addBox(new MP4Box.BoxParser.box.elst()).entries = videoEdits;
@@ -288,8 +311,8 @@ async function fragmentedFixture(MP4Box, { secondDts = 1024, durationSource = 't
 async function parseThroughProduction(MP4Box, bytes) {
   const h = harness(undefined, MP4Box);
   Object.assign(h.context, { Uint8Array, setTimeout, video: { videoWidth: 320, videoHeight: 180 },
-    probeDecoderCodec: async codec => codec, rotationFromTrackMatrix: () => 0 });
-  vm.runInContext(production('parseMp4') + '\n' + production('serializeBoxPayload') + '\n' + ['sourceTimelineMatches', 'sourceTimelineRecords', 'restoreVideoTimeline'].map(n => production(n, true)).join('\n'), h.context);
+    probeDecoderCodec: async codec => codec });
+  vm.runInContext(production('parseMp4') + '\n' + production('serializeBoxPayload') + '\n' + ['sourceTimelineMatches', 'sourceTimelineRecords', 'restoreVideoTimeline', 'safePresentationHeader', 'trackGeometry', 'fullFrameSampleEntry'].map(n => production(n, true)).join('\n'), h.context);
   h.context.fileToParse = new Blob([bytes]);
   h.context.input = await h.run('parseMp4(fileToParse)');
   return h;
@@ -311,6 +334,44 @@ test('trimmed, disjoint and rate-changing video edits cannot expose stored foota
     assert.match(h.elements.compat.textContent, /再エンコード/);
   }
 });
+test('multiple video tracks cannot ambiguously select a different track for review and export', async () => {
+  const mp4=await mp4box(),h=await parseThroughProduction(mp4,await fragmentedFixture(mp4,{multiVideo:true}));
+  assert.equal(h.context.input.info.videoTracks.length,2);
+  assert.equal(h.context.input.supported,false);
+  assert.equal(h.context.input.unsupportedTimeline,true);
+});
+test('disabled/not-in-movie video tracks and disabled or gain-modified audio never authorize remuxing', async () => {
+  const mp4=await mp4box(),source=await fragmentedFixture(mp4),parsed=parse(mp4,source);
+  const audioHeader=parsed.file.getTrackById(parsed.info.audioTracks[0].id).tkhd;
+  const videoHeader=parsed.file.getTrackById(parsed.info.videoTracks[0].id).tkhd;
+  const movieHeader=parsed.file.moov.mvhd;
+  const edits=[
+    [videoHeader.start+11,2,true],
+    [videoHeader.start+11,1,true],
+    [audioHeader.start+11,2,false],
+    [audioHeader.start+11,1,false],
+  ];
+  // tkhd FullBox flags occupy bytes 9..11; the low byte is 11.
+  for(const [offset,value,isVideo] of edits){
+    const b=source.slice(); b[offset]=value;
+    const h=await parseThroughProduction(mp4,b);
+    assert.equal(h.context.input.supported,!isVideo);
+    assert.equal(h.run('audioCanCopy()'),false);
+  }
+  for(const header of [audioHeader,movieHeader]){
+    // MP4Box truncates fractional 8.8 volume; use the real serialized bytes.
+    const pos=header.start+8+(header.type==='tkhd'?36:24);
+    for(const raw of [0,128,257,512]){
+      const b=source.slice(); new DataView(b.buffer).setUint16(pos,raw);
+      const h=await parseThroughProduction(mp4,b);
+      assert.equal(h.context.input.supported,true);
+      assert.equal(h.run('audioCopyPlan().reason'),'presentation');
+      h.run('refreshAudioSupport();updateCompatWarnings()');
+      assert.equal(h.elements.keepAudio.disabled,true);
+      assert.match(h.elements.compat.textContent,/disabled or gain-modified audio/);
+    }
+  }
+});
 test('incomplete MP4 boxes reject instead of leaving the file picker busy', async () => {
   await assert.rejects(parseThroughProduction(await mp4box(), new Uint8Array([0,0,0,16,102,116,121,112])), /metadata/);
 });
@@ -330,12 +391,12 @@ for (const durationSource of ['trun', 'tfhd', 'trex']) test(`serialized contiguo
   assert.equal(h.run('audioCanCopy()'), true);
   const out = MP4Box.createFile(); out.init({ timescale: 1000000 }); out.discardMdatData = false; h.context.out = out;
   const id = h.run('addCopiedAudioTrack(out)');
-  for (const s of h.context.input.audioSamples) out.addSample(id, new Uint8Array(s.data), { dts: s.dts, cts: s.cts, duration: s.duration, is_sync: s.is_sync });
+  for (const s of h.run('audioCopySamples(audioCopyPlan())')) out.addSample(id, new Uint8Array(s.data), { dts: s.dts, cts: s.cts, duration: s.duration, is_sync: s.is_sync });
   h.run('finalizeMovieDurations(out)'); const copied = parse(MP4Box, new Uint8Array(out.getBuffer().buffer));
-  assert.deepEqual(rawAudioDts(copied), rawAudioDts(parsed));
-  assert.deepEqual(copied.samples.map(s => Buffer.from(s.data)), parsed.samples.filter(s => s.track_id === parsed.info.audioTracks[0].id).map(s => Buffer.from(s.data)));
-  assert.equal(copied.file.moov.traks[0].mdia.mdhd.duration, 7168); assert.equal(copied.file.moov.traks[0].tkhd.duration, 128000);
-  assert.deepEqual(copied.file.moov.traks[0].edts.elst.entries, [edit(128000)]);
+  assert.deepEqual(rawAudioDts(copied), rawAudioDts(parsed).slice(1).map(t=>t-1024));
+  assert.deepEqual(copied.samples.map(s => Buffer.from(s.data)), parsed.samples.filter(s => s.track_id === parsed.info.audioTracks[0].id).slice(1).map(s => Buffer.from(s.data)));
+  assert.equal(copied.file.moov.traks[0].mdia.mdhd.duration, 6144); assert.equal(copied.file.moov.traks[0].tkhd.duration, 128000);
+  assert.deepEqual(copied.file.moov.traks[0].edts.elst.entries, [edit(128000,0)]);
 });
 test('serialized AAC fragments lacking explicit tfdt are conservatively disabled', async () => {
   const MP4Box = await mp4box(), bytes = await fragmentedFixture(MP4Box, { omitTfdt: true }), h = await parseThroughProduction(MP4Box, bytes);
@@ -370,7 +431,8 @@ for (const videoSecondDts of [64512, 63488, 64001]) test(`serialized video tfdt 
   assert.equal(parsed.samples.filter(s => s.track_id === videoId)[1].dts, 64000, 'extraction hides the video boundary difference');
   const h = await parseThroughProduction(MP4Box, bytes);
   assert.equal(h.run('audioCanCopy()'), false, 'audio eligibility must also verify the source video timeline');
-  h.run('refreshAudioSupport(); updateCompatWarnings()'); assert.equal(h.elements.keepAudio.disabled, true); assert.match(h.elements.compat.textContent, /timeline.*silent/i);
+  h.run('refreshAudioSupport(); updateCompatWarnings()'); assert.equal(h.elements.keepAudio.disabled, true); assert.match(h.elements.compat.textContent, /original frame times/);
+  assert.equal(h.context.input.supported,false); assert.equal(h.context.input.unsupportedTimeline,true);
   assert.equal(h.context.input.videoSamples[1].dts, 64000, 'eligibility checking does not rewrite any video/mask timestamps');
 });
 
@@ -407,13 +469,13 @@ for (const rate of canonicalRates) for (const count of [2, 3, 5, 90]) test(`cano
     const id = out.addTrack({ type: 'avc1', hdlr: 'vide', timescale: 1000000, width: 320, height: 180 });
     current.context.out = out; const audioId = current.run('addCopiedAudioTrack(out)');
     for (const c of chunks) out.addSample(id, new Uint8Array(c.data), { dts: c.timestamp, cts: c.timestamp, duration: c.duration, is_sync: true });
-    for (const a of current.context.input.audioSamples) out.addSample(audioId, new Uint8Array(a.data), { dts: a.dts, cts: a.cts, duration: a.duration, is_sync: a.is_sync });
+    for (const a of current.run('audioCopySamples(audioCopyPlan())')) out.addSample(audioId, new Uint8Array(a.data), { dts: a.dts, cts: a.cts, duration: a.duration, is_sync: a.is_sync });
     current.run('finalizeMovieDurations(out)'); const muxed = new Uint8Array(out.getBuffer().buffer), parsed = parse(MP4Box, muxed);
     assert.deepEqual(rawVideoClock(parsed), clock);
     assert.equal(parsed.file.getTrackById(id).mdia.mdhd.duration, sum);
     assert.equal(parsed.file.getTrackById(id).tkhd.duration, end, 'presentation header uses actual retained end, not duration sum');
     assert.equal(parsed.file.moov.mvhd.duration, Math.max(end, 128000));
-    assert.deepEqual(parsed.samples.filter(s => s.track_id === audioId).map(s => Buffer.from(s.data)), original.samples.filter(s => s.track_id === original.info.audioTracks[0].id).map(s => Buffer.from(s.data)));
+    assert.deepEqual(parsed.samples.filter(s => s.track_id === audioId).map(s => Buffer.from(s.data)), original.samples.filter(s => s.track_id === original.info.audioTracks[0].id).slice(1).map(s => Buffer.from(s.data)));
     current = await parseThroughProduction(MP4Box, muxed); assert.equal(current.run('audioCanCopy()'), true);
   }
 });
@@ -444,7 +506,9 @@ test('every serialized point and tail perturbation of the native90-frame grid re
     assert.equal(rawVideoClock(parsed)[index].dts, clock[index].dts, 'mutation survives serialization');
     const h = await parseThroughProduction(MP4Box, bytes);
     assert.equal(h.run('audioCanCopy()'), false, `${mode} at ${index} by ${delta}`);
-    assert.equal(h.context.input.videoClockSpan, null); checked++;
+    assert.equal(h.context.input.videoClockSpan, null);
+    const rawMatches = clock.every((s,i) => s.dts === i*clock[0].duration);
+    if(!rawMatches) assert.equal(h.context.input.supported,false); checked++;
   }
   assert.equal(checked, 712);
 });

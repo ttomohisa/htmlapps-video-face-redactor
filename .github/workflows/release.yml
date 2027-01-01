@@ -7,14 +7,17 @@ on:
 
 # Only trusted default-branch code can create a release.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: video-face-redactor-release
   cancel-in-progress: false
 
 jobs:
-  release:
+  prepare:
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      needed: ${{ steps.existing.outputs.needed }}
     if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
     timeout-minutes: 45
@@ -71,12 +74,48 @@ jobs:
         if: steps.existing.outputs.needed == 'true'
         run: node ./scripts/test-artifacts.cjs
 
-      - name: Create tag and GitHub Release from verified build
+      - name: Stage the verified candidate
         if: steps.existing.outputs.needed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-candidate
+          path: |
+            dist/index.html
+            dist/index.self-extract.html
+            dist/dependency-manifest.json
+            dist/self-extract-manifest.json
+          if-no-files-found: error
+          retention-days: 3
+
+  media:
+    name: Verify exported MP4
+    needs: prepare
+    if: needs.prepare.outputs.needed == 'true'
+    uses: ./.github/workflows/verify-media.yml
+    with:
+      artifact: release-candidate
+
+  publish:
+    needs: [prepare, media]
+    if: needs.prepare.outputs.needed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download the exact files that passed the media gate
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release-candidate
+          path: dist
+      - name: Create tag and GitHub Release from verified build
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
         run: |
           New-Item -ItemType Directory -Path release -Force | Out-Null
           Copy-Item dist/index.html release/video-face-redactor.html

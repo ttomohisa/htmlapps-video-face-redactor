@@ -5,7 +5,8 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 test('repository checks require audio and Help regressions, including built preview artifacts', () => {
   const script = fs.readFileSync(path.join(root, 'scripts/check-repository.ps1'), 'utf8');
-  for (const name of ['audio-timeline', 'help-dialog', 'regression-gates']) assert.ok(script.includes(`tests/${name}.test.cjs`));
+  assert.match(script, /Get-ChildItem -LiteralPath \(Join-Path \$Root 'tests'\)/);
+  assert.match(script, /& node --test @tests/);
   assert.match(script, /test-artifacts\.cjs['"]\) --without-self-extract/);
 });
 test('full artifact tests precede publication in both full-build workflows', () => {
@@ -87,4 +88,17 @@ test('failed exports close encoder and decoder before re-enabling export actions
   const method = source.slice(start, end);
   assert.match(method, /let encoder=null,decoder=null,exportActive=true;try\{/);
   assert.match(method.replace(/\s/g,''), /finally\{exportActive=false;try\{decoder\?\.close\(\)\}catch\{\}try\{encoder\?\.close\(\)\}catch\{\}busy=false/);
+});
+
+test('published preview and new Releases require a real browser to verify the staged MP4 application', () => {
+  const workflow = name => fs.readFileSync(path.join(root,'.github/workflows',name+'.yml'),'utf8');
+  for (const [name,artifact] of [['preview','pr-preview-site'],['build-standalone','standalone-html'],['release','release-candidate']]) {
+    assert.match(workflow(name), /uses: \.\/\.github\/workflows\/verify-media\.yml/);
+    assert.ok(workflow(name).includes('artifact: '+artifact));
+  }
+  assert.match(workflow('release'), /publish:\s+needs: \[prepare, media\]/);
+  for (const name of ['review-export','orientation','timeline-privacy','review-interactions']) {
+    assert.ok(workflow('verify-media').includes('node scripts/'+name+'.browser.cjs'));
+  }
+  assert.doesNotMatch(workflow('verify-media'), /continue-on-error|contents: write|secrets:/);
 });

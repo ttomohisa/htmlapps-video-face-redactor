@@ -32,3 +32,12 @@ jobs:
             dist/self-extract-manifest.json
             dist/dependency-manifest.json
             video-face-redactor.html
+  media:
+    name: Verify exported MP4
+    # Same-repo PRs run this against the preview artifact. The release workflow
+    # tests the actual release candidate rather than a separate main build.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)
+    needs: verify
+    uses: ./.github/workflows/verify-media.yml
+    with:
+      artifact: standalone-html

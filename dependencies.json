@@ -9,19 +9,22 @@
           "id": "main",
           "file": "mp4box.all.mjs",
           "url": "https://cdn.jsdelivr.net/npm/mp4box@2.4.1/dist/mp4box.all.mjs",
-          "placeholder": "__MP4BOX_MAIN_GZIP_B64__"
+          "placeholder": "__MP4BOX_MAIN_GZIP_B64__",
+          "sha256": "34fa8fd681e8b63998ca9e4c3b477830dd11310c8aaedc37ecb8f49c5452d259"
         },
         {
           "id": "core",
           "file": "styp-9TIZZDLN.mjs",
           "url": "https://cdn.jsdelivr.net/npm/mp4box@2.4.1/dist/styp-9TIZZDLN.mjs",
-          "placeholder": "__MP4BOX_CORE_GZIP_B64__"
+          "placeholder": "__MP4BOX_CORE_GZIP_B64__",
+          "sha256": "ae15acb79233251b72af7f7cc9f47e7f47cadb209206753b7000b502a2391049"
         },
         {
           "id": "runtime",
           "file": "rolldown-runtime-w6R9maHv.mjs",
           "url": "https://cdn.jsdelivr.net/npm/mp4box@2.4.1/dist/rolldown-runtime-w6R9maHv.mjs",
-          "placeholder": "__MP4BOX_RUNTIME_GZIP_B64__"
+          "placeholder": "__MP4BOX_RUNTIME_GZIP_B64__",
+          "sha256": "183552fe973134bce551888434b581d5a2cb695a82d8907e2cd9d2b61e12ce24"
         }
       ]
     }

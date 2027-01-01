@@ -1,6 +1,6 @@
 # PR preview security
 
-For a same-repository pull request targeting `main`, [the preview build](../.github/workflows/preview.yml) runs on a read-only token without Cloudflare credentials or persisted checkout credentials. It builds the regular standalone HTML, runs Chromium checks against the local build, and uploads the static site and layout evidence as separate artifacts.
+For a same-repository pull request targeting `main`, [the preview build](../.github/workflows/preview.yml) runs on a read-only token without Cloudflare credentials or persisted checkout credentials. It builds the regular standalone HTML, runs Chromium checks against the local build, and uploads the static site and layout evidence as separate artifacts. A second read-only [media job](../.github/workflows/verify-media.yml) opens the HTML from that same artifact in an H.264-capable browser and inspects exported files. A failed media check fails the preview build; it does not run with deployment credentials.
 
 [The publishing workflow](../.github/workflows/preview-deploy.yml) uses trusted code from the default branch. It validates the source run, repository, open PR, current head SHA and named artifact before deploying static files. The deployment job uses its own trusted configuration and tooling. It does not run code or npm configuration from the artifact.
 

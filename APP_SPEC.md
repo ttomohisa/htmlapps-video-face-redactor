@@ -15,10 +15,12 @@
 - YuNet + ONNX Runtime Web is reused from Face Redactor.
 - After a supported video loads, YuNet starts automatically. The default is five checks per second. Sampled scans at 1, 2, 5 or 10 checks per second always include the final real frame.
 - **Every frame** runs detection on each decoded frame, including variable-rate footage. Verify the processed count and source presentation timestamps before enabling export. A failed scan preserves manual masks. Each scan reuses its own 640×640 canvas and input tensor for sequential inference.
+- Validate the minimum face size (whole pixels, 4–400) and sensitivity (0.10–0.95 in steps of 0.05) before a full scan or single-frame re-detection can replace existing results. Keep the detection settings fixed for that operation.
 - Detections are associated into face tracks with IoU, center-distance, and size similarity.
 - Boxes between keyframes are linearly interpolated.
 - Masks default to 18% padding to reduce visible-face leakage when tracking shifts slightly.
 - Manual masks can be drawn at the current playhead with a per-mask duration of 1 frame, ±1 / ±3 / ±5 seconds, or the whole video.
+- Dragging can create a cover as small as one display pixel. A click with no area keeps drawing mode active. As a keyboard alternative, enter a rectangle's left, top, width and height in upright video pixels (origin: top left). The same controls adjust a selected manual cover. Cancel does not apply changes.
 - A one-frame manual mask uses a half-open interval from the selected frame to the next frame, compared in the existing decoded integer-microsecond clock. A paused playhead between frame starts targets the frame still on screen. At the end of playback the final frame stays editable.
 - A drag preserves the selected interval. Linear interpolation inserts or updates a position on the decoded microsecond grid. The fixed-position mode freezes the position at the selected time. Dragging a fixed or one-frame mask moves the whole cover. A canceled drag restores the previous positions.
 
@@ -62,12 +64,11 @@
 
 ## Precise frame review
 
-- Face detector preprocessing: 640×640 letterbox preserving source aspect ratio; detections are mapped back after removing padding.
-- MP4 track-header rotation is parsed separately from coded frame dimensions. Automatic detections remain in coded-frame coordinates internally and are transformed to the display orientation for preview/manual editing.
-- Portrait sources stored as landscape coded frames plus 90°/270° rotation metadata are shown using display-oriented dimensions, and export physically renders that display orientation so the saved MP4 does not depend on the original rotation matrix.
+- Use one verified display transform for continuous playback, exact-frame review, detection and export. Recognize the eight orthogonal quarter-turn/reflection orientations, including orientation changes that preserve the dimensions. Dimensions alone do not prove a video is already upright. The selected video track must be enabled and included in movie playback. Reject unsupported or ambiguous geometry before analysis/export: multiple video tracks or sample descriptions, non-square pixels, cropping/offset in a clean aperture, or an unrecognized matrix. A full-frame centered clean aperture and square pixels are supported.
+- Run the detector on the upright image, letterboxed into its 640×640 input. Remove padding and map detected boxes back to coded-frame coordinates for storage. For continuous playback, a local copy normalizes the verified track matrix so the browser does not apply it a second time. Draw the display orientation into export pixels; the output should not depend on an input track matrix. The original file is never rewritten.
 - Frame stepping uses MP4 presentation timestamps and WebCodecs decoding from the preceding keyframe. Only the exact requested timestamp can become a review frame. Older requests release their frames when the user seeks again.
 - For a verified full-length unit-rate edit, subtract the presentation origin in source ticks before microsecond rounding for detection, stepping and export. Audio checks retain the original source clocks.
-- If the edit list cannot be verified as a complete presentation, disable detection and export. A trimmed source may still contain hidden frames. The warning explains how to re-encode the intended interval in another editor.
+- If the edit list or underlying frame timing cannot be verified as a complete presentation, disable detection and export even when audio is absent or switched off. A coarse edit-list timescale must not allow an entire trailing frame outside the visible interval. A trimmed source may still contain hidden frames. The warning explains how to re-encode the intended interval in another editor.
 - Review state: sampled / interpolated / re-detected.
 - Per-frame re-detection: rerun YuNet on the exact decoded frame and update automatic track keyframes.
 
@@ -91,6 +92,7 @@
 ## Video selection
 
 - Select a file in the empty preview, drop a video on the viewer or choose Change video after opening a file. Switching language updates the source summary and compatibility warnings while preserving audio preferences.
+- Ask before discarding review decisions, edits or per-frame re-detection when replacing a valid video. A canceled or failed replacement leaves the current work intact.
 - The header contains only app identity, language, and help actions; export stays in the workflow/card and mobile bottom navigation rather than the header.
 
 ## Standalone size optimization
@@ -108,14 +110,15 @@
 
 ## Audio timeline safety
 
-- Preserve original AAC sample bytes, raw DTS/CTS, media timescale and complete media duration. Do not subtract a presumed 1,024 samples or rewrite fragment packet durations.
-- Support absent/identity edits and one unit-rate media edit that trims only the head and reaches the full media tail, optionally preceded by one empty delay edit. All original AAC packets remain present.
+- Copy the selected AAC payloads without re-encoding. With no edit or a verified full-length identity edit, retain the original sample bytes, media clock and packet durations. A permitted empty delay edit adds silence to the presentation; it does not hide audio samples.
+- For the supported AAC-LC priming case, the unit-rate edit must exclude exactly one complete 1,024-sample leading packet at the native sampling rate and reach the full media tail. Physically omit that packet before muxing. Rebase the remaining DTS/CTS to zero and derive the output media duration from retained samples. Do not preserve excluded payloads under a playback-only edit. Packet removal does not guarantee an identical decoded waveform at the first retained frame; codec priming or padding inside a retained packet is not separately decoded or trimmed. Reject longer or partial head trims rather than guessing which packets contain speech.
+- Before copying, require one audio track, one sample description, and an enabled track included in movie playback. Both the track and movie must have verified unit gain (1.0). A disabled, muted, attenuated or otherwise unsupported track is omitted; copying its raw packets at full volume could reveal sound the author did not intend to share.
 - Reject shortened tails, multiple/disjoint media edits, nonunit rates, malformed/unknown durations or timescales, nonzero first audio DTS, discontinuities and incompatible video presentation timelines. Unsupported audio is unchecked/disabled, with a localized warning that export will be silent.
-- Before enabling audio, validate retained source fragment boxes. Both selected tracks require explicit `tfdt` and resolved `trun` durations/CTS (including `tfhd` / `trex` duration defaults). AAC must match extraction exactly. For video, only the exact canonical-grid restoration described below may repair MP4Box 2.4.1 timestamp normalization; arbitrary gaps/overlaps, missing timing, mixed classic/fragmented tracks and absent source-boundary proof disable audio.
+- Before enabling audio, validate retained source fragment boxes. Both selected tracks require explicit `tfdt` and resolved `trun` durations/CTS (including `tfhd` / `trex` duration defaults). AAC must match extraction exactly. For video, only the exact canonical-grid restoration described below may repair MP4Box 2.4.1 timestamp normalization; if selected video timing cannot be verified, block video processing. Unsupported audio timing alone disables audio, not video.
 - Conservatively require continuous raw audio and otherwise-continuous video samples, with the bounded canonical-grid video exception below. Reordered video remains compatible when its one unit-rate edit starts at the first presented frame and spans the full presentation range; delayed, trimmed or otherwise shifted video timelines disable audio. This does not add general video edit-list support.
-- Compare edit duration against the full remaining media using a maximum tolerance of one source movie tick plus one media tick (container quantization only, never an AAC packet allowance).
-- Rescale only edit segment durations into the output movie clock using cumulative boundaries; preserve each media time in its media clock. Use `elst` version 1 when movie duration exceeds unsigned 32-bit or media time exceeds signed 32-bit range. Keep `mdhd` as raw media duration. Edited `tkhd` is the sum of edit presentation durations; unedited video `tkhd` uses its actual muxed last CTS + stored duration relative to the first DTS. `mvhd` is the maximum track presentation duration.
-- Fragmented MP4 remains the export container. Classic STTS/STSZ sample tables can be empty and `nb_frames` can be unavailable; file verification must read actual fragment sample records. Browser/FFprobe duration reporting can still expose raw fragmented audio duration (for example 3.021333s); FFprobe can also report a nominal last AAC packet duration of 1,024 although the stored final `trun` duration is 640. These reporting differences are not corrected by falsifying media metadata. Verify edit lists, original packet dictionaries including skip metadata, and decoded PCM separately.
+- An audio edit must not end before the last retained sample. A downward-rounded end can hide part of a packet, so reject it rather than allowing a symmetric rounding tolerance.
+- Rescale retained edit durations into the output movie clock using cumulative boundaries. Preserve a supported empty delay; after omitting a priming packet, the first retained sample starts at media time zero. Use `elst` version 1 when movie duration exceeds unsigned 32-bit or media time exceeds signed 32-bit range. Keep `mdhd` as the duration of the audio media actually written. Edited `tkhd` is the sum of edit presentation durations; unedited video `tkhd` uses its actual muxed last CTS + stored duration relative to the first DTS. `mvhd` is the maximum track presentation duration.
+- Fragmented MP4 remains the export container. Classic STTS/STSZ sample tables can be empty and `nb_frames` can be unavailable; file verification must read actual fragment sample records. A player may report raw fragmented duration or a nominal last-packet duration instead of the stored presentation length. Verify the edit list, retained packet bytes and timestamps separately from what a player reports. For supported priming, the excluded input packet must not be present in the output.
 
 ## Help dismissal
 
@@ -128,9 +131,9 @@
 - Approved frame rates are 24, 25, 30, 50, 60, 24000/1001, 30000/1001 and 60000/1001. Integer arithmetic checks the complete grid; neither local gap tolerance nor fitted rational cadence can authorize restoration. Canonical rounded grids may contain one-tick gaps or overlaps, depending on which direction their constant duration rounds.
 - Create fresh sample records containing the observed raw DTS/CTS. Preserve compressed bytes, frame order/count, per-sample durations, parser source objects and raw media duration. Save the actual presentation span separately: the last retained CTS plus its stored duration. Never substitute idealized frame-count/rate duration; a two-frame 60 fps source can correctly end at 33,334 microseconds.
 - The loaded-video duration summary uses the already-certified presentation span for this class. Other files retain the existing raw-duration fallback; display formatting does not round fractional clips up.
-- Revalidate the canonical span for audio-copy eligibility. Arbitrary timestamp/CTS/origin/duration changes, edits, unsupported scales/rates and noncanonical discontinuities keep the visible silent-export fallback. This is not general retiming, fragment repair or video edit-list support.
+- Revalidate the canonical span for audio-copy eligibility. An uncertified change to fragmented video timing is a video error, not a silent-export fallback. This is not general retiming, fragment repair or video edit-list support.
 - The 90-frame 30 fps own-export case retains final PTS 2,966,667 and end 3,000,000 microseconds, while media duration remains 2,999,970. Reimport must not accumulate timestamp loss. Exact frame review and manual frame intervals use the restored clock; the detector, mask geometry and existing encoder keyframe expression are unchanged.
-- Regression coverage serializes real fragment boxes, executes production parsing/restoration/chunk/mux functions, checks all approved rates including short endpoints and two generations, and rejects timestamp perturbations. Fresh two-generation native WebCodecs export/reimport, masks/frames and exact AAC packet/PCM checks remain separate release gates.
+- Regression coverage serializes real fragment boxes, executes production parsing/restoration/chunk/mux functions, checks all approved rates including short endpoints and two generations, and rejects timestamp perturbations. Fresh two-generation native WebCodecs export/reimport, masks/frames and retained AAC packet checks complement the lower-level timeline tests.
 
 ## Dialog usability
 
@@ -147,7 +150,7 @@
 
 - The builder reads the version from [app.config.json](app.config.json) and embeds the [app license](LICENSE) and [bundled licenses](THIRD_PARTY_NOTICES.md) in both offline editions.
 - [The release workflow](.github/workflows/release.yml) runs on pushes to `main` and manual dispatch on `main`. It skips published versions and halts if an existing tag has no release.
-- After repository, build and artifact checks pass, GitHub CLI creates the version tag at the triggering commit and publishes the two HTML files and two manifests. [GitHub Pages](docs/GITHUB_PAGES.md) has a separate workflow.
+- Before publication, the [media workflow](.github/workflows/verify-media.yml) tests the built standalone in an H.264-capable browser. The publishing job creates the version tag at the triggering commit and publishes the two HTML files and two manifests from the verified build. [GitHub Pages](docs/GITHUB_PAGES.md) has a separate workflow.
 
 ## Offline application information
 
