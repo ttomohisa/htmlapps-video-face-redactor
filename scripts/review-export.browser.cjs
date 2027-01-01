@@ -3,17 +3,17 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { chromium } = require('playwright');
+const launchMediaBrowser = require('./launch-media-browser.cjs');
 
 async function main() {
-  const browser = await chromium.launch(process.env.PLAYWRIGHT_CHANNEL ? {channel: process.env.PLAYWRIGHT_CHANNEL} : {});
+  const browser = await launchMediaBrowser();
   try {
     const context = await browser.newContext({viewport: {width: 390, height: 844}, reducedMotion: 'reduce', locale: 'ja'});
     const page = await context.newPage();
     page.setDefaultTimeout(20000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(pathToFileURL(path.resolve('dist/index.html')).href);
+    await page.goto(pathToFileURL(path.resolve(process.env.APP_SOURCE || 'dist/index.html')).href);
     await page.locator('#viewerOpen').waitFor();
     assert.equal(await page.locator('#open').isVisible(), false, 'one primary file picker before loading');
     await page.setViewportSize({width:1280, height:800});
@@ -158,7 +158,7 @@ async function main() {
         return result;
       };
     });
-    const downloadPromise = page.waitForEvent('download', {timeout: 120000});
+    const downloadPromise = page.waitForEvent('download', {timeout: 300000});
     await page.locator('#export').click();
     const download = await downloadPromise;
     assert.equal(download.suggestedFilename(), 'snapshot.mp4');
@@ -228,7 +228,7 @@ async function main() {
     for (const rgb of await previewCorners()) assert.deepEqual(rgb, [32,35,39]);
     await page.locator('[data-mobile-key="save"]').click();
     assert.equal(await preview.isVisible(), true);
-    const [emoji] = await Promise.all([page.waitForEvent('download', {timeout:120000}), page.locator('#export').click()]);
+    const [emoji] = await Promise.all([page.waitForEvent('download', {timeout:300000}), page.locator('#export').click()]);
     const backdrop = await exportPixels(await fs.readFile(await emoji.path()), corners);
     for (const rgb of backdrop) {
       assert.ok(rgb.every((v,i) => Math.abs(v-[32,35,39][i]) < 10), 'Emoji backdrop pixel '+rgb);

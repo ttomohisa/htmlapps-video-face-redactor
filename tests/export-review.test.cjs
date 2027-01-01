@@ -20,7 +20,7 @@ const names = ['tr', 'fmt', 'clamp', 'iou', 'centerDistance', 'matchScore', 'new
   'videoSampleTime', 'videoEndTime', 'lastVideoFrameTimeUs', 'frameRefs', 'nearestFrameRef', 'frameTimes', 'frameRangeAt', 'manualRangeAt',
   'keyframeBoxAt', 'moveManualMask', 'compactTracks', 'boxAt', 'manualRangeLabel', 'manualAnchorTime', 'setExportEnabled',
   'renderSourceInfo', 'updateCompatWarnings', 'applyManualInterpChange',
-  'analyzeVideo', 'clearReviewFrame', 'currentTime', 'setAnalysisFrameInfo', 'renderTracks', 'applyLang', 'prepareReplacement', 'loadFile', 'applyRedetectionAt',
+  'readDetectionSettings','lockDetectionSettings','addManualBox','finishManualDrag','analyzeVideo', 'clearReviewFrame', 'currentTime', 'setAnalysisFrameInfo', 'renderTracks', 'applyLang', 'prepareReplacement', 'loadFile', 'applyRedetectionAt',
   'reviewTarget', 'setTrackEnabled', 'canReview', 'updateReviewAvailability', 'updateReviewButtons', 'renderReviewActions', 'markReviewed',
   'resetReviewHistory', 'removeTracks', 'undoDelete', 'refreshMaskStyle', 'renderExportResult', 'releasePreview', 'clearExportResult',
   'previewExport', 'bindPlaybackRate', 'decodeExactReviewFrame', 'exportVideo'];
@@ -34,11 +34,12 @@ function harness({ initialDone = true, failure = null, encoderOk = true, busy = 
     if (!elements.has(id)) {
       let text = '';
       const classes = new Set();
-      elements.set(id, { disabled: false, style: {}, dataset: {}, value: id === 'detectFps' ? '5' : '', innerHTML: '',
+      elements.set(id, { disabled: false, style: {}, dataset: {}, value: ({detectFps:'5',score:'.50',minFace:'24'})[id] ?? '', innerHTML: '',
         get textContent() { return text; }, set textContent(value) { calls.writes++; text = value; },
         classList: { remove(name) { classes.delete(name); }, add(name) { classes.add(name); },
           toggle(name, on) { if (on) classes.add(name); else classes.delete(name); }, contains(name) { return classes.has(name); } },
-        setAttribute() {}, focus() {}, scrollIntoView() {},
+        get valueAsNumber() {return this.value === '' ? NaN : Number(this.value);},
+        checkValidity() {return this.valid !== false;}, reportValidity() {}, setAttribute() {}, focus() {}, scrollIntoView() {},
         querySelector() { return null; },
         querySelectorAll(selector) {
           const attribute = selector.slice(1, -1);
@@ -60,14 +61,14 @@ function harness({ initialDone = true, failure = null, encoderOk = true, busy = 
     async flush() { if (behavior.failure === 'flush') throw Error('synthetic decoder flush failure'); }
     close() {}
   }
-  const sandbox = { lang: 'en', busy, analysisDone: initialDone, pendingAutoAnalyze: false,
+  const sandbox = { lang:'en', busy, rechecking:false, reviewEdited:false,selectSettingsPanel() {}, analysisDone: initialDone, pendingAutoAnalyze: false,
     switchingVideo: false, fileLoadFailed: false, syncManualMobileUi() {},
     input: { supported, encoderOk, videoSamples: [0, 200000, 400000].map(cts => ({ cts, dts: cts, duration: 200000, timescale: 1000000, is_sync: true })) },
     file: {}, session: {}, tracks: [automatic(), manual()], nextTrackId: 3, selectedTrackId: null,
     deletionHistory: [], drag: null, manualMode: false, dismissedCount: 0, maskStyleKey: '', lastExport: null, previewUrl: '',
     video: { duration: .6, paused: true, currentTime: 0, pause() { this.paused = true; }, removeAttribute() {}, load() { calls.mediaResets++; } },
     reviewDecodeToken: 0, reviewFrame: null, reviewFrameTime: null, reviewDecoding: false, analysisFrameInfo: new Map(),
-    $: element, mobileBottom: { enabled: null, setEnabled(key, value) { assert.equal(key, 'save'); this.enabled = value; } },
+    $: element, mobileBottom: { enabled:null, setActive() {}, setEnabled(key, value) { assert.equal(key, 'save'); this.enabled = value; } },
     VideoDecoder: SyntheticDecoder, createDetectionBuffer: () => ({}),
     detectFrame: async f => { calls.detect++; if (behavior.failure === 'partial' && calls.detect === 2) throw Error('synthetic detection failure'); return [rect(f.timestamp / 1e6, 10 + f.timestamp / 100000)]; },
     getDecoderDescription() {}, sampleToChunk: sample => sample, waitUntil: async predicate => {
@@ -78,7 +79,7 @@ function harness({ initialDone = true, failure = null, encoderOk = true, busy = 
     updatePlayButton() {}, renderCapabilityStatus() {}, stopPlaybackPreview() {}, setManualEnabled() {}, startAutoAnalysisIfReady() {},
     document: { documentElement: {}, querySelectorAll() { return []; } },
     canvas: { width: 0, height: 0, classList: { remove() {}, add() {}, toggle() {} }, addEventListener(name, callback) { callbacks[name] = callback; } },
-    displayDims() { return { w: 96, h: 64 }; }, displayBoxToCoded: box => ({ ...box }),
+    pointerPos(e) {return {x:e.clientX,y:e.clientY};}, displayDims() { return { w: 96, h: 64 }; }, displayBoxToCoded: box => ({ ...box }),
     syncManualControls() {}, seekReviewTo(time) { calls.seekTime = sandbox.video.currentTime = time; }, queueMicrotask() { calls.queuedReview++; }, console: { error() {} },
     browserCaps: {}, fileUrl: '', URL: { revokeObjectURL(url) { calls.revoked.push(url); } }, mp4boxReady: Promise.reject(Error('synthetic new-file load failure'))
   };
@@ -209,7 +210,7 @@ test('toggle, delete, clear automatic, manual creation, and re-detection update 
   h.run('applyRedetectionAt(.2,[{x:10,y:8,w:20,h:18,score:.99}])'); assert.deepEqual(summary(h), ['1 / 1', '1 / 1', '0', '1']);
   h.element('clearTracks').onclick(); assert.deepEqual(summary(h), ['0 / 0', '1 / 1', '0', '0']);
   h.sandbox.canvas.width = 96; h.sandbox.canvas.height = 64; h.element('manualDuration').value = 'all'; h.element('manualInterp').value = 'hold';
-  h.sandbox.drag = { kind: 'new', x: 5, y: 5, cx: 30, cy: 30, t:0 }; h.callbacks.pointerup({});
+  h.sandbox.drag = { kind: 'new', x: 5, y: 5, cx: 30, cy: 30, t:0 }; h.callbacks.pointerup({clientX:30,clientY:30});
   assert.deepEqual(summary(h), ['0 / 0', '2 / 2', '0', '0']);
 });
 test('new file and language changes refresh incomplete/zero state without detecting', async () => {
@@ -729,4 +730,31 @@ test('review progress keeps its label when the live count changes', () => {
   assert.match(source, /<progress\b[^>]*\bid="reviewBar"[^>]*\baria-labelledby="reviewCount"/,
     'identify the visible count as the accessible name');
   assert.equal((source.match(/\bid="reviewCount"/g) || []).length, 1);
+});
+
+
+test('invalid detection settings leave the completed scan, masks and undo history unchanged',async()=>{
+  for (const id of ['minFace','score']) {
+    const h=harness();
+    h.run('removeTracks(track=>track.manual)');
+    const before=JSON.stringify([h.sandbox.tracks,h.sandbox.deletionHistory]);
+    h.element(id).valid=false;
+    await h.analyze();
+    assert.equal(h.calls.detect,0);
+    assert.equal(JSON.stringify([h.sandbox.tracks,h.sandbox.deletionHistory]),before);
+    assert.equal(h.sandbox.analysisDone,true);
+    assertGate(h,true);
+  }
+});
+test('every frame in a scan uses the initial threshold and minimum, including after an input changes',async()=>{
+  const h=harness(), seen=[];
+  h.sandbox.createDetectionBuffer=settings=>({settings});
+  h.sandbox.detectFrame=async(_frame,buffer)=>{
+    seen.push([buffer.settings.scoreLimit,buffer.settings.minFace,buffer.settings.rate]);
+    h.element('score').value='.95'; h.element('minFace').value='399'; h.element('detectFps').value='1';
+    return [];
+  };
+  await h.analyze();
+  assert.ok(seen.length>1);
+  assert.ok(seen.every(row=>JSON.stringify(row)==='[0.5,24,"5"]'));
 });

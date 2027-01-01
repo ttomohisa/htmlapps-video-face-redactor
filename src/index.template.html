@@ -246,8 +246,18 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}
 .mobile-manual-follow small{font-size:11px}
 #manualOptions summary{color:var(--text)}
 .manual-prompt{display:none}
-.viewer:has(canvas.manual-active) + .manual-prompt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:4px 5px 4px 10px;background:#fff9e8;color:#523900;border:1px solid #d9ad54;border-radius:8px;font-size:12px}
-.manual-prompt button{min-height:34px;border:0;border-radius:5px;background:white;color:#523900;font-weight:650;cursor:pointer}
+.viewer:has(canvas.manual-active) + .manual-prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:4px 5px 4px 10px;background:#fff9e8;color:#523900;border:1px solid #d9ad54;border-radius:8px;font-size:12px}
+.viewer:has(canvas.manual-editing) + .manual-prompt{display:flex;justify-content:flex-end;margin-top:4px}
+.viewer:has(canvas.manual-editing) + .manual-prompt :is(#manualDrawHint,#cancelManual){display:none}
+#maskBoxDialog{width:min(350px,calc(100% - 20px));padding:16px;overflow:auto}
+#maskBoxDialog h2{font-size:17px;margin:0}
+#maskBoxHint{font-size:13px;color:var(--muted);margin:6px 0 12px}
+.mask-box-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mask-box-grid label{display:grid;gap:3px;min-width:0;font-size:13px}
+.mask-box-grid input{width:100%;min-height:42px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.mask-box-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.mask-box-actions button{min-height:44px;padding-inline:14px}
+.manual-prompt button{min-height:44px;border:0;border-radius:5px;background:white;color:#523900;font-weight:650;cursor:pointer}
 .transport{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;box-shadow:none}
 .review-controls{margin:10px 0 5px}
 .review-controls button{min-height:40px;height:auto}
@@ -526,7 +536,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
           <span class="drop-hint" data-ja="または、ここにドロップ" data-en="or drop it here">または、ここにドロップ</span>
           <button class="file-fallback-button" id="importFallback" type="button" data-ja="ファイル一覧から探す" data-en="Browse all files">ファイル一覧から探す</button>
           <span class="file-formats" data-ja="MP4 / MOV（H.264・対応端末ではH.265）" data-en="MP4 / MOV · H.264, or H.265 on supported devices">MP4 / MOV（H.264・対応端末ではH.265）</span>
-        </div><video id="video" playsinline preload="metadata"></video><canvas id="canvas"></canvas><span class="badge" id="localBadge" data-ja="完全ローカル処理" data-en="Local processing">完全ローカル処理</span><div class="analysis-preview-progress hidden" id="analysisPreviewProgress" aria-live="polite"><div class="analysis-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-8.2 5.3"/></svg><span class="analysis-preview-label" id="analysisPreviewLabel">顔を探しています…</span><span class="analysis-preview-percent" id="analysisPreviewPercent">0%</span></div><div class="analysis-preview-bar"><i id="analysisPreviewBar"></i></div></div><div class="preview-padding-mobile-overlay" data-aria-ja="隠す範囲の余白" data-aria-en="Mask margin" aria-label="隠す範囲の余白"><span class="compact-label" data-ja="余白" data-en="Margin">余白</span><button id="paddingPreviewMinus" type="button" aria-label="余白を小さくする">−</button><strong id="paddingPreviewCompactVal">18%</strong><button id="paddingPreviewPlus" type="button" aria-label="余白を大きくする">＋</button></div></div><div id="manualPrompt" class="manual-prompt"><span data-ja="指やマウスで顔を囲んでください" data-en="Drag around the face">指やマウスで顔を囲んでください</span><button id="cancelManual" type="button" data-ja="取消" data-en="Cancel">取消</button></div>
+        </div><video id="video" playsinline preload="metadata"></video><canvas id="canvas"></canvas><span class="badge" id="localBadge" data-ja="完全ローカル処理" data-en="Local processing">完全ローカル処理</span><div class="analysis-preview-progress hidden" id="analysisPreviewProgress" aria-live="polite"><div class="analysis-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-8.2 5.3"/></svg><span class="analysis-preview-label" id="analysisPreviewLabel">顔を探しています…</span><span class="analysis-preview-percent" id="analysisPreviewPercent">0%</span></div><div class="analysis-preview-bar"><i id="analysisPreviewBar"></i></div></div><div class="preview-padding-mobile-overlay" data-aria-ja="隠す範囲の余白" data-aria-en="Mask margin" aria-label="隠す範囲の余白"><span class="compact-label" data-ja="余白" data-en="Margin">余白</span><button id="paddingPreviewMinus" type="button" aria-label="余白を小さくする">−</button><strong id="paddingPreviewCompactVal">18%</strong><button id="paddingPreviewPlus" type="button" aria-label="余白を大きくする">＋</button></div></div><div id="manualPrompt" class="manual-prompt"><span id="manualDrawHint" data-ja="指やマウスで顔を囲んでください" data-en="Drag around the face">指やマウスで顔を囲んでください</span><button id="maskBoxOpen" type="button" aria-haspopup="dialog" aria-controls="maskBoxDialog" data-ja="座標で指定" data-en="Enter coordinates">座標で指定</button><button id="cancelManual" type="button" data-ja="取消" data-en="Cancel">取消</button></div>
       <div id="reviewActions" class="review-actions hidden">
         <button class="utility" id="reviewPosition" type="button">
           <span id="reviewLocation"></span><span id="sceneProgress"></span>
@@ -572,9 +582,9 @@ body[data-starting] > :not(#appStartup){display:none!important}
           </select>
         </div>
         <p class="note" id="scanDetailHint" data-ja="検出の合間に一瞬だけ映る顔は見落とすことがあります。「全コマ」は時間がかかり、見落としもあり得ます。設定を変えたら「顔を見つける」を押してください。" data-en="Faces can appear between checks. Every frame takes longer and can still miss faces. Select “Find faces” to apply changes.">検出の合間に一瞬だけ映る顔は見落とすことがあります。「全コマ」は時間がかかり、見落としもあり得ます。設定を変えたら「顔を見つける」を押してください。</p>
-        <div class="row"><label for="minFace" data-ja="検出する顔の小ささ" data-en="Smallest face">検出する顔の小ささ</label><input id="minFace" type="number" min="4" max="400" step="1" value="24"></div><div class="chips" id="minChips"><button data-v="12" type="button" data-ja="小さい顔 12px" data-en="Small 12px">小さい顔 12px</button><button data-v="24" class="active" type="button" data-ja="標準 24px" data-en="Standard 24px">標準 24px</button><button data-v="48" type="button" data-ja="大きい顔 48px" data-en="Large 48px">大きい顔 48px</button></div><div class="row score-row" id="scoreRow"><div class="score-label"><label for="score" data-ja="顔の見つけやすさ" data-en="Detection sensitivity">顔の見つけやすさ</label><button id="scoreHelp" class="score-info-button" type="button" aria-label="顔の見つけやすさの説明" aria-controls="scoreHint" aria-expanded="false" title="顔の見つけやすさの説明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v5.5M12 7.5h.01"/></svg></button></div><input id="score" type="number" min="0.1" max="0.95" step="0.05" value="0.50"><div class="score-tip" id="scoreHint" role="note" data-ja="数値を下げると顔を見つけやすくなりますが、顔以外も検出しやすくなります。上げると検出が慎重になります。" data-en="Lower values detect more faces, but also increase false detections. Higher values are more selective.">数値を下げると顔を見つけやすくなりますが、顔以外も検出しやすくなります。上げると検出が慎重になります。</div></div><button class="full action" id="analyze" type="button" disabled data-ja="顔を見つける" data-en="Find faces">顔を見つける</button><div class="progress"><i id="analysisBar"></i></div><div class="status" id="analysisStatus"></div>
+        <div class="row"><label for="minFace" data-ja="検出する顔の小ささ" data-en="Smallest face">検出する顔の小ささ</label><input id="minFace" required type="number" min="4" max="400" step="1" value="24"></div><div class="chips" id="minChips"><button data-v="12" type="button" data-ja="小さい顔 12px" data-en="Small 12px">小さい顔 12px</button><button data-v="24" class="active" type="button" data-ja="標準 24px" data-en="Standard 24px">標準 24px</button><button data-v="48" type="button" data-ja="大きい顔 48px" data-en="Large 48px">大きい顔 48px</button></div><div class="row score-row" id="scoreRow"><div class="score-label"><label for="score" data-ja="顔の見つけやすさ" data-en="Detection sensitivity">顔の見つけやすさ</label><button id="scoreHelp" class="score-info-button" type="button" aria-label="顔の見つけやすさの説明" aria-controls="scoreHint" aria-expanded="false" title="顔の見つけやすさの説明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v5.5M12 7.5h.01"/></svg></button></div><input id="score" required type="number" min="0.1" max="0.95" step="0.05" value="0.50"><div class="score-tip" id="scoreHint" role="note" data-ja="数値を下げると顔を見つけやすくなりますが、顔以外も検出しやすくなります。上げると検出が慎重になります。" data-en="Lower values detect more faces, but also increase false detections. Higher values are more selective.">数値を下げると顔を見つけやすくなりますが、顔以外も検出しやすくなります。上げると検出が慎重になります。</div></div><button class="full action" id="analyze" type="button" disabled data-ja="顔を見つける" data-en="Find faces">顔を見つける</button><div class="progress"><i id="analysisBar"></i></div><div class="status" id="analysisStatus"></div>
       </section>
-      <section class="card effect-card" id="effectSection" tabindex="-1"><h2><span data-ja="隠し方" data-en="Redaction style">隠し方</span></h2><div class="effect-mobile-grid" id="effectCards" role="group" data-aria-ja="隠し方" data-aria-en="Mask effect" aria-label="隠し方"><button class="effect-choice is-active" type="button" data-effect-choice="pixel" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span data-ja="モザイク" data-en="Pixelate">モザイク</span></button><button class="effect-choice" type="button" data-effect-choice="blur" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="15.5" cy="8.5" r="3.5" opacity=".7"/><circle cx="16" cy="16" r="4" opacity=".45"/></svg><span data-ja="ぼかし" data-en="Blur">ぼかし</span></button><button class="effect-choice" type="button" data-effect-choice="fill" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/></svg><span data-ja="塗りつぶし" data-en="Fill">塗りつぶし</span></button><button class="effect-choice" type="button" data-effect-choice="emoji" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M8.7 9.5h.1M15.2 9.5h.1" stroke-width="2.8"/></svg><span data-ja="絵文字" data-en="Emoji">絵文字</span></button></div><div class="row desktop-effect-row"><label for="effect" data-ja="効果" data-en="Effect">効果</label><select id="effect"><option value="pixel" data-ja="モザイク" data-en="Pixelate">モザイク</option><option value="blur" data-ja="ぼかし" data-en="Blur">ぼかし</option><option value="fill" data-ja="塗りつぶし" data-en="Fill">塗りつぶし</option><option value="emoji" data-ja="絵文字" data-en="Emoji">絵文字</option></select></div><div id="pixelSettings" class="effect-setting-panel"><div class="row"><label for="pixelSize" data-ja="モザイクの粗さ" data-en="Pixel strength">モザイクの粗さ</label><input id="pixelSize" type="range" min="4" max="40" value="16"><span class="note" id="pixelVal">16</span></div><div class="mobile-effect-presets" data-strength-for="pixelSize"><button type="button" data-v="10" data-ja="弱め" data-en="Light">弱め</button><button type="button" data-v="16" class="is-active" data-ja="標準" data-en="Standard">標準</button><button type="button" data-v="28" data-ja="強め" data-en="Strong">強め</button></div></div><div id="blurSettings" class="effect-setting-panel hidden"><div class="row"><label for="blurSize" data-ja="ぼかしの強さ" data-en="Blur strength">ぼかしの強さ</label><input id="blurSize" type="range" min="4" max="40" value="18"><span class="note" id="blurVal">18</span></div><div class="mobile-effect-presets" data-strength-for="blurSize"><button type="button" data-v="10" data-ja="弱め" data-en="Light">弱め</button><button type="button" data-v="18" class="is-active" data-ja="標準" data-en="Standard">標準</button><button type="button" data-v="30" data-ja="強め" data-en="Strong">強め</button></div></div><div id="fillSettings" class="effect-setting-panel hidden"><div class="row"><label for="fillColor" data-ja="塗りつぶす色" data-en="Fill color">塗りつぶす色</label><input id="fillColor" type="color" value="#202327"></div></div><div id="emojiSettings" class="effect-setting-panel hidden"><div class="row"><label for="emoji" data-ja="使う絵文字" data-en="Emoji">使う絵文字</label><input id="emoji" type="text" maxlength="12" value="😎"></div><div class="emoji-picks"><button type="button">😎</button><button type="button">🙂</button><button type="button">😺</button><button type="button">🐱</button><button type="button">⭐</button><button type="button">❤️</button><button type="button">🙈</button></div></div><div class="row padding-control"><label for="padding" data-ja="隠す範囲の余白" data-en="Extra cover area">隠す範囲の余白</label><input id="padding" type="range" min="0" max="50" value="18"><span id="paddingVal" class="note">18%</span></div><details class="manual-subsection" id="manualOptions"><summary data-ja="手動マスクの設定" data-en="Manual mask settings">手動マスクの設定</summary><p class="manual-lead" data-ja="隠したい場面で追加し、プレビュー上をなぞって範囲を指定します。" data-en="Add a cover at the scene you want, then drag on the preview to mark the area.">隠したい場面で追加し、プレビュー上をなぞって範囲を指定します。</p><div class="row manual-select-row"><label for="manualDuration" data-ja="隠す時間" data-en="Duration">隠す時間</label><select id="manualDuration"><option value="frame" data-ja="1コマだけ" data-en="1 frame only">1コマだけ</option><option value="1" data-ja="前後1秒" data-en="±1 sec">前後1秒</option><option value="3" selected data-ja="前後3秒" data-en="±3 sec">前後3秒</option><option value="5" data-ja="前後5秒" data-en="±5 sec">前後5秒</option><option value="all" data-ja="動画全体" data-en="Whole video">動画全体</option></select></div><div class="mobile-manual-duration" id="manualDurationChips" role="group" data-aria-ja="隠す時間" data-aria-en="Mask duration" aria-label="隠す時間"><button type="button" data-manual-duration="frame" data-ja="1コマ" data-en="1 frame">1コマ</button><button type="button" data-manual-duration="1" data-ja="前後1秒" data-en="±1 sec">前後1秒</button><button type="button" data-manual-duration="3" class="is-active" data-ja="前後3秒" data-en="±3 sec">前後3秒</button><button type="button" data-manual-duration="5" data-ja="前後5秒" data-en="±5 sec">前後5秒</button><button type="button" data-manual-duration="all" data-ja="動画全体" data-en="Whole video">動画全体</button></div><div class="row manual-select-row"><label for="manualInterp" data-ja="顔が動いたら" data-en="When it moves">顔が動いたら</label><select id="manualInterp"><option value="linear" selected data-ja="前後の位置から自動で動かす" data-en="Move smoothly between positions">前後の位置から自動で動かす</option><option value="hold" data-ja="同じ位置のまま" data-en="Keep the same position">同じ位置のまま</option></select></div><div class="mobile-manual-follow" id="manualFollowChoices" role="group" data-aria-ja="顔が動いたとき" data-aria-en="Follow face movement" aria-label="顔が動いたとき"><button type="button" data-manual-interp="linear" class="is-active"><strong data-ja="動きに合わせる" data-en="Follow movement">動きに合わせる</strong><small data-ja="前後の位置から自動で動かします" data-en="Moves between nearby positions">前後の位置から自動で動かします</small></button><button type="button" data-manual-interp="hold"><strong data-ja="位置を固定" data-en="Keep position">位置を固定</strong><small data-ja="同じ場所を隠し続けます" data-en="Keeps covering the same spot">同じ場所を隠し続けます</small></button></div><button class="full" id="manual" type="button" disabled data-ja="＋ この場面に手動で追加" data-en="＋ Add a manual cover here">＋ この場面に手動で追加</button></details></section>
+      <section class="card effect-card" id="effectSection" tabindex="-1"><h2><span data-ja="隠し方" data-en="Redaction style">隠し方</span></h2><div class="effect-mobile-grid" id="effectCards" role="group" data-aria-ja="隠し方" data-aria-en="Mask effect" aria-label="隠し方"><button class="effect-choice is-active" type="button" data-effect-choice="pixel" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span data-ja="モザイク" data-en="Pixelate">モザイク</span></button><button class="effect-choice" type="button" data-effect-choice="blur" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="15.5" cy="8.5" r="3.5" opacity=".7"/><circle cx="16" cy="16" r="4" opacity=".45"/></svg><span data-ja="ぼかし" data-en="Blur">ぼかし</span></button><button class="effect-choice" type="button" data-effect-choice="fill" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/></svg><span data-ja="塗りつぶし" data-en="Fill">塗りつぶし</span></button><button class="effect-choice" type="button" data-effect-choice="emoji" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M8.7 9.5h.1M15.2 9.5h.1" stroke-width="2.8"/></svg><span data-ja="絵文字" data-en="Emoji">絵文字</span></button></div><div class="row desktop-effect-row"><label for="effect" data-ja="効果" data-en="Effect">効果</label><select id="effect"><option value="pixel" data-ja="モザイク" data-en="Pixelate">モザイク</option><option value="blur" data-ja="ぼかし" data-en="Blur">ぼかし</option><option value="fill" data-ja="塗りつぶし" data-en="Fill">塗りつぶし</option><option value="emoji" data-ja="絵文字" data-en="Emoji">絵文字</option></select></div><div id="pixelSettings" class="effect-setting-panel"><div class="row"><label for="pixelSize" data-ja="モザイクの粗さ" data-en="Pixel strength">モザイクの粗さ</label><input id="pixelSize" type="range" min="4" max="40" value="16"><span class="note" id="pixelVal">16</span></div><div class="mobile-effect-presets" data-strength-for="pixelSize"><button type="button" data-v="10" data-ja="弱め" data-en="Light">弱め</button><button type="button" data-v="16" class="is-active" data-ja="標準" data-en="Standard">標準</button><button type="button" data-v="28" data-ja="強め" data-en="Strong">強め</button></div></div><div id="blurSettings" class="effect-setting-panel hidden"><div class="row"><label for="blurSize" data-ja="ぼかしの強さ" data-en="Blur strength">ぼかしの強さ</label><input id="blurSize" type="range" min="4" max="40" value="18"><span class="note" id="blurVal">18</span></div><div class="mobile-effect-presets" data-strength-for="blurSize"><button type="button" data-v="10" data-ja="弱め" data-en="Light">弱め</button><button type="button" data-v="18" class="is-active" data-ja="標準" data-en="Standard">標準</button><button type="button" data-v="30" data-ja="強め" data-en="Strong">強め</button></div></div><div id="fillSettings" class="effect-setting-panel hidden"><div class="row"><label for="fillColor" data-ja="塗りつぶす色" data-en="Fill color">塗りつぶす色</label><input id="fillColor" type="color" value="#202327"></div></div><div id="emojiSettings" class="effect-setting-panel hidden"><div class="row"><label for="emoji" data-ja="使う絵文字" data-en="Emoji">使う絵文字</label><input id="emoji" type="text" maxlength="12" value="😎"></div><div class="emoji-picks"><button type="button">😎</button><button type="button">🙂</button><button type="button">😺</button><button type="button">🐱</button><button type="button">⭐</button><button type="button">❤️</button><button type="button">🙈</button></div></div><div class="row padding-control"><label for="padding" data-ja="隠す範囲の余白" data-en="Extra cover area">隠す範囲の余白</label><input id="padding" type="range" min="0" max="50" value="18"><span id="paddingVal" class="note">18%</span></div><details class="manual-subsection" id="manualOptions"><summary data-ja="手動マスクの設定" data-en="Manual mask settings">手動マスクの設定</summary><p class="manual-lead" data-ja="プレビューで顔を囲むか、「座標で指定」を選びます。" data-en="Drag around the face in the preview, or select “Enter coordinates”.">プレビューで顔を囲むか、「座標で指定」を選びます。</p><div class="row manual-select-row"><label for="manualDuration" data-ja="隠す時間" data-en="Duration">隠す時間</label><select id="manualDuration"><option value="frame" data-ja="1コマだけ" data-en="1 frame only">1コマだけ</option><option value="1" data-ja="前後1秒" data-en="±1 sec">前後1秒</option><option value="3" selected data-ja="前後3秒" data-en="±3 sec">前後3秒</option><option value="5" data-ja="前後5秒" data-en="±5 sec">前後5秒</option><option value="all" data-ja="動画全体" data-en="Whole video">動画全体</option></select></div><div class="mobile-manual-duration" id="manualDurationChips" role="group" data-aria-ja="隠す時間" data-aria-en="Mask duration" aria-label="隠す時間"><button type="button" data-manual-duration="frame" data-ja="1コマ" data-en="1 frame">1コマ</button><button type="button" data-manual-duration="1" data-ja="前後1秒" data-en="±1 sec">前後1秒</button><button type="button" data-manual-duration="3" class="is-active" data-ja="前後3秒" data-en="±3 sec">前後3秒</button><button type="button" data-manual-duration="5" data-ja="前後5秒" data-en="±5 sec">前後5秒</button><button type="button" data-manual-duration="all" data-ja="動画全体" data-en="Whole video">動画全体</button></div><div class="row manual-select-row"><label for="manualInterp" data-ja="顔が動いたら" data-en="When it moves">顔が動いたら</label><select id="manualInterp"><option value="linear" selected data-ja="前後の位置から自動で動かす" data-en="Move smoothly between positions">前後の位置から自動で動かす</option><option value="hold" data-ja="同じ位置のまま" data-en="Keep the same position">同じ位置のまま</option></select></div><div class="mobile-manual-follow" id="manualFollowChoices" role="group" data-aria-ja="顔が動いたとき" data-aria-en="Follow face movement" aria-label="顔が動いたとき"><button type="button" data-manual-interp="linear" class="is-active"><strong data-ja="動きに合わせる" data-en="Follow movement">動きに合わせる</strong><small data-ja="前後の位置から自動で動かします" data-en="Moves between nearby positions">前後の位置から自動で動かします</small></button><button type="button" data-manual-interp="hold"><strong data-ja="位置を固定" data-en="Keep position">位置を固定</strong><small data-ja="同じ場所を隠し続けます" data-en="Keeps covering the same spot">同じ場所を隠し続けます</small></button></div><button class="full" id="manual" type="button" disabled data-ja="＋ この場面に手動で追加" data-en="＋ Add a manual cover here">＋ この場面に手動で追加</button></details></section>
       <section class="card" id="exportSection" tabindex="-1" hidden><h2 data-ja="書き出し" data-en="Export">書き出し</h2><div class="row output-name-row"><label for="outputName" data-ja="ファイル名" data-en="File name">ファイル名</label><input id="outputName" type="text" maxlength="120" value="video-redacted.mp4" spellcheck="false" autocomplete="off"></div><div class="row"><label for="resolution" data-ja="解像度" data-en="Resolution">解像度</label><select id="resolution"><option value="source" data-ja="元のまま" data-en="Original">元のまま</option><option value="1080">1080p</option><option value="720">720p</option></select></div><div class="row"><label for="quality" data-ja="画質" data-en="Quality">画質</label><select id="quality"><option value="high" data-ja="元動画に近い" data-en="Near original">元動画に近い</option><option value="standard" selected data-ja="標準" data-en="Standard">標準</option><option value="small" data-ja="サイズ優先" data-en="Smaller file">サイズ優先</option></select></div><div class="row"><label for="keepAudio" data-ja="音声" data-en="Audio">音声</label><input id="keepAudio" type="checkbox" checked></div><section class="mask-summary" id="maskSummary" aria-labelledby="maskSummaryTitle"><h3 id="maskSummaryTitle" data-ja="書き出すマスクの確認" data-en="Export mask summary">書き出すマスクの確認</h3><div id="maskSummaryCounts" role="status" aria-live="polite" aria-atomic="true"><dl><dt data-ja="有効な自動検出の軌跡" data-en="Automatic paths enabled">有効な自動検出の軌跡</dt><dd id="maskAuto">0 / 0</dd><dt data-ja="有効な手動カバー" data-en="Manual covers enabled">有効な手動カバー</dt><dd id="maskManual">0 / 0</dd><dt data-ja="無効なマスク" data-en="Disabled masks">無効なマスク</dt><dd id="maskDisabled">0</dd><dt data-ja="要確認の有効な自動軌跡" data-en="Enabled automatic paths flagged for review">要確認の有効な自動軌跡</dt><dd id="maskFlagged">0</dd></dl><p class="note hidden" id="reviewSummary"></p><p class="note hidden" id="candidateSummary"></p><p class="note" id="maskAnalysisStatus">全体の解析は未完了です。書き出す前に顔検出を完了してください。</p></div><button class="utility hidden" type="button" id="reviewNext" data-ja="要確認の場面へ" data-en="Go to next scene to review">要確認の場面へ</button><p class="warn" data-ja="顔検出には見落としがあります。共有前に動画全体と書き出した結果を確認してください。" data-en="Face detection is fallible. Review the entire video and the exported result before sharing.">顔検出には見落としがあります。共有前に動画全体と書き出した結果を確認してください。</p></section><button class="full action" id="export" type="button" disabled>動画を書き出す</button><div class="progress"><i id="exportBar"></i></div><div class="status" id="exportStatus" role="status"></div>
         <button class="full hidden" type="button" id="previewExport" aria-haspopup="dialog" aria-controls="exportDialog">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></svg>
@@ -677,7 +687,7 @@ body[data-starting] > :not(#appStartup){display:none!important}
       <p data-ja="一瞬だけ検出した候補は「この顔を隠す」か「候補から外す」を選ぶと、確認済みに数えます。効果や余白を変えたら、マスクをもう一度確認してください。" data-en="Choosing “Hide this face” or “Dismiss candidate” counts as reviewing a brief detection. Review masks again after changing the effect or margin.">一瞬だけ検出した候補は「この顔を隠す」か「候補から外す」を選ぶと、確認済みに数えます。効果や余白を変えたら、マスクをもう一度確認してください。</p>
       <p data-ja="誤って削除したら、マスク一覧の「元に戻す」か Ctrl＋Z（Macは ⌘Z）を使います。一括削除も含め直近20回まで戻せます。動画を変えるか顔を探し直すと履歴は消えます。" data-en="Use “Undo delete” in Masks or Ctrl+Z (⌘Z on Mac) to undo up to 20 deletions, including bulk clears. Changing the video or running detection again clears this history.">誤って削除したら、マスク一覧の「元に戻す」か Ctrl＋Z（Macは ⌘Z）を使います。一括削除も含め直近20回まで戻せます。動画を変えるか顔を探し直すと履歴は消えます。</p>
       <p data-ja="「塗りつぶし」は余白を含む長方形を選んだ色で覆います。「絵文字」は同じ範囲を濃いグレーで覆い、その上に絵文字を描きます。" data-en="Fill covers the whole rectangle, including the extra area, with your chosen color. Emoji covers the same area with dark gray before drawing the character.">「塗りつぶし」は余白を含む長方形を選んだ色で覆います。「絵文字」は同じ範囲を濃いグレーで覆い、その上に絵文字を描きます。</p>
-      <p data-ja="手動で隠す時間や位置の動かし方は、「隠し方」の「手動マスクの設定」で変更できます。" data-en="Use “Manual mask settings” under “Style” to change how long a manual mask lasts and how it moves.">手動で隠す時間や位置の動かし方は、「隠し方」の「手動マスクの設定」で変更できます。</p>
+      <p data-ja="「手動で隠す」を押し、顔を囲むか「座標で指定」で位置と大きさを入力します。隠す時間や動きは「隠し方」の「手動マスクの設定」で変更できます。" data-en="Select “Add a mask” and drag around the face, or use “Enter coordinates” to set its position and size. Change duration and movement in Style → Manual mask settings.">「手動で隠す」を押し、顔を囲むか「座標で指定」で位置と大きさを入力します。隠す時間や動きは「隠し方」の「手動マスクの設定」で変更できます。</p>
     </details>
     <h3 data-ja="保存前に知っておくこと" data-en="Before saving">保存前に知っておくこと</h3>
     <ul>
@@ -732,6 +742,19 @@ body[data-starting] > :not(#appStartup){display:none!important}
       </details>
   </div>
 </dialog>
+<dialog id="maskBoxDialog" aria-labelledby="maskBoxTitle" aria-describedby="maskBoxHint">
+  <form id="maskBoxForm">
+    <h2 id="maskBoxTitle" data-ja="マスクの位置と大きさ" data-en="Mask position and size">マスクの位置と大きさ</h2>
+    <p id="maskBoxHint"></p>
+    <div class="mask-box-grid">
+      <label><span data-ja="左から (px)" data-en="Left (px)">左から (px)</span><input id="boxX" type="number" step="1" min="0" required></label>
+      <label><span data-ja="上から (px)" data-en="Top (px)">上から (px)</span><input id="boxY" type="number" step="1" min="0" required></label>
+      <label><span data-ja="幅 (px)" data-en="Width (px)">幅 (px)</span><input id="boxW" type="number" step="1" min="1" required></label>
+      <label><span data-ja="高さ (px)" data-en="Height (px)">高さ (px)</span><input id="boxH" type="number" step="1" min="1" required></label>
+    </div>
+    <div class="mask-box-actions"><button id="maskBoxCancel" type="button" class="button" data-ja="取消" data-en="Cancel">取消</button><button class="primary" type="submit" data-ja="適用" data-en="Apply">適用</button></div>
+  </form>
+</dialog>
 <dialog id="exportDialog" aria-labelledby="exportTitle" aria-describedby="exportNote">
   <div class="dialog-header">
     <h2 id="exportTitle" data-ja="書き出したMP4を確認" data-en="Preview exported MP4">書き出したMP4を確認</h2>
@@ -768,7 +791,7 @@ const canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:false}), scratch=doc
 const DET_W=640, DET_H=640;
 const deletionHistory = [];
 const MAX_DELETIONS = 20;
-let dismissedCount = 0, maskStyleKey = '';
+let dismissedCount = 0, maskStyleKey = '', reviewEdited = false, rechecking = false;
 let lastExport = null, previewUrl = '', fileLoadFailed = false;
 
 function tr(ja,en){return lang==='ja'?ja:en}
@@ -815,27 +838,46 @@ function centerDistance(a,b){let ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b
 function matchScore(a,b){let overlap=iou(a,b),dist=centerDistance(a,b),size=Math.min(a.w*a.h,b.w*b.h)/Math.max(1,Math.max(a.w*a.h,b.w*b.h));return overlap*.58+Math.max(0,1-dist/2.2)*.30+size*.12}
 
 // Each scan owns one canvas and one input tensor. Its detections run in series.
-function createDetectionBuffer(){
+function readDetectionSettings(){
+  for (const id of ['minFace','score']) {
+    const el = $(id);
+    if (el.checkValidity()) continue;
+    mobileBottom.setActive('detect');
+    selectSettingsPanel('detectSection');
+    el.focus();
+    el.reportValidity();
+    toast(id === 'score'
+      ? tr('顔の見つけやすさは0.10〜0.95を0.05刻みで指定してください。','Enter a sensitivity from 0.10 to 0.95 in steps of 0.05.')
+      : tr('顔の小ささは4〜400の整数で指定してください。','Enter a whole number from 4 to 400 for the smallest face.'));
+    return null;
+  }
+  return Object.freeze({minFace:$('minFace').valueAsNumber, scoreLimit:$('score').valueAsNumber, rate:$('detectFps').value});
+}
+function lockDetectionSettings(locked){
+  for (const id of ['detectFps','minFace','score']) $(id).disabled = locked;
+  for (const button of document.querySelectorAll('#minChips button')) button.disabled = locked;
+}
+function createDetectionBuffer(settings){
   const canvas = document.createElement('canvas');
   canvas.width = DET_W;
   canvas.height = DET_H;
   return {
-    ctx: canvas.getContext('2d',{willReadFrequently:true}),
+    settings, ctx: canvas.getContext('2d',{willReadFrequently:true}),
     tensor: new ort.Tensor('float32',new Float32Array(3*DET_W*DET_H),[1,3,DET_H,DET_W])
   };
 }
 // YuNet preprocessing: aspect-ratio preserving letterbox into 640x640.
-async function detectFrame(frame,{ctx,tensor}=createDetectionBuffer()){
-  let dims=sourceDims(),srcW=Math.max(1,dims.w),srcH=Math.max(1,dims.h),scale=Math.min(DET_W/srcW,DET_H/srcH),drawW=srcW*scale,drawH=srcH*scale,offX=(DET_W-drawW)/2,offY=(DET_H-drawH)/2;
+async function detectFrame(frame,{ctx,tensor,settings}){
+  let dims=displayDims(),srcW=Math.max(1,dims.w),srcH=Math.max(1,dims.h),scale=Math.min(DET_W/srcW,DET_H/srcH),drawW=srcW*scale,drawH=srcH*scale,offX=(DET_W-drawW)/2,offY=(DET_H-drawH)/2;
   ctx.fillStyle = '#000';
   ctx.fillRect(0,0,DET_W,DET_H);
-  ctx.drawImage(frame,offX,offY,drawW,drawH);
+  drawGeometry(ctx,frame,offX,offY,drawW,drawH);
   const px = ctx.getImageData(0,0,DET_W,DET_H).data, data = tensor.data, plane = DET_W*DET_H;
   for(let i=0,j=0;i<px.length;i+=4,j++){data[j]=px[i+2];data[plane+j]=px[i+1];data[2*plane+j]=px[i]}
   const res = await session.run({[session.inputNames[0]]:tensor});
-  let scoreLimit=+$('score').value||.5,minFace=+$('minFace').value||24,cands=[];
+  const {scoreLimit,minFace}=settings, cands=[];
   for(let stride of [8,16,32]){let cl=res[`cls_${stride}`]?.data,ob=res[`obj_${stride}`]?.data,bo=res[`bbox_${stride}`]?.data;if(!cl||!ob||!bo)continue;let gw=DET_W/stride;for(let i=0;i<cl.length;i++){let score=Math.sqrt(clamp(cl[i],0,1)*clamp(ob[i],0,1));if(score<scoreLimit)continue;let x=(i%gw)*stride,y=Math.floor(i/gw)*stride,b=i*4,cx=x+bo[b]*stride,cy=y+bo[b+1]*stride,fw=Math.exp(Math.min(10,bo[b+2]))*stride,fh=Math.exp(Math.min(10,bo[b+3]))*stride,centerX=cx,centerY=cy;if(centerX<offX||centerX>offX+drawW||centerY<offY||centerY>offY+drawH)continue;let rx=(cx-fw/2-offX)/scale,ry=(cy-fh/2-offY)/scale,rw=fw/scale,rh=fh/scale,x1=clamp(rx,0,srcW),y1=clamp(ry,0,srcH),x2=clamp(rx+rw,0,srcW),y2=clamp(ry+rh,0,srcH),f={x:x1,y:y1,w:x2-x1,h:y2-y1,score};if(f.w>=minFace&&f.h>=minFace)cands.push(f)}}
-  return nms(cands,.3)
+  return nms(cands,.3).map(displayBoxToCoded)
 }
 
 function newTrack(manual=false){let t={id:nextTrackId++,manual,enabled:true,keyframes:[],first:0,last:0,uncertain:false,interpolation:manual?'linear':'linear',rangeMode:manual?'3':null,anchorTime:null,endExtended:false};tracks.push(t);return t}
@@ -859,14 +901,16 @@ function videoStartTicks(track,samples,movieScale){
       !valid(edit?.segment_duration) || edit.segment_duration <= 0 ||
       edit.media_rate_integer !== 1 || edit.media_rate_fraction !== 0 ||
       !valid(edit.media_time) || edit.media_time < 0) return null;
-  let first = Infinity, end = 0;
+  let first = Infinity, last = -Infinity, end = 0;
   for (const s of samples) {
     if (s.timescale !== track.timescale || !valid(s.cts) || !valid(s.duration) ||
         s.duration <= 0 || !valid(s.cts+s.duration)) return null;
     first = Math.min(first,s.cts);
+    last = Math.max(last,s.cts);
     end = Math.max(end,s.cts+s.duration);
   }
   if (edit.media_time !== first ||
+      BigInt(last-first)*BigInt(scale) >= BigInt(edit.segment_duration)*BigInt(track.timescale) ||
       !audioEditNear(edit.segment_duration,end-first,scale,track.timescale)) return null;
   return first;
 }
@@ -949,13 +993,13 @@ function serializeBoxPayload(box){if(!box)return undefined;let s=new MP4Box.Data
 function getDecoderDescription(){let entry=input.videoSampleEntry;if(entry.avcC)return serializeBoxPayload(entry.avcC);if(entry.hvcC)return serializeBoxPayload(entry.hvcC);return undefined}
 function sampleToChunk(s){return new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:Math.round(videoSampleTime(s)*1e6),duration:Math.max(1,Math.round(s.duration/s.timescale*1e6)),data:s.data})}
 function setCap(id,state,text){let el=$(id);if(!el)return;el.classList.remove('pending','good','bad','warn');el.classList.add(state);el.textContent=text}
-function renderCapabilityStatus(){let da=browserCaps.decoderApi,ea=browserCaps.encoderApi,state=da&&ea?'good':(da||ea?'warn':'bad'),apiText=da&&ea?tr('利用できます','Available'):(da||ea?tr('一部のみ利用できます','Partly available'):tr('利用できません','Unavailable'));setCap('capApi',state,apiText);if(input){let recognized=input.h264||input.hevc,d=recognized&&input.decoderOk;setCap('capDecoder',d?'good':'bad',recognized?(d?tr('開けます','Can open'):tr(`このブラウザでは開けません · ${input.codec}`,`Cannot open in this browser · ${input.codec}`)):tr(`未対応の動画形式 · ${input.codec}`,`Unsupported video format · ${input.codec}`));if(input.unsupportedEdit)setCap('capEncoder','bad',tr('編集区間に未対応','Unsupported video edit'));else if(browserCaps.encoder===null)setCap('capEncoder','pending',tr('確認中…','Checking…'));else setCap('capEncoder',browserCaps.encoder?'good':'bad',browserCaps.encoder?tr('保存できます','Can save'):tr('この大きさでは保存できません','Cannot save at this size'))}else{setCap('capDecoder','pending','—');setCap('capEncoder',browserCaps.encoder===false?'bad':'pending',browserCaps.encoder===false?tr('保存機能が利用できません','Saving unavailable'):'—')}}
+function renderCapabilityStatus(){let da=browserCaps.decoderApi,ea=browserCaps.encoderApi,state=da&&ea?'good':(da||ea?'warn':'bad'),apiText=da&&ea?tr('利用できます','Available'):(da||ea?tr('一部のみ利用できます','Partly available'):tr('利用できません','Unavailable'));setCap('capApi',state,apiText);if(input){let recognized=input.h264||input.hevc,d=recognized&&input.decoderOk;setCap('capDecoder',d?'good':'bad',recognized?(d?tr('開けます','Can open'):tr(`このブラウザでは開けません · ${input.codec}`,`Cannot open in this browser · ${input.codec}`)):tr(`未対応の動画形式 · ${input.codec}`,`Unsupported video format · ${input.codec}`));if(input.unsupportedGeometry)setCap('capEncoder','bad',tr('映像の向きに未対応','Unsupported video geometry'));else if(input.unsupportedTimeline)setCap('capEncoder','bad',tr('映像の時刻に未対応','Unsupported frame timing'));else if(input.unsupportedEdit)setCap('capEncoder','bad',tr('編集区間に未対応','Unsupported video edit'));else if(browserCaps.encoder===null)setCap('capEncoder','pending',tr('確認中…','Checking…'));else setCap('capEncoder',browserCaps.encoder?'good':'bad',browserCaps.encoder?tr('保存できます','Can save'):tr('この大きさでは保存できません','Cannot save at this size'))}else{setCap('capDecoder','pending','—');setCap('capEncoder',browserCaps.encoder===false?'bad':'pending',browserCaps.encoder===false?tr('保存機能が利用できません','Saving unavailable'):'—')}}
 function decoderCodecCandidates(codec){let list=[codec];if(/^(hvc1|hev1)\./i.test(codec)&&codec.split('.').length===4)list.push(codec+'.00');return [...new Set(list)]}
 async function checkDecoder(codec,description,width,height){if(!('VideoDecoder'in window))return false;try{let hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),cfg={codec,description,codedWidth:Math.max(2,width|0),codedHeight:Math.max(2,height|0),hardwareAcceleration:hevc?'prefer-hardware':'no-preference'};return (await VideoDecoder.isConfigSupported(cfg)).supported}catch(e){console.warn('VideoDecoder support probe failed',codec,e);return false}}
 async function probeDecoderCodec(codec,description,width,height){for(let candidate of decoderCodecCandidates(codec)){if(await checkDecoder(candidate,description,width,height))return candidate}return null}
 function encoderCodecCandidates(){let list=[];if(input?.h264&&input.codec)list.push(input.codec);list.push('avc1.640034','avc1.640033','avc1.640032','avc1.64002a','avc1.640029','avc1.4d4034','avc1.4d4033','avc1.4d4032','avc1.4d402a','avc1.4d4029','avc1.420034','avc1.420033','avc1.420032','avc1.42002a','avc1.42001f');return [...new Set(list)]}
 async function probeEncoderConfig(w,h,bitrate=3000000){if(!('VideoEncoder'in window))return null;let fps=input?Math.min(60,Math.max(1,input.videoSamples.length/(videoSummaryDuration() || video.duration || 1))):30;for(let codec of encoderCodecCandidates()){let cfg={codec,width:Math.max(2,w&~1),height:Math.max(2,h&~1),bitrate,framerate:fps,latencyMode:'realtime',hardwareAcceleration:'no-preference',avc:{format:'avc'}};try{let r=await VideoEncoder.isConfigSupported(cfg);if(r.supported)return r.config}catch(e){console.debug('VideoEncoder candidate rejected',codec,e)}}return null}
-function updateCompatWarnings(){let box=$('compat');if(!box)return;let warnings=[];if(!browserCaps.api&&!input)warnings.push(tr('このブラウザでは動画の読み込み・保存に必要な機能がそろっていません。','This browser is missing features needed to open or save video.'));if(input){let vt=input.videoTrack,at=input.audioTrack,recognized=input.h264||input.hevc,format=input.hevc?'H.265 / HEVC':'H.264';if(input.unsupportedEdit)warnings.push(tr('この動画の編集区間を安全に再現できないため、書き出しを停止しました。動画編集アプリで必要な区間だけを新しいMP4に再エンコードしてから、開き直してください。','Export is disabled because this video’s edits could expose trimmed footage. Re-encode only the intended section as a new MP4 in a video editor, then open that file.'));else if(!recognized)warnings.push(tr(`この動画の映像形式には対応していません。H.264またはH.265形式のMP4 / MOVを選んでください。（形式: ${vt.codec}）`,`This video format is not supported. Choose an MP4 / MOV with H.264 or H.265 video. (Format: ${vt.codec})`));else if(!('VideoDecoder'in window))warnings.push(tr('このブラウザでは動画を読み込むための機能を利用できません。','This browser cannot use the video-opening feature required by this app.'));else if(!input.decoderOk)warnings.push(tr(`${format}動画ですが、このブラウザ・端末ではこの動画を開けません。（形式: ${vt.codec}）`, `This is ${format} video, but this browser/device cannot open this particular format. (${vt.codec})`));if(input.supported&&!input.encoderOk)warnings.push(tr('動画は開けますが、現在の大きさでは保存できません。1080pまたは720pを試してください。','The video can be opened, but it cannot be saved at the current size. Try 1080p or 720p.'));if(!input.unsupportedEdit&&at&&!input.audioOk)warnings.push(input.audioWarning==='timeline'?tr('この動画の音声または映像の時間情報には対応していないため、保存した動画は音声なしになります。',"This video's audio or video timeline cannot be kept safely, so the saved video will be silent."):tr('この動画の音声はそのまま残せないため、保存した動画は音声なしになります。',"This video's audio cannot be kept safely, so the saved video will be silent."))}box.textContent=warnings.join(' ');box.classList.toggle('hidden',warnings.length===0)}
+function updateCompatWarnings(){let box=$('compat');if(!box)return;let warnings=[];if(!browserCaps.api&&!input)warnings.push(tr('このブラウザでは動画の読み込み・保存に必要な機能がそろっていません。','This browser is missing features needed to open or save video.'));if(input){let vt=input.videoTrack,at=input.audioTrack,recognized=input.h264||input.hevc,format=input.hevc?'H.265 / HEVC':'H.264';if(input.unsupportedGeometry)warnings.push(tr('映像の向きや表示範囲を確認できないため、顔検出と保存はできません。動画編集アプリで表示どおりに新しいMP4を書き出し、開き直してください。','Face detection and export are disabled because the video orientation or visible area cannot be verified. Export a new MP4 as displayed in a video editor, then open it here.'));else if(input.unsupportedTimeline)warnings.push(tr('元の映像とマスクの時刻を一致させられないため、書き出せません。動画編集アプリで必要な区間を新しいMP4に再エンコードしてから開いてください。','Export is disabled because masks cannot be matched to the original frame times. Re-encode the intended footage as a new MP4, then reopen it.'));else if(input.unsupportedEdit)warnings.push(tr('この動画の編集区間を安全に再現できないため、書き出しを停止しました。動画編集アプリで必要な区間だけを新しいMP4に再エンコードしてから、開き直してください。','Export is disabled because this video’s edits could expose trimmed footage. Re-encode only the intended section as a new MP4 in a video editor, then open that file.'));else if(!recognized)warnings.push(tr(`この動画の映像形式には対応していません。H.264またはH.265形式のMP4 / MOVを選んでください。（形式: ${vt.codec}）`,`This video format is not supported. Choose an MP4 / MOV with H.264 or H.265 video. (Format: ${vt.codec})`));else if(!('VideoDecoder'in window))warnings.push(tr('このブラウザでは動画を読み込むための機能を利用できません。','This browser cannot use the video-opening feature required by this app.'));else if(!input.decoderOk)warnings.push(tr(`${format}動画ですが、このブラウザ・端末ではこの動画を開けません。（形式: ${vt.codec}）`, `This is ${format} video, but this browser/device cannot open this particular format. (${vt.codec})`));if(input.supported&&!input.encoderOk)warnings.push(tr('動画は開けますが、現在の大きさでは保存できません。1080pまたは720pを試してください。','The video can be opened, but it cannot be saved at the current size. Try 1080p or 720p.'));if(!input.unsupportedGeometry&&!input.unsupportedTimeline&&!input.unsupportedEdit&&at&&!input.audioOk)warnings.push(input.audioWarning==='presentation'?tr('無効な音声トラックや音量が変更された音声を復元しないよう、音声なしで保存します。','The saved video will be silent to avoid restoring disabled or gain-modified audio.'):input.audioWarning==='trim'?tr('カットされた音声をファイルに残さないため、音声なしで保存します。','The saved video will be silent so it does not contain trimmed audio.'):input.audioWarning==='timeline'?tr('この動画の音声または映像の時間情報には対応していないため、保存した動画は音声なしになります。',"This video's audio or video timeline cannot be kept safely, so the saved video will be silent."):tr('この動画の音声はそのまま残せないため、保存した動画は音声なしになります。',"This video's audio cannot be kept safely, so the saved video will be silent."))}box.textContent=warnings.join(' ');box.classList.toggle('hidden',warnings.length===0)}
 let encoderProbeId=0;
 async function refreshEncoderSupport(){const id=++encoderProbeId, source=input;if(!source){renderCapabilityStatus();updateCompatWarnings();return false}let {w,h}=outputSize(),cfg=await probeEncoderConfig(w,h,bitrateFor(w,h));if(id!==encoderProbeId||input!==source)return false;browserCaps.encoder=!!cfg;browserCaps.encoderCodec=cfg?.codec||null;input.encoderOk=!!cfg;input.encoderConfig=cfg;renderCapabilityStatus();updateCompatWarnings();setExportEnabled(!!(input.supported&&input.encoderOk&&analysisDone));return !!cfg}
 function initBrowserCapabilities(){browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;if(!browserCaps.encoderApi)browserCaps.encoder=false;renderCapabilityStatus()}
@@ -975,18 +1019,51 @@ function certifyVideoClock(track,samples){
  for(const [numerator,denominator] of [[24,1],[25,1],[30,1],[50,1],[60,1],[24000,1001],[30000,1001],[60000,1001]]){const rate=BigInt(numerator),unit=1000000n*BigInt(denominator),rounded=i=>Number((2n*BigInt(i)*unit+rate)/(2n*rate)),duration=rounded(1),media=samples.length*duration;if(!Number.isSafeInteger(media)||media!==track.duration)continue;let valid=true;for(let i=0;i<samples.length;i++){const s=samples[i],time=rounded(i);if(!s||s.timescale!==1000000||s.duration!==duration||!Number.isSafeInteger(s.dts)||s.dts!==time||s.cts!==time){valid=false;break}}if(valid){const end=samples[samples.length-1].cts+duration;if(Number.isSafeInteger(end))return{start:0,end,duration:media,rate:[numerator,denominator]}}}return null
 }
 function restoreVideoTimeline(mp4,track,samples){
- const source=sourceTimelineRecords(mp4,track,samples);if(!source)return{ok:false,samples,span:null};if(!source.fragmented)return{ok:true,samples,span:null};const span=certifyVideoClock(track,source.records);if(span)return{ok:true,samples:samples.map((sample,i)=>({...sample,dts:source.records[i].dts,cts:source.records[i].cts})),span};return{ok:source.records.every((s,i)=>s.dts===samples[i].dts&&s.cts===samples[i].cts),samples,span:null}
+ const source=sourceTimelineRecords(mp4,track,samples);if(!source)return{ok:false,samples,span:null};if(!source.fragmented)return{ok:true,samples,span:null};const span=certifyVideoClock(track,source.records);if(span)return{ok:true,samples:samples.map((sample,i)=>({...sample,dts:source.records[i].dts,cts:source.records[i].cts})),span};return{ok:source.records.every((s,i)=>s.dts===(i?source.records[i-1].dts+source.records[i-1].duration:0)&&s.dts===samples[i].dts&&s.cts===samples[i].cts),samples,span:null}
+}
+// MP4Box exposes truncated integer volume. Read the exact original 8.8
+// gain and track flags from the header: a hidden or muted track must never
+// be re-enabled at full volume by a new muxer.
+async function safePresentationHeader(file,box,trackId,requireUnityGain){
+  try{
+    const offset=box?.start, track=trackId!==null;
+    if(!Number.isSafeInteger(offset)||offset<0||offset>file.size-8)return false;
+    const view=new DataView(await file.slice(offset,offset+128).arrayBuffer());
+    const size32=view.getUint32(0),extended=size32===1,base=extended?16:8;
+    const length=extended?Number(view.getBigUint64(8)):size32;
+    if(view.getUint32(4)!==(track?0x746b6864:0x6d766864)||length>file.size-offset||length!==box.size)return false;
+    const version=view.getUint8(base);
+    if(version!==0&&version!==1)return false;
+    const gain=base+(track?(version?48:36):(version?36:24));
+    if(length<gain+2||view.byteLength<gain+2)return false;
+    if(track&&((view.getUint32(base)&3)!==3||view.getUint32(base+(version?20:12))!==trackId))return false;
+    return !requireUnityGain||view.getUint16(gain)===0x0100;
+  }catch{return false}
 }
 async function parseMp4(f,media=video){
  // Keep analysis local until parsing succeeds, even when another movie is already open.
  let input;
- return new Promise((resolve,reject)=>{let mp4=MP4Box.createFile(true),videoSamples=[],audioSamples=[],info=null,ready=false,readingDone=false;mp4.onError=(m,e)=>reject(new Error(`${m}: ${e}`));mp4.onReady=async movie=>{try{info=movie;let vt=movie.videoTracks?.[0];if(!vt)throw new Error(tr('映像トラックがありません','No video track found'));let at=movie.audioTracks?.[0]||null;let vtrak=mp4.getTrackById(vt.id),vEntry=vtrak.mdia.minf.stbl.stsd.entries[0],aEntry=at?mp4.getTrackById(at.id).mdia.minf.stbl.stsd.entries[0]:null;let codec=vt.codec,desc=vEntry.avcC?serializeBoxPayload(vEntry.avcC):(vEntry.hvcC?serializeBoxPayload(vEntry.hvcC):undefined);let h264=/^(avc1|avc3)(?:\.|$)/i.test(codec),hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),recognized=h264||hevc;let decoderCodec=recognized?await probeDecoderCodec(codec,desc,vt.video.width,vt.video.height):null,decoderOk=!!decoderCodec,supported=!!(recognized&&decoderOk),rotation=rotationFromTrackMatrix(vt.matrix),codedW=vt.video.width,codedH=vt.video.height;if(rotation===0&&media.videoWidth===codedH&&media.videoHeight===codedW&&codedW!==codedH)rotation=90;let rotated=rotation===90||rotation===270,displayW=rotated?codedH:codedW,displayH=rotated?codedW:codedH,browserVideoOriented=media.videoWidth===displayW&&media.videoHeight===displayH;input={info:movie,videoTrack:vt,audioTrack:at,videoSampleEntry:vEntry,audioSampleEntry:aEntry,videoSamples,audioSamples,supported,codec,decoderCodec,h264,hevc,decoderOk,encoderOk:false,encoderConfig:null,rotation,displayWidth:displayW,displayHeight:displayH,browserVideoOriented};mp4.setExtractionOptions(vt.id,'video',{nbSamples:250});if(at)mp4.setExtractionOptions(at.id,'audio',{nbSamples:500});mp4.start();ready=true;if(readingDone)finish()}catch(e){reject(e)}};
+ return new Promise((resolve,reject)=>{let mp4=MP4Box.createFile(true),videoSamples=[],audioSamples=[],info=null,ready=false,readingDone=false;mp4.onError=(m,e)=>reject(new Error(`${m}: ${e}`));mp4.onReady=async movie=>{try{info=movie;let vt=movie.videoTracks?.[0];if(!vt)throw new Error(tr('映像トラックがありません','No video track found'));let at=movie.audioTracks?.[0]||null;let vtrak=mp4.getTrackById(vt.id),vEntry=vtrak.mdia.minf.stbl.stsd.entries[0],aEntry=at?mp4.getTrackById(at.id).mdia.minf.stbl.stsd.entries[0]:null;let codec=vt.codec,desc=vEntry.avcC?serializeBoxPayload(vEntry.avcC):(vEntry.hvcC?serializeBoxPayload(vEntry.hvcC):undefined);let h264=/^(avc1|avc3)(?:\.|$)/i.test(codec),hevc=/^(hvc1|hev1)(?:\.|$)/i.test(codec),recognized=h264||hevc;let decoderCodec=recognized?await probeDecoderCodec(codec,desc,vt.video.width,vt.video.height):null,decoderOk=!!decoderCodec,geometry=trackGeometry(vtrak.tkhd?.matrix,vt.video.width,vt.video.height);
+ const movieGeometry=trackGeometry(mp4.moov?.mvhd?.matrix,vt.video.width,vt.video.height);
+ // Native playback and WebCodecs must both select the same video and canvas.
+ const videoPresentationOk=await safePresentationHeader(f,vtrak.tkhd,vt.id,false);
+ const atrak=at?mp4.getTrackById(at.id):null;
+ const audioSourcePresentationOk=!!(atrak&&atrak.mdia.minf.stbl.stsd.entries.length===1&&
+   await safePresentationHeader(f,atrak.tkhd,at.id,true)&&await safePresentationHeader(f,mp4.moov?.mvhd,null,true));
+ const unsupportedGeometry=!videoPresentationOk||!geometry||!movieGeometry?.identity||movie.videoTracks.length!==1||
+   !fullFrameSampleEntry(vtrak.mdia.minf.stbl.stsd.entries,vt.video.width,vt.video.height);
+ input={info:movie,videoTrack:vt,audioTrack:at,videoSampleEntry:vEntry,audioSampleEntry:aEntry,audioSourcePresentationOk,videoSamples,audioSamples,supported:!!(recognized&&decoderOk&&!unsupportedGeometry),codec,decoderCodec,h264,hevc,decoderOk,encoderOk:false,encoderConfig:null,unsupportedGeometry,geometry,trackHeaderStart:vtrak.tkhd?.start,displayWidth:geometry?.w||media.videoWidth,displayHeight:geometry?.h||media.videoHeight};mp4.setExtractionOptions(vt.id,'video',{nbSamples:250});if(at)mp4.setExtractionOptions(at.id,'audio',{nbSamples:500});mp4.start();ready=true;if(readingDone)finish()}catch(e){reject(e)}};
  mp4.onSamples=(id,user,samples)=>{let dest=user==='video'?videoSamples:user==='audio'?audioSamples:null;if(dest){for(let x of samples)dest.push({data:new Uint8Array(x.data),is_sync:x.is_sync,cts:x.cts,dts:x.dts,duration:x.duration,timescale:x.timescale,number:x.number})}if(samples.length)mp4.releaseUsedSamples(id,samples[samples.length-1].number+1)};
  function finish(){try{mp4.flush();
    if (!videoSamples.length) throw new Error(tr('読み込める映像がありません','No readable video samples'));
    const timeline=restoreVideoTimeline(mp4,input.videoTrack,videoSamples);input.videoSamples=timeline.samples;input.videoClockSpan=timeline.span;
    input.videoStartTicks=videoStartTicks(input.videoTrack,timeline.samples,input.info.timescale);
-   if (input.videoStartTicks === null || (!timeline.ok && input.videoTrack.edits?.length)) {
+   if (!timeline.ok || input.info.videoTracks.length!==1) {
+     // Extraction can close gaps between fragments, even with no audio or edit list.
+     // Never bind a mask to these reconstructed timestamps.
+     input.unsupportedTimeline = true;
+     input.supported = false;
+   } else if (input.videoStartTicks === null) {
      input.unsupportedEdit = true;
      input.supported = false;
    }
@@ -1018,16 +1095,61 @@ function renderSourceInfo(){
   const parts = [`${codec} · ${resolution}`, fmt(videoSummaryDuration())];
   if (input.audioTrack) parts.push(tr('音声あり','audio'));
   $('meta').textContent = `${(file.size/1048576).toFixed(1)} MB · ${parts.join(' · ')}`;
-  if (input.unsupportedEdit) $('analysisStatus').textContent = tr('編集区間を安全に再現できないため、顔検出と保存はできません。','These edits prevent safe face detection and export.');
+  if (input.unsupportedGeometry) $('analysisStatus').textContent = tr('映像の向きや表示範囲を確認できません。','The video orientation or visible area could not be verified.');
+  else if (input.unsupportedTimeline) $('analysisStatus').textContent = tr('元のコマの時刻を確認できないため、顔検出と保存はできません。','Frame timing cannot be verified. Face detection and export are disabled.');
+  else if (input.unsupportedEdit) $('analysisStatus').textContent = tr('編集区間を安全に再現できないため、顔検出と保存はできません。','These edits prevent safe face detection and export.');
   else if (!input.supported) $('analysisStatus').textContent = tr('この動画はこのブラウザで読み込めません。上の対応状況を確認してください。','This video cannot be opened in this browser. Check the compatibility status above.');
   else if (pendingAutoAnalyze) $('analysisStatus').textContent = tr('動画を読み込みました。顔を自動で探します…','Video opened. Finding faces automatically…');
   updateCompatWarnings();
 }
 
+// Replacing 36 local metadata bytes leaves the original File, MP4 samples and
+// audio unchanged. Verify the header on disk, not just a parser-derived offset.
+async function codedPlaybackBlob(file,parsed){
+  const offset=parsed.trackHeaderStart;
+  if(!Number.isSafeInteger(offset)||offset<0||offset>file.size-84)throw Error('Invalid video track header');
+  const header=new DataView(await file.slice(offset,offset+112).arrayBuffer());
+  if(header.getUint32(4)!==0x746b6864)throw Error('Missing video track header');
+  const size32=header.getUint32(0),extended=size32===1,base=extended?16:8;
+  const length=extended?Number(header.getBigUint64(8)):size32;
+  const v=header.getUint8(base),pos=base+(v===1?52:40);
+  if((v!==0&&v!==1)||length!==pos+44||length>file.size-offset||header.byteLength<length||
+     header.getUint32(base+(v===1?20:12))!==parsed.videoTrack.id)throw Error('Invalid video track header');
+  const identity=new Uint8Array(36),view=new DataView(identity.buffer);
+  for(let i=0;i<9;i++){
+    if(header.getInt32(pos+i*4)!==parsed.geometry.matrix[i])throw Error('Video track matrix mismatch');
+    view.setInt32(i*4,i===0||i===4?65536:i===8?0x40000000:0);
+  }
+  return new Blob([file.slice(0,offset+pos),identity,file.slice(offset+pos+36)],{type:file.type||'video/mp4'});
+}
+async function prepareGeometryPlayback(file,media,parsed,url){
+  const g=parsed.geometry;
+  if(!parsed.supported||!g)return url;
+  let nextUrl=url;
+  if(!g.identity){
+    try{
+      nextUrl=URL.createObjectURL(await codedPlaybackBlob(file,parsed));
+      await new Promise((resolve,reject)=>{
+        const clear=()=>{media.onloadeddata=media.onerror=null};
+        media.onloadeddata=()=>{clear();resolve()};
+        media.onerror=()=>{clear();reject(Error('Cannot open coded preview'))};
+        media.src=nextUrl;media.load();
+      });
+    }catch{
+      parsed.unsupportedGeometry=true;parsed.supported=false;
+    }
+    if(nextUrl!==url)URL.revokeObjectURL(url);
+  }
+  // Anamorphic/cropped/surprisingly oriented native video is not proof of the
+  // same visible area. Do not guess a transform from the width and height.
+  if(media.videoWidth!==g.cw||media.videoHeight!==g.ch){parsed.unsupportedGeometry=true;parsed.supported=false}
+  return nextUrl;
+}
+
 async function prepareReplacement(f){
   if(!f.size)throw new Error(tr('動画を開けません','Could not open video'));
   const media=document.createElement('video');
-  const url=URL.createObjectURL(f);
+  let url=URL.createObjectURL(f);
   let accepted=false;
   try{
     media.playsInline=true;
@@ -1039,8 +1161,12 @@ async function prepareReplacement(f){
       media.src=url;
     });
     const parsed=await parseMp4(f,media);
-    if(!parsed.supported)throw new Error(tr('この動画は編集できません','This video cannot be edited'));
-    if((tracks.some(track=>track.manual||!track.enabled)||deletionHistory.length)&&
+    url=await prepareGeometryPlayback(f,media,parsed,url);
+    if (!parsed.supported) {
+      const reason = parsed.unsupportedGeometry ? 'geometry' : (parsed.unsupportedTimeline || parsed.unsupportedEdit) ? 'timeline' : 'format';
+      throw Object.assign(new Error('Unsupported replacement'), {replacementReason:reason});
+    }
+    if((reviewEdited||tracks.some(track=>track.manual)||deletionHistory.length)&&
        !window.confirm(tr('動画を変更すると現在のマスクと編集履歴は消えます。変更しますか？','Changing videos will discard the current masks and edit history. Change videos?')))return null;
     accepted=true;
     return {media,url,parsed};
@@ -1054,20 +1180,24 @@ async function prepareReplacement(f){
 }
 
 async function loadFile(f){
- if(busy)return;
+ if(busy||rechecking)return;
  let prepared;
  if(fileUrl&&file&&input?.videoTrack){
    busy=true;
    try{
      prepared=await prepareReplacement(f);
    }catch(e){
-     toast(tr('動画を変更できませんでした。元の編集を残しました。','Cannot change videos. Your previous edits are still here.'));
+     const action = e.replacementReason === 'geometry' ? tr('表示どおりの向きで動画を書き直してください。','Re-encode the video in its displayed orientation.') :
+       e.replacementReason === 'timeline' ? tr('時間軸を確認できません。動画を書き直してください。','Could not verify the timeline. Re-encode the video first.') :
+       tr('別のMP4 / MOVを選択してください。','Choose another MP4 or MOV.');
+     toast(tr('動画を変更できませんでした。元の編集を残しました。','Cannot change videos. Your previous edits are still here. ') + action);
    }finally{
      busy=false;
    }
    if(!prepared)return;
  }
  resetReviewHistory();
+ reviewEdited = false;
  clearExportResult();
  busy=true;switchingVideo=true;fileLoadFailed=false;pendingAutoAnalyze=false;manualMode=false;drag=null;video.pause();stopPlaybackPreview();clearReviewFrame();analysisFrameInfo.clear();lastRenderTime=-1;canvas.classList.remove('manual-editing','manual-active');analysisDone=false;setExportEnabled(false);tracks=[];nextTrackId=1;selectedTrackId=null;input=null;$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');browserCaps.encoder=null;browserCaps.encoderCodec=null;if(canvas.width&&canvas.height){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#15171a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}$('seek').value=0;$('seek').max=0;$('time').textContent='0:00 / 0:00';$('marks').innerHTML='';$('analysisBar').style.width='0%';setAnalysisPreviewProgress(false,0);renderTracks();renderCapabilityStatus();$('analyze').disabled=true;$('redetectFrame').disabled=true;$('export').disabled=true;$('transport').classList.add('hidden');$('tracksPanel').classList.add('hidden');$('compat').classList.add('hidden');setManualEnabled(false);$('fileName').textContent=f.name;$('fileName').title=f.name;renderSourceInfo();try{if(!mp4boxReady)mp4boxReady=initMp4Box();await mp4boxReady;file=f;
    if(prepared){
@@ -1089,7 +1219,7 @@ async function loadFile(f){
    sourceBase=(f.name||'video').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')||'video';$('outputName').value=`${sourceBase}-redacted.mp4`;
    if(!prepared){video.preload='auto';video.src=fileUrl;video.load();await new Promise((res,rej)=>{let done=false,finish=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);res()},onData=()=>finish(),onError=()=>{if(done)return;done=true;video.removeEventListener('loadeddata',onData);video.removeEventListener('error',onError);rej(new Error(tr('動画を開けません','Could not open video')))};video.addEventListener('loadeddata',onData);video.addEventListener('error',onError)});}
    video.currentTime=0;canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('seek').max=video.duration;$('seek').value=0;$('transport').classList.remove('hidden');$('viewer').classList.remove('empty');$('viewer').classList.add('has-video');setManualEnabled(false);drawPreview(true,0);
-   input=prepared?prepared.parsed:await parseMp4(f);refreshAudioSupport();let dd=displayDims();canvas.width=dd.w;canvas.height=dd.h;
+   input=prepared?prepared.parsed:await parseMp4(f);if(!prepared)fileUrl=await prepareGeometryPlayback(f,video,input,fileUrl);refreshAudioSupport();let dd=displayDims();canvas.width=dd.w;canvas.height=dd.h;
    browserCaps.decoderApi=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.VideoFrame);browserCaps.encoderApi=!!(window.VideoEncoder&&window.VideoFrame);browserCaps.api=browserCaps.decoderApi&&browserCaps.encoderApi;renderCapabilityStatus();await refreshEncoderSupport();
    $('analyze').disabled=!(session&&input.supported);setManualEnabled(!!input.supported);$('redetectFrame').disabled=!(session&&input.supported);setExportEnabled(false);pendingAutoAnalyze=!!input.supported;renderSourceInfo();drawPreview(true)
  }catch(e){console.error(e);input=null;file=null;if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=''}video.removeAttribute('src');video.load();$('viewer').classList.remove('has-video');$('viewer').classList.add('empty');$('transport').classList.add('hidden');setManualEnabled(false);
@@ -1105,7 +1235,7 @@ async function loadFile(f){
  }finally{switchingVideo=false;busy=false;startAutoAnalysisIfReady()}}
 function setManualEnabled(ok){let enabled=!!(ok&&input?.supported);$('manual').disabled=!enabled;$('quickManual').disabled=!enabled}
 function setExportEnabled(ok){
-  const enabled = Boolean(ok && input?.supported && input?.encoderOk && !busy);
+  const enabled = Boolean(ok && input?.supported && input?.encoderOk && !busy && !rechecking);
   $('export').disabled = !enabled;
   mobileBottom?.setEnabled('save',enabled);
   updateReviewAvailability();
@@ -1120,7 +1250,9 @@ function analysisResultLabel(){
   return candidates ? label + tr(` 一瞬だけ検出した候補が${candidates}件あります。`, ` Brief detections to review: ${candidates}.`) : label;
 }
 async function analyzeVideo(){
-  if (!input?.supported || !session || busy) return;
+  if (!input?.supported || !session || busy || rechecking) return;
+  const settings = readDetectionSettings();
+  if (!settings) return;
   resetReviewHistory();
   if (!tracks.some(track => track.id === selectedTrackId && track.manual)) selectedTrackId = null;
   pendingAutoAnalyze = false;
@@ -1131,13 +1263,13 @@ async function analyzeVideo(){
   clearReviewFrame();
   analysisFrameInfo.clear();
   $('analyze').disabled = $('redetectFrame').disabled = true;
-  $('detectFps').disabled = true;
+  lockDetectionSettings(true);
   setExportEnabled(false);
   tracks = tracks.filter(t => t.manual);
   renderTracks();
   renderMarks();
 
-  const rate = $('detectFps').value, everyFrame = rate === 'all';
+  const rate = settings.rate, everyFrame = rate === 'all';
   // Keep the standard tracking windows when scanning every decoded frame.
   const fps = Number(rate) || 5, interval = 1e6/fps, lastUs = lastVideoFrameTimeUs();
   const total = everyFrame ? input.videoSamples.length : Math.max(1,Math.ceil(video.duration*fps)+1);
@@ -1147,7 +1279,7 @@ async function analyzeVideo(){
   $('analysisBar').style.width = '0%';
   setAnalysisPreviewProgress(true,0);
   try {
-    const buffer = createDetectionBuffer();
+    const buffer = createDetectionBuffer(settings);
     decoder = new VideoDecoder({
       output(frame){
         if (!analysisActive || decodeError) {frame.close();return}
@@ -1212,7 +1344,7 @@ async function analyzeVideo(){
     renderTracks();
     setAnalysisPreviewProgress(false);
     $('analyze').disabled = $('redetectFrame').disabled = !(session && input?.supported);
-    $('detectFps').disabled = false;
+    lockDetectionSettings(false);
     setExportEnabled(analysisDone);
     renderReviewState(currentTime());
     if (analysisDone) queueMicrotask(() => startContinuousReviewPlayback(true,true));
@@ -1229,13 +1361,59 @@ function currentTime(){
   return video.currentTime;
 }
 function sourceDims(){return{w:input?.videoTrack?.video?.width||video.videoWidth||canvas.width,h:input?.videoTrack?.video?.height||video.videoHeight||canvas.height}}
-function normalizeRotation(v){v=Math.round((+v||0)/90)*90;return((v%360)+360)%360}
-function rotationFromTrackMatrix(matrix){if(!matrix||matrix.length<5)return 0;let a=(+matrix[0]||0)/65536,b=(+matrix[1]||0)/65536;if(Math.hypot(a,b)<.2)return 0;return normalizeRotation(Math.atan2(b,a)*180/Math.PI)}
+// A crop or unequal pixel aspect can leave the reported width unchanged. A
+// decoder configured from only the first stsd cannot certify a later switch.
+function fullFrameSampleEntry(entries,w,h){
+  if(entries?.length!==1)return false;
+  const {pasp,clap}=entries[0];
+  if(pasp&&(!(pasp.hSpacing>0)||pasp.hSpacing!==pasp.vSpacing))return false;
+  if(!clap)return true;
+  return clap.cleanApertureWidthD>0&&clap.cleanApertureHeightD>0&&clap.horizOffD>0&&clap.vertOffD>0&&
+    clap.cleanApertureWidthN===w*clap.cleanApertureWidthD&&clap.cleanApertureHeightN===h*clap.cleanApertureHeightD&&
+    clap.horizOffN===0&&clap.vertOffN===0;
+}
+// ISO BMFF 16.16 orthogonal track transforms. Never round a scale, shear or
+// perspective transform into a rotation. Translation may be omitted (as in
+// FFmpeg) or may place the transformed rectangle at the movie origin.
+function trackGeometry(matrix,cw,ch){
+  if(matrix?.length!==9||!Number.isInteger(cw)||cw<=0||!Number.isInteger(ch)||ch<=0)return null;
+  const m=Array.from(matrix,n=>n|0),a=m[0]/65536,b=m[1]/65536,c=m[3]/65536,d=m[4]/65536;
+  if(m[2]!==0||m[5]!==0||m[8]!==0x40000000||![a,b,c,d].every(n=>n===0||n===1||n===-1)
+     ||a*a+b*b!==1||c*c+d*d!==1||a*c+b*d!==0)return null;
+  const e=-Math.min(0,a*cw,c*ch),f=-Math.min(0,b*cw,d*ch);
+  if((m[6]!==0||m[7]!==0)&&(m[6]!==e*65536||m[7]!==f*65536))return null;
+  return {a,b,c,d,e,f,w:a?cw:ch,h:d?ch:cw,cw,ch,matrix:m,identity:a===1&&d===1};
+}
 function displayDims(){if(input?.displayWidth&&input?.displayHeight)return{w:input.displayWidth,h:input.displayHeight};return{w:video.videoWidth||canvas.width||1,h:video.videoHeight||canvas.height||1}}
-function codedBoxToDisplay(b){if(!b)return null;let {w:W,h:H}=sourceDims(),r=input?.rotation||0;if(r===90)return{x:H-(b.y+b.h),y:b.x,w:b.h,h:b.w,score:b.score};if(r===180)return{x:W-(b.x+b.w),y:H-(b.y+b.h),w:b.w,h:b.h,score:b.score};if(r===270)return{x:b.y,y:W-(b.x+b.w),w:b.h,h:b.w,score:b.score};return{x:b.x,y:b.y,w:b.w,h:b.h,score:b.score}}
-function displayBoxToCoded(b){if(!b)return null;let {w:W,h:H}=sourceDims(),r=input?.rotation||0;if(r===90)return{x:b.y,y:H-(b.x+b.w),w:b.h,h:b.w,score:b.score};if(r===180)return{x:W-(b.x+b.w),y:H-(b.y+b.h),w:b.w,h:b.h,score:b.score};if(r===270)return{x:W-(b.y+b.h),y:b.x,w:b.h,h:b.w,score:b.score};return{x:b.x,y:b.y,w:b.w,h:b.h,score:b.score}}
-function drawOrientedSource(targetCtx,source,w,h){let r=input?.rotation||0;targetCtx.save();targetCtx.setTransform(1,0,0,1,0,0);targetCtx.clearRect(0,0,w,h);if(r===90){targetCtx.translate(w,0);targetCtx.rotate(Math.PI/2);targetCtx.drawImage(source,0,0,h,w)}else if(r===180){targetCtx.translate(w,h);targetCtx.rotate(Math.PI);targetCtx.drawImage(source,0,0,w,h)}else if(r===270){targetCtx.translate(0,h);targetCtx.rotate(-Math.PI/2);targetCtx.drawImage(source,0,0,h,w)}else targetCtx.drawImage(source,0,0,w,h);targetCtx.restore()}
-function drawPreviewSource(source){let dd=displayDims();if(source===video&&input?.browserVideoOriented!==false){ctx.drawImage(source,0,0,canvas.width,canvas.height);return}drawOrientedSource(ctx,source,canvas.width,canvas.height)}
+function transformBox(box,a,b,c,d,e,f){
+  if(!box)return null;
+  const x=a*box.x+c*box.y+e,y=b*box.x+d*box.y+f,dx=a*box.w+c*box.h,dy=b*box.w+d*box.h;
+  return {x:Math.min(x,x+dx),y:Math.min(y,y+dy),w:Math.abs(dx),h:Math.abs(dy),score:box.score};
+}
+function codedBoxToDisplay(box){
+  const g=input?.geometry;return g?transformBox(box,g.a,g.b,g.c,g.d,g.e,g.f):box;
+}
+function displayBoxToCoded(box){
+  const g=input?.geometry;return g?transformBox(box,g.a,g.c,g.b,g.d,-g.a*g.e-g.b*g.f,-g.c*g.e-g.d*g.f):box;
+}
+// The detector, native playback, exact decoded frame and export all draw the
+// same coded pixels. The only difference is where the display rectangle fits.
+function drawGeometry(target,source,x,y,width,height){
+  const g=input?.geometry;
+  if(!g||g.identity){target.drawImage(source,x,y,width,height);return}
+  target.save();
+  try{
+    target.translate(x,y);target.scale(width/g.w,height/g.h);
+    target.transform(g.a,g.b,g.c,g.d,g.e,g.f);target.drawImage(source,0,0,g.cw,g.ch);
+  }finally{target.restore()}
+}
+function drawOrientedSource(target,source,w,h){
+  target.clearRect(0,0,w,h);drawGeometry(target,source,0,0,w,h);
+}
+function drawPreviewSource(source){
+  if(!input?.supported){ctx.drawImage(source,0,0,canvas.width,canvas.height);return}
+  drawOrientedSource(ctx,source,canvas.width,canvas.height);
+}
 function fmtPts(t){
   const ms = Number.isFinite(t) ? Math.max(0,Math.round(t*1000)) : 0;
   return `${Math.floor(ms/60000)}:${((ms%60000)/1000).toFixed(3).padStart(6,'0')}`;
@@ -1306,7 +1484,7 @@ function drawEffect(targetCtx,b,scaleX,scaleY,style){
  }
  targetCtx.restore();
 }
-function drawPreview(force=false,mediaTime=null){if(!file||!video.videoWidth)return;let t=Number.isFinite(mediaTime)?mediaTime:currentTime();if(!force&&Math.abs(t-lastRenderTime)<.005&&!drag)return;lastRenderTime=t;let dd=displayDims();if(canvas.width!==dd.w||canvas.height!==dd.h){canvas.width=dd.w;canvas.height=dd.h}let exactSource=video.paused&&reviewFrame&&Number.isFinite(reviewFrameTime)&&Math.abs(reviewFrameTime-t)<.002?reviewFrame:video;try{drawPreviewSource(exactSource)}catch{try{ctx.drawImage(video,0,0,canvas.width,canvas.height)}catch{}}let sx=canvas.width/dd.w,sy=canvas.height/dd.h,style=readMaskStyle();for(let track of tracks){let b=boxAt(track,t);if(b)drawEffect(ctx,codedBoxToDisplay(b),sx,sy,style)}
+function drawPreview(force=false,mediaTime=null){if(!file||!video.videoWidth)return;let t=Number.isFinite(mediaTime)?mediaTime:currentTime();if(!force&&Math.abs(t-lastRenderTime)<.005&&!drag)return;lastRenderTime=t;let dd=displayDims();if(canvas.width!==dd.w||canvas.height!==dd.h){canvas.width=dd.w;canvas.height=dd.h}let exactSource=video.paused&&reviewFrame&&Number.isFinite(reviewFrameTime)&&Math.abs(reviewFrameTime-t)<.002?reviewFrame:video;try{drawPreviewSource(exactSource)}catch{ctx.clearRect(0,0,canvas.width,canvas.height)}let sx=canvas.width/dd.w,sy=canvas.height/dd.h,style=readMaskStyle();for(let track of tracks){let b=boxAt(track,t);if(b)drawEffect(ctx,codedBoxToDisplay(b),sx,sy,style)}
  let st=tracks.find(x=>x.id===selectedTrackId);if(st){let b=boxAt(st,t,true);if(b){let p=paddedBox(codedBoxToDisplay(b),0);ctx.save();ctx.strokeStyle='#ffbf2f';ctx.lineWidth=Math.max(2,canvas.width/500);ctx.setLineDash([8,6]);ctx.strokeRect(p.x*sx,p.y*sy,p.w*sx,p.h*sy);ctx.restore()}}
  $('seek').value=t;$('time').textContent=`${fmt(t)} / ${fmt(video.duration)}`;renderReviewState(t)}
 function stopPlaybackPreview(){if(videoFrameCallback&&typeof video.cancelVideoFrameCallback==='function'){try{video.cancelVideoFrameCallback(videoFrameCallback)}catch{}videoFrameCallback=0}if(raf){cancelAnimationFrame(raf);raf=0}}
@@ -1353,19 +1531,50 @@ async function startContinuousReviewPlayback(restart=false,automatic=false){if(!
 async function toggleReviewPlayback(){if(!file||busy)return;if(!video.paused){video.pause();return}await startContinuousReviewPlayback(false,false)}
 function stepFrame(dir){if(!file||busy)return;video.pause();let refs=frameRefs();if(!refs.length)return;let t=currentTime(),eps=.0005,lo=0,hi=refs.length;while(lo<hi){let m=(lo+hi)>>1;if(refs[m].t<t-eps)lo=m+1;else hi=m}let idx=lo;if(dir>0){if(idx<refs.length&&Math.abs(refs[idx].t-t)<=.002)idx++;idx=Math.min(refs.length-1,idx)}else{if(idx>=refs.length||refs[idx].t>=t-eps)idx--;idx=Math.max(0,idx)}showExactFrameAt(refs[idx].t)}
 function seekReviewTo(t,exact=true){if(!file)return;video.pause();stopPlaybackPreview();let target=clamp(+t||0,0,Math.max(0,video.duration||videoEndTime()));$('seek').value=target;if(exact){showExactFrameAt(target);return}clearReviewFrame();video.currentTime=target;renderReviewState(target)}
-function applyRedetectionAt(t,dets){
+function applyRedetectionAt(t,dets,fps=5){
+ reviewEdited = true;
  resetReviewHistory();
- let fps=+$('detectFps').value||5,maxGap=Math.max(.65,2.2/fps),tol=Math.max(.001,(nearestFrameRef(t)?.s?.duration||1)/(nearestFrameRef(t)?.s?.timescale||1000)*.35),auto=tracks.filter(x=>!x.manual),preds=[];for(let trk of auto){trk.keyframes=trk.keyframes.filter(k=>!k.synthetic);if(!trk.keyframes.length)continue;trk.keyframes.sort((a,b)=>a.t-b.t);trk.first=trk.keyframes[0].t;trk.last=trk.keyframes[trk.keyframes.length-1].t;if(t>=trk.first-maxGap&&t<=trk.last+maxGap){let b=keyframeBoxAt(trk,t,'linear');if(b)preds.push({track:trk,box:b})}}
+ let maxGap=Math.max(.65,2.2/fps),tol=Math.max(.001,(nearestFrameRef(t)?.s?.duration||1)/(nearestFrameRef(t)?.s?.timescale||1000)*.35),auto=tracks.filter(x=>!x.manual),preds=[];for(let trk of auto){trk.keyframes=trk.keyframes.filter(k=>!k.synthetic);if(!trk.keyframes.length)continue;trk.keyframes.sort((a,b)=>a.t-b.t);trk.first=trk.keyframes[0].t;trk.last=trk.keyframes[trk.keyframes.length-1].t;if(t>=trk.first-maxGap&&t<=trk.last+maxGap){let b=keyframeBoxAt(trk,t,'linear');if(b)preds.push({track:trk,box:b})}}
  for (const track of auto) {
    const kept = track.keyframes.filter(k => Math.abs(k.t-t) > tol);
    if (kept.length !== track.keyframes.length) track.reviewed = false;
    track.keyframes = kept;
  }
  let pairs=[];for(let pi=0;pi<preds.length;pi++)for(let di=0;di<dets.length;di++){let sc=matchScore(preds[pi].box,dets[di]);if(sc>.14)pairs.push({sc,pi,di})}pairs.sort((a,b)=>b.sc-a.sc);let usedP=new Set(),usedD=new Set();for(let p of pairs){if(usedP.has(p.pi)||usedD.has(p.di))continue;let trk=preds[p.pi].track;trk.reviewed=false;trk.keyframes.push({...dets[p.di],t,forced:true});usedP.add(p.pi);usedD.add(p.di)}for(let i=0;i<dets.length;i++)if(!usedD.has(i)){let trk=newTrack(false);trk.keyframes.push({...dets[i],t,forced:true});trk.first=trk.last=t}tracks=tracks.filter(tk=>tk.manual||tk.keyframes.length);compactTracks(fps)}
-async function redetectCurrentFrame(){if(!input?.supported||!session||busy||reviewDecoding)return;video.pause();$('redetectFrame').disabled=true;let r=null,owned=null;try{r=await showExactFrameAt(frameRangeAt(currentTime()).first);if(!r||!reviewFrame)return;owned=reviewFrame.clone();
- const token=reviewDecodeToken, t=reviewFrameTime, dets=await detectFrame(owned);
- if (token !== reviewDecodeToken || busy) return;
- applyRedetectionAt(t,dets);setAnalysisFrameInfo(Math.round(t*1e6),dets.length,'redetect');$('tracksPanel').classList.remove('hidden');renderTracks();renderMarks();drawPreview(true,t);toast(tr(`この場面の顔を探し直しました（${dets.length}人）。`,`Checked faces again here (${dets.length} face${dets.length===1?'':'s'}).`))}catch(e){console.error(e);toast(tr('顔の探し直しに失敗: ','Re-check failed: ')+e.message)}finally{if(owned)owned.close();$('redetectFrame').disabled=!(session&&input?.supported)||busy;renderReviewState(currentTime())}}
+async function redetectCurrentFrame(){
+  if (!input?.supported || !session || busy || rechecking || reviewDecoding) return;
+  const settings = readDetectionSettings();
+  if (!settings) return;
+  video.pause();
+  rechecking = true;
+  setExportEnabled(false);
+  lockDetectionSettings(true);
+  $('analyze').disabled = $('redetectFrame').disabled = true;
+  let owned;
+  try {
+    const r = await showExactFrameAt(frameRangeAt(currentTime()).first);
+    if (!r || !reviewFrame) return;
+    owned = reviewFrame.clone();
+    const token = reviewDecodeToken, t = reviewFrameTime;
+    const dets = await detectFrame(owned,createDetectionBuffer(settings));
+    if (token !== reviewDecodeToken || busy) return;
+    applyRedetectionAt(t,dets,Number(settings.rate)||5);
+    setAnalysisFrameInfo(Math.round(t*1e6),dets.length,'redetect');
+    $('tracksPanel').classList.remove('hidden');
+    renderTracks(); renderMarks(); drawPreview(true,t);
+    toast(tr(`この場面の顔を探し直しました（${dets.length}人）。`,`Checked faces again here (${dets.length} face${dets.length===1?'':'s'}).`));
+  } catch (e) {
+    console.error(e); toast(tr('顔の探し直しに失敗: ','Re-check failed: ')+e.message);
+  } finally {
+    owned?.close();
+    rechecking = false;
+    setExportEnabled(analysisDone);
+    lockDetectionSettings(false);
+    $('analyze').disabled = $('redetectFrame').disabled = !(session&&input?.supported)||busy;
+    renderReviewState(currentTime());
+    startAutoAnalysisIfReady();
+  }
+}
 function bindSourcePlayback(media){
   const on=(event,fn)=>media.addEventListener(event,()=>{if(media===video)fn()});
   on('play',()=>{updatePlayButton();startPlaybackPreview()});
@@ -1429,6 +1638,7 @@ function needsReview(track){
   return reviewTarget(track) && !(track.enabled && track.reviewed);
 }
 function setTrackEnabled(track, enabled){
+  reviewEdited = true;
   track.enabled = enabled;
   // Choosing to hide a pending candidate is itself an explicit decision.
   if (!track.manual) track.reviewed = Boolean(track.candidate && enabled);
@@ -1526,6 +1736,7 @@ function renderReviewActions(track){
 function markReviewed(){
   const track = tracks.find(item => item.id === selectedTrackId);
   if (!canReview(track) || !track.enabled) return;
+  reviewEdited = true;
   track.reviewed = !track.reviewed;
   renderMarks();
   if (track.reviewed && tracks.some(needsReview)) nextReviewTrack();
@@ -1592,6 +1803,7 @@ function removeTracks(matches, dismissed = false){
     return false;
   });
   if (!removed.length) return;
+  reviewEdited = true;
   const selected = removed.find(item => item.track.id === selectedTrackId)?.track;
   // Keep only the removed paths, in their original order. A bulk clear is one undo.
   deletionHistory.push({removed, selected, dismissed, style: maskStyleKey});
@@ -1763,7 +1975,82 @@ canvas.addEventListener('pointermove', e => {
     drawPreview(true);
   }
 });
-canvas.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.pointerId)return;if(drag.kind==='new'){let x=Math.min(drag.x,drag.cx),y=Math.min(drag.y,drag.cy),w=Math.abs(drag.cx-drag.x),h=Math.abs(drag.cy-drag.y);if(w>12&&h>12){let dd=displayDims(),dsx=dd.w/canvas.width,dsy=dd.h/canvas.height,t=drag.t,trk=newTrack(true),db={x:x*dsx,y:y*dsy,w:w*dsx,h:h*dsy,score:1},b=displayBoxToCoded(db),mode=$('manualDuration').value,range=manualRangeAt(t,mode);trk.rangeMode=mode;trk.interpolation=$('manualInterp').value;trk.anchorTime=t;trk.first=range.first;trk.last=range.last;let times=[range.first,clamp(t,range.first,range.last),range.last].sort((a,b)=>a-b),unique=[];for(let q of times)if(!unique.length||Math.abs(q-unique[unique.length-1])>.0001)unique.push(q);trk.keyframes=unique.map(q=>({...b,t:q}));selectedTrackId=trk.id;canvas.classList.add('manual-editing');$('tracksPanel').classList.remove('hidden');renderTracks();toast(tr('手動で隠す範囲を追加しました。枠をドラッグして位置を調整できます。適用時間や動きの追い方は後から変更できます。','Manual cover added. Drag the outline to reposition it. Duration and movement behavior can be changed later.'))}manualMode=false;canvas.classList.remove('manual-active')}drag=null;drawPreview(true)});
+function addManualBox(t,box){
+  const trk = newTrack(true), b = displayBoxToCoded({...box,score:1});
+  const mode = $('manualDuration').value, range = manualRangeAt(t,mode);
+  Object.assign(trk,{rangeMode:mode,interpolation:$('manualInterp').value,anchorTime:t,first:range.first,last:range.last});
+  const times = [range.first,clamp(t,range.first,range.last),range.last];
+  trk.keyframes = [];
+  for (const time of times) if (!trk.keyframes.length || time-trk.keyframes.at(-1).t>.0001) trk.keyframes.push({...b,t:time});
+  manualMode = false;
+  selectedTrackId = trk.id;
+  canvas.classList.remove('manual-active');
+  canvas.classList.add('manual-editing');
+  $('tracksPanel').classList.remove('hidden');
+  renderTracks(); renderMarks();
+  toast(tr('手動マスクを追加しました。','Manual mask added.'));
+}
+function finishManualDrag(e){
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  if (drag.kind === 'new') {
+    const dd=displayDims(), sx=dd.w/canvas.width, sy=dd.h/canvas.height;
+    const end=pointerPos(e), x=Math.min(drag.x,end.x)*sx, y=Math.min(drag.y,end.y)*sy;
+    const w=Math.abs(end.x-drag.x)*sx, h=Math.abs(end.y-drag.y)*sy;
+    if (w >= 1 && h >= 1) addManualBox(drag.t,{x,y,w,h});
+    else toast(tr('範囲を囲むか、座標で指定してください。','Drag to mark an area, or enter its coordinates.'));
+  }
+  drag = null;
+  drawPreview(true);
+}
+canvas.addEventListener('pointerup',finishManualDrag);
+
+// Numeric entry uses the visible frame's top-left origin, just like drawing on the preview.
+let boxEdit = null;
+function openMaskBox(){
+  if (!input?.supported || busy || rechecking || drag || reviewDecoding || (!reviewFrame && video.seeking)) return;
+  video.pause();
+  const t = currentTime(), dd = displayDims();
+  const track = manualMode ? null : tracks.find(item => item.id === selectedTrackId && item.manual);
+  const box = track && boxAt(track,t,true);
+  if (!manualMode && !box) {toast(tr('マスクが表示される場面を選んでください。','Go to a frame covered by this mask.'));return;}
+  const w = Math.max(1,Math.round(dd.w/4)), h = Math.max(1,Math.round(dd.h/4));
+  const b = box ? codedBoxToDisplay(box) : {x:(dd.w-w)/2,y:(dd.h-h)/2,w,h};
+  // Enclose fractional pointer selections rather than cutting any covered edge.
+  const x=clamp(Math.floor(b.x),0,dd.w-1), y=clamp(Math.floor(b.y),0,dd.h-1);
+  const width=clamp(Math.ceil(b.x+b.w)-x,1,dd.w-x), height=clamp(Math.ceil(b.y+b.h)-y,1,dd.h-y);
+  for (const [id,value,max] of [['boxX',x,dd.w-1],['boxY',y,dd.h-1],['boxW',width,dd.w],['boxH',height,dd.h]]) {
+    $(id).value = value;
+    $(id).max = max;
+    $(id).setCustomValidity('');
+  }
+  boxEdit = {track,t,input,w:dd.w,h:dd.h};
+  $('maskBoxHint').textContent = tr(`動画の左上が原点です（${dd.w} × ${dd.h} px）。`,`Measured from the top left of the ${dd.w} × ${dd.h} px frame.`);
+  $('maskBoxDialog').showModal();
+  $('boxX').focus(); $('boxX').select();
+}
+$('maskBoxOpen').onclick = openMaskBox;
+$('maskBoxForm').oninput = () => { $('boxW').setCustomValidity(''); $('boxH').setCustomValidity(''); };
+$('maskBoxForm').onsubmit = e => {
+  e.preventDefault();
+  if (!boxEdit || input !== boxEdit.input || busy || rechecking) return;
+  const {track,t,w:W,h:H} = boxEdit;
+  const [x,y,w,h] = ['boxX','boxY','boxW','boxH'].map(id=>$(id).valueAsNumber);
+  const overflow = x+w>W ? 'boxW' : y+h>H ? 'boxH' : '';
+  if (overflow) {
+    $(overflow).setCustomValidity(tr('枠が動画内に収まる値にしてください。','Keep the entire mask within the frame.'));
+    $(overflow).reportValidity();
+    return;
+  }
+  if (track) {
+    moveManualMask(track,t,displayBoxToCoded({x,y,w,h,score:1}));
+    toast(tr('マスクの位置と大きさを変更しました。','Mask position and size updated.'));
+  } else addManualBox(t,{x,y,w,h});
+  $('maskBoxDialog').close();
+  drawPreview(true,t);
+};
+$('maskBoxCancel').onclick = () => $('maskBoxDialog').close();
+$('maskBoxDialog').addEventListener('close',()=>{if (!$('maskBoxDialog').open) boxEdit=null;});
+closeOnBackdrop($('maskBoxDialog'));
 
 function outputSize(){let {w,h}=displayDims(),v=$('resolution').value;if(v==='source')return{w:Math.max(2,w&~1),h:Math.max(2,h&~1)};let targetShort=+v,short=Math.min(w,h);if(short<=targetShort)return{w:Math.max(2,w&~1),h:Math.max(2,h&~1)};let scale=targetShort/short;return{w:Math.max(2,Math.round(w*scale/2)*2),h:Math.max(2,Math.round(h*scale/2)*2)}}
 function bitrateFor(w,h){let q=$('quality').value,pixels=w*h,base=pixels/(1920*1080)*6000000;if(q==='high')base*=1.6;if(q==='small')base*=.55;let src=input.videoTrack.bitrate||base;return Math.round(clamp(q==='high'?Math.max(base,src*.95):base,500000,25000000))}
@@ -1790,18 +2077,45 @@ function audioCopyPlan(){
  // mp4a is also used for MP3 and other codecs. Check the MPEG object type
  // and, for MPEG-4 Audio, the specific AAC profile reported by MP4Box.
  const aac = /^mp4a\.(?:6[678]|40\.(?:[1-6]|17|19|20|23|29|39))$/i;
- if (input?.unsupportedEdit) return fail('timeline');
+ if (input?.unsupportedGeometry || input?.unsupportedTimeline || input?.unsupportedEdit) return fail('timeline');
+ if (input?.info?.audioTracks?.length>1) return fail('format');
  if (!at || !aac.test(at.codec) || !(e?.esds || e?.wave?.esds)) return fail('format');
+ if(input.audioSourcePresentationOk!==true)return fail('presentation');
  const integer=Number.isSafeInteger,movieScale=at.movie_timescale??input.info?.timescale,vt=input.videoTrack,videoScale=vt?.movie_timescale??input.info?.timescale,audio=audioTimelineSpan(at,input.audioSamples),certified=input.videoClockSpan?certifyVideoClock(vt,input.videoSamples):null,visual=input.videoClockSpan?(certified?.end===input.videoClockSpan.end&&certified.duration===input.videoClockSpan.duration?certified:null):audioTimelineSpan(vt,input.videoSamples,true);if(input.audioSourceTimelineOk!==true||!integer(movieScale)||movieScale<=0||!integer(videoScale)||videoScale<=0||!audio||!visual)return fail('timeline');
  const validEdit=x=>!!x&&integer(x.segment_duration)&&x.segment_duration>0&&integer(x.media_time)&&x.media_time>=-1&&x.media_rate_integer===1&&x.media_rate_fraction===0;
  const videoEdits=vt.edits===undefined?[]:vt.edits;if(!Array.isArray(videoEdits)||videoEdits.length>1)return fail('timeline');if(videoEdits.length){const v=videoEdits[0];if(!validEdit(v)||v.media_time!==visual.start||!audioEditNear(v.segment_duration,visual.end-visual.start,videoScale,vt.timescale))return fail('timeline')}else if(visual.start!==0)return fail('timeline');
- const edits=at.edits===undefined?[]:at.edits;if(!Array.isArray(edits)||edits.length>2||!edits.every(validEdit))return fail('timeline');if(edits.length){const media=edits[edits.length-1];if((edits.length===2&&edits[0].media_time!==-1)||media.media_time<0||media.media_time>=audio.end||!audioEditNear(media.segment_duration,audio.end-media.media_time,movieScale,at.timescale))return fail('timeline');let duration=0;for(const edit of edits){duration+=edit.segment_duration;if(!integer(duration)||BigInt(duration)*1000000n>BigInt(Number.MAX_SAFE_INTEGER)*BigInt(movieScale))return fail('timeline')}}
- return{ok:true,movieScale,edits:edits.map(edit=>({...edit}))}
+ const edits=at.edits===undefined?[]:at.edits;
+ if(!Array.isArray(edits)||edits.length>2||!edits.every(validEdit))return fail('timeline');
+ let removedTicks=0;
+ if(edits.length){
+   const media=edits.at(-1),head=media.media_time;
+   if((edits.length===2&&edits[0].media_time!==-1)||head<0||head>=audio.end)return fail('timeline');
+   // A movie-time edit can hide packets without deleting them. Never mux the
+   // hidden first packet, even if its 1024 samples look like encoder priming.
+   if(head){
+     if(at.codec.toLowerCase()!=='mp4a.40.2'||at.audio?.sample_rate!==at.timescale||
+        head!==1024||input.audioSamples[0].duration!==head||input.audioSamples.length<2)return fail('trim');
+     removedTicks=head;
+   }
+   // Allow the presentation duration to round up, never down into kept audio.
+   if(BigInt(media.segment_duration)*BigInt(at.timescale)<BigInt(audio.end-head)*BigInt(movieScale))return fail('trim');
+   if(!audioEditNear(media.segment_duration,audio.end-head,movieScale,at.timescale))return fail('timeline');
+   let duration=0;for(const edit of edits){duration+=edit.segment_duration;if(!integer(duration)||BigInt(duration)*1000000n>BigInt(Number.MAX_SAFE_INTEGER)*BigInt(movieScale))return fail('timeline')}
+ }
+ return{ok:true,movieScale,removedTicks,edits:edits.map(edit=>({...edit,media_time:edit.media_time===-1?-1:0}))}
+}
+function audioCopySamples(plan){
+ if(!plan.ok)throw new Error(tr('この動画の音声は安全にコピーできません。','This audio cannot be copied safely.'));
+ if(!plan.removedTicks)return input.audioSamples;
+ return input.audioSamples.slice(1).map(s=>({...s,dts:s.dts-plan.removedTicks,cts:s.cts-plan.removedTicks}));
 }
 function audioCanCopy(){return audioCopyPlan().ok}
 function refreshAudioSupport(){const plan=audioCopyPlan(),control=$('keepAudio'),wasDisabled=control.disabled;input.audioOk=!input.audioTrack||plan.ok;input.audioWarning=plan.reason;control.disabled=!plan.ok;if(control.disabled)control.checked=false;else if(wasDisabled)control.checked=true}
-function addCopiedAudioTrack(out){
- const plan=audioCopyPlan();if(!plan.ok)throw new Error(tr('この動画の音声の時間情報には対応していません。','This audio timeline cannot be copied safely.'));const at=input.audioTrack,e=input.audioSampleEntry,desc=e.esds||e.wave?.esds,id=out.addTrack({type:e.type||'mp4a',timescale:at.timescale,hdlr:'soun',name:'Original audio',channel_count:at.audio?.channel_count||2,samplesize:at.audio?.sample_size||16,samplerate:(at.audio?.sample_rate||48000)*65536,description:cloneDescriptionBox(desc)});if(!id)throw new Error('MP4Box audio track creation failed');
+function addCopiedAudioTrack(out,plan=audioCopyPlan()){
+ if(!plan.ok)throw new Error(tr('この動画の音声の時間情報には対応していません。','This audio timeline cannot be copied safely.'));const at=input.audioTrack,e=input.audioSampleEntry,desc=e.esds||e.wave?.esds,id=out.addTrack({type:e.type||'mp4a',timescale:at.timescale,hdlr:'soun',name:'Original audio',channel_count:at.audio?.channel_count||2,samplesize:at.audio?.sample_size||16,samplerate:at.audio?.sample_rate||48000,description:cloneDescriptionBox(desc)});if(!id)throw new Error('MP4Box audio track creation failed');
+ // MP4Box initializes mvhd.volume to zero when the first output track is video.
+ // The app only copies unity-gain audio, so retain that same movie-wide gain.
+ out.moov.mvhd.volume=1;
  if(plan.edits.length){const elst=out.getTrackById(id).addBox(new MP4Box.BoxParser.box.edts()).addBox(new MP4Box.BoxParser.box.elst()),scale=BigInt(out.moov.mvhd.timescale),sourceScale=BigInt(plan.movieScale);let sourceEnd=0n,outputEnd=0n;elst.entries=plan.edits.map(edit=>{sourceEnd+=BigInt(edit.segment_duration);const end=(2n*sourceEnd*scale+sourceScale)/(2n*sourceScale),entry={...edit,segment_duration:Number(end-outputEnd)};outputEnd=end;return entry});elst.version=elst.entries.some(edit=>edit.segment_duration>0xffffffff||edit.media_time>0x7fffffff)?1:0}
  return id
 }
@@ -1874,7 +2188,7 @@ function captureExportSettings(){
     filename: getOutputFilename()
   };
 }
-async function exportVideo(){if(!input?.supported||!input?.encoderOk||!analysisDone||busy){if(input?.supported&&!analysisDone)toast(tr('顔検出がまだ完了していません。完了するまで待つか、「顔を見つける」で再実行してください。','Face detection is not complete yet. Wait for it to finish or run Find faces again.'));else if(input?.supported&&!input?.encoderOk)toast(tr('現在の大きさでは保存できません。1080pまたは720pを試してください。','The current size cannot be saved. Try 1080p or 720p.'));return;}
+async function exportVideo(){if(!input?.supported||!input?.encoderOk||!analysisDone||busy||rechecking){if(input?.supported&&!analysisDone)toast(tr('顔検出がまだ完了していません。完了するまで待つか、「顔を見つける」で再実行してください。','Face detection is not complete yet. Wait for it to finish or run Find faces again.'));else if(input?.supported&&!input?.encoderOk)toast(tr('現在の大きさでは保存できません。1080pまたは720pを試してください。','The current size cannot be saved. Try 1080p or 720p.'));return;}
   if (!tracks.some(track => track.enabled) && !window.confirm(tr(
     '有効なマスクは0件です。顔を隠さずに動画を書き出しますか？',
     'There are no enabled masks. Export this video without hiding faces?'
@@ -1927,8 +2241,8 @@ async function exportVideo(){if(!input?.supported||!input?.encoderOk||!analysisD
     throw new Error(tr('一部のコマを処理できませんでした。解像度を下げて再試行してください。','Some frames could not be processed. Try a lower resolution.'));
   }
   if (!decoderConfig?.description) throw new Error(tr('動画を保存するための情報を取得できませんでした','Could not get the information needed to save the video'));
- $('exportStatus').textContent=tr('動画ファイルを仕上げています…','Finalizing video file…');let out=MP4Box.createFile();out.discardMdatData=false;let vId=out.addTrack({type:'avc1',timescale:1000000,width:w,height:h,hdlr:'vide',name:'Video Face Redactor',brands:['isom','iso6','mp41'],avcDecoderConfigRecord:decoderConfig.description});if(!vId)throw new Error('MP4Box video track creation failed');let aId=null,copyAudio=settings.copyAudio;if(copyAudio)aId=addCopiedAudioTrack(out);
- let events=encoded.map(v=>({kind:'v',time:v.timestamp/1e6,v}));if(copyAudio)for(const a of input.audioSamples)events.push({kind:'a',time:a.dts/a.timescale,a});events.sort((a,b)=>a.time-b.time||(a.kind==='a'?-1:1));let done=0;for(let ev of events){if(ev.kind==='v'){let v=ev.v;out.addSample(vId,v.data,{dts:Math.max(0,Math.round(v.timestamp)),cts:Math.max(0,Math.round(v.timestamp)),duration:Math.max(1,Math.round(v.duration||33333)),is_sync:v.type==='key'})}else{let a=ev.a;out.addSample(aId,new Uint8Array(a.data),{dts:a.dts,cts:a.cts,duration:a.duration,is_sync:a.is_sync!==false})}done++;if(done%250===0){$('exportBar').style.width=(92+done/events.length*7)+'%';await new Promise(r=>setTimeout(r,0))}}finalizeMovieDurations(out);
+ $('exportStatus').textContent=tr('動画ファイルを仕上げています…','Finalizing video file…');let out=MP4Box.createFile();out.discardMdatData=false;let vId=out.addTrack({type:'avc1',timescale:1000000,width:w,height:h,hdlr:'vide',name:'Video Face Redactor',brands:['isom','iso6','mp41'],avcDecoderConfigRecord:decoderConfig.description});if(!vId)throw new Error('MP4Box video track creation failed');let aId=null,copyAudio=settings.copyAudio;const audioPlan=copyAudio?audioCopyPlan():null;if(copyAudio)aId=addCopiedAudioTrack(out,audioPlan);
+ let events=encoded.map(v=>({kind:'v',time:v.timestamp/1e6,v}));if(copyAudio)for(const a of audioCopySamples(audioPlan))events.push({kind:'a',time:a.dts/a.timescale,a});events.sort((a,b)=>a.time-b.time||(a.kind==='a'?-1:1));let done=0;for(let ev of events){if(ev.kind==='v'){let v=ev.v;out.addSample(vId,v.data,{dts:Math.max(0,Math.round(v.timestamp)),cts:Math.max(0,Math.round(v.timestamp)),duration:Math.max(1,Math.round(v.duration||33333)),is_sync:v.type==='key'})}else{let a=ev.a;out.addSample(aId,new Uint8Array(a.data),{dts:a.dts,cts:a.cts,duration:a.duration,is_sync:a.is_sync!==false})}done++;if(done%250===0){$('exportBar').style.width=(92+done/events.length*7)+'%';await new Promise(r=>setTimeout(r,0))}}finalizeMovieDurations(out);
  let stream=out.getBuffer(),ab=stream.buffer,blob=new Blob([ab],{type:'video/mp4'}),outputName=settings.filename;saveBlob(blob,outputName);
  lastExport = {blob, filename: outputName, copyAudio};
  renderExportResult();
@@ -2023,7 +2337,7 @@ for(let id of ['resolution','quality'])$(id).onchange=async()=>{if(input){browse
 function setPaddingValue(value){let v=String(clamp(+value||0,0,50));$('padding').value=v;$('paddingVal').textContent=v+'%';$('paddingPreviewCompactVal').textContent=v+'%';refreshMaskStyle()}$('padding').oninput=()=>setPaddingValue($('padding').value);$('paddingPreviewMinus').onclick=()=>setPaddingValue(+$('padding').value-2);$('paddingPreviewPlus').onclick=()=>setPaddingValue(+$('padding').value+2);$('pixelSize').oninput=()=>{$('pixelVal').textContent=$('pixelSize').value;syncStrengthPresets('pixelSize');refreshMaskStyle()};$('blurSize').oninput=()=>{$('blurVal').textContent=$('blurSize').value;syncStrengthPresets('blurSize');refreshMaskStyle()};$('fillColor').oninput=()=>refreshMaskStyle();$('emoji').oninput=()=>refreshMaskStyle();document.querySelectorAll('.emoji-picks button').forEach(b=>b.onclick=()=>{$('emoji').value=b.textContent;refreshMaskStyle()});document.querySelectorAll('#minChips button').forEach(b=>b.onclick=()=>{$('minFace').value=b.dataset.v;document.querySelectorAll('#minChips button').forEach(x=>x.classList.toggle('active',x===b))});syncEffectChoiceUi();syncManualMobileUi();syncStrengthPresets('pixelSize');syncStrengthPresets('blurSize');
 function openPickedFile(picked){
   if (!picked) return;
-  if (busy) {toast(tr('処理が終わってから動画を変更してください。','Wait for processing to finish before changing the video.'));return;}
+  if (busy || rechecking) {toast(tr('処理が終わってから動画を変更してください。','Wait for processing to finish before changing the video.'));return;}
   loadFile(picked);
   mobileBottom.setActive('review');
   $('viewer').scrollIntoView({block:'nearest'});

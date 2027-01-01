@@ -72,3 +72,11 @@ jobs:
         include-hidden-files: true
     permissions:
       contents: read
+  media:
+    name: Verify exported MP4
+    needs: preview
+    uses: ./.github/workflows/verify-media.yml
+    with:
+      artifact: pr-preview-site
+    permissions:
+      contents: read

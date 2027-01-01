@@ -103,11 +103,12 @@ if ($source.Contains('const ORT_JS="') -or $source.Contains('const YUNET="')) {
     throw 'Uncompressed embedded detector asset found'
 }
 
-& node --test (Join-Path $Root 'tests/export-review.test.cjs') (Join-Path $Root 'tests/audio-timeline.test.cjs') (Join-Path $Root 'tests/help-dialog.test.cjs') (Join-Path $Root 'tests/regression-gates.test.cjs')
+$tests = @(Get-ChildItem -LiteralPath (Join-Path $Root 'tests') -File |
+    Where-Object { $_.Name -match '\.test\.[cm]js$' } |
+    ForEach-Object { $_.FullName })
+if (-not $tests.Count) { throw 'No application regression tests found.' }
+& node --test @tests
 if ($LASTEXITCODE -ne 0) { throw 'Application regression tests failed.' }
-
-& node (Join-Path $Root "tests\header-normalization.test.mjs")
-if ($LASTEXITCODE -ne 0) { throw "Header normalization regression failed." }
 Write-Host 'Repository checks passed.' -ForegroundColor Green
 
 if ($Build) {

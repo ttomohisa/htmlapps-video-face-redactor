@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1 - 2027-01-01
+
+- Fix exports that could cover the wrong area of a mirrored video or the wrong frame across a gap in a fragmented MP4. Reject inputs whose display geometry or frame timing cannot be verified, instead of producing an uncertain export.
+- Do not copy trimmed-away AAC into a shared MP4. A safely separable leading priming packet is omitted; unsupported edits leave the export silent with a warning. Do not revive disabled tracks or restore non-standard playback gain to full volume.
+- Scan faces in display orientation. Validate the detection settings before replacing any results and keep them fixed for the duration of a scan.
+- Protect manual edits and review decisions when changing videos. Create small covers by dragging or enter a manual rectangle's coordinates without a pointer.
+- Check actual H.264 output in a browser and validate MP4Box.js against pinned dependency hashes at build time.
+
 ## 1.2.0 - 2026-12-31
 
 - Fill now covers the entire padded rectangle, including the corners. Emoji paints an opaque dark rectangle before drawing the character. Both use the same coverage in the editor and the exported MP4.
